@@ -1,14 +1,14 @@
 // Two loose sweeps of pigment. The same seed keeps the composition stable
 // on navigation; only the uniforms change while the page is animating.
-function particles(count) {
+function particles(count, mask, logoCount) {
   let seed = 13371;
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   }
 
-  const data = new Float32Array(count * 5);
-  for (let i = 0; i < data.length; i += 5) {
+  const data = new Float32Array((count + logoCount) * 5);
+  for (let i = 0; i < count * 5; i += 5) {
     let x = random() * 1.14 - .07;
     let y = random() * 1.14 - .07;
     const depth = random();
@@ -38,7 +38,24 @@ function particles(count) {
     data[i + 3] = random();
     data[i + 4] = weight;
   }
-  return data;
+  // Rejection sampling keeps the edges and counters of both strokes
+  // independent of screen aspect ratio, without tracing a second logo.
+  if (logoCount) {
+    const side = Math.sqrt(mask.length);
+    for (let i = count * 5; i < data.length; i += 5) {
+      let x, y;
+      do {
+        x = random();
+        y = random();
+      } while (mask[Math.floor(y * side) * side + Math.floor(x * side)] < 128);
+      data[i] = x;
+      data[i + 1] = y;
+      data[i + 2] = random();
+      data[i + 3] = random();
+      data[i + 4] = random();
+    }
+  }
+  return {points: data, count, logoCount};
 }
 
 const vertex = `
@@ -46,6 +63,7 @@ const vertex = `
   attribute vec3 grain;
   uniform vec2 bounds;
   uniform float scale, time, dark;
+  uniform vec3 mark;
   uniform vec4 focus;
   varying lowp vec4 pigment;
 
@@ -71,6 +89,28 @@ const vertex = `
     vec3 ink = mix(vec3(.08,.23,.66), vec3(.50,.70,1.), dark);
     vec3 gold = mix(vec3(.75,.38,.12), vec3(1.,.75,.45), dark);
     vec3 color = mix(ink, gold, step(.928, grain.y));
+    // The mark and the ambient field share a buffer. In the mark, origin
+    // is a point inside the SVG and grain.z controls how far it can drift.
+    if (mark.z > 0.) {
+      vec2 local = origin - .5;
+      float cycle = .5 + .5 * sin(time * .82 + phase + local.x * 5.);
+      float loose = grain.z * grain.z * grain.z;
+      float spread = .006 + loose * (.025 + .25 * cycle * cycle);
+      float turn = phase * 5. + speed + local.y * 4.;
+      vec2 gust = vec2(cos(turn), sin(turn));
+      vec2 pulse = local * (1. + .014 * sin(time * 1.4));
+      pos = mark.xy + mark.z * (pulse + gust * spread);
+      // The outermost grains lift off into the passing stream and settle back.
+      float trail = smoothstep(.58, 1., grain.z) * cycle * cycle;
+      pos += mark.z * trail * vec2(.68, -.16) * sign(local.y);
+      vec2 delta = pos - focus.xy;
+      float near = 1. - smoothstep(0., mark.z * .68, length(delta));
+      float push = near * focus.w * (.08 + depth);
+      pos += push * (vec2(-delta.y,delta.x) + .9 * delta + gust * mark.z * .18);
+      diameter = 1. + 1.46 * large + .6 * push;
+      alpha = (.42 + .39 * depth) * (1. - .60 * loose) + .1 * push;
+      color = mix(ink + dark * vec3(.12, .10, 0.), gold, step(.978, grain.y));
+    }
     pigment = vec4(color * alpha, alpha);
     gl_Position = vec4((pos / bounds * 2. - 1.) * vec2(1.,-1.), 0., 1.);
     gl_PointSize = scale * diameter + 1.;
@@ -92,16 +132,32 @@ function renderer(canvas) {
   });
   if (!gl) {
     // Keep a still stipple on browsers with GPU rendering disabled.
-    const ctx = canvas.getContext('2d');
-    return (data, scale, dark) => {
+    const ctx = canvas.getContext('2d', {willReadFrequently: true});
+    let previous, night, under;
+    return (data, scale, dark, time, pointer, mark) => {
       if (!ctx) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = dark ? '#aacaff' : '#1943bd';
-      for (let i = 0; i < data.length; i += 5) {
-        ctx.globalAlpha = data[i + 4] * .28;
-        const size = (.7 + data[i + 2]) * scale;
-        ctx.fillRect(data[i] * canvas.width, data[i + 1] * canvas.height, size, size);
+      const {points, count, logoCount} = data;
+      if (under) ctx.putImageData(under.pixels, under.x, under.y);
+      under = null;
+      function plot(start, end, x, y, width, height, logo) {
+        for (let i = start * 5; i < end * 5; i += 5) {
+          ctx.globalAlpha = logo ? .6 : points[i + 4] * .28;
+          const size = (.7 + points[i + 2]) * scale;
+          ctx.fillRect(x + points[i] * width, y + points[i + 1] * height, size, size);
+        }
       }
+      ctx.fillStyle = dark ? '#aacaff' : '#1943bd';
+      if (data !== previous || dark !== night) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        plot(0, count, 0, 0, canvas.width, canvas.height, false);
+        previous = data;
+        night = dark;
+      }
+      if (!logoCount || mark[1] < -mark[2]) return;
+      const size = Math.ceil(mark[2] * scale);
+      const x = Math.floor(mark[0] * scale - size / 2), y = Math.floor(mark[1] * scale - size / 2);
+      under = {x, y, pixels: ctx.getImageData(x, y, size, size)};
+      plot(count, count + logoCount, x, y, size, size, true);
     };
   }
 
@@ -126,12 +182,12 @@ function renderer(canvas) {
   }
   const uniform = name => gl.getUniformLocation(program, name);
   const bounds = uniform('bounds'), density = uniform('scale'), night = uniform('dark');
-  const clock = uniform('time'), focus = uniform('focus');
+  const clock = uniform('time'), focus = uniform('focus'), logo = uniform('mark');
   let previous;
-  function draw(data, scale, dark, time, pointer) {
+  function draw(data, scale, dark, time, pointer, mark) {
     if (previous !== data) {
       previous = data;
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER, data.points, gl.STATIC_DRAW);
     }
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(bounds, canvas.width / scale, canvas.height / scale);
@@ -140,27 +196,36 @@ function renderer(canvas) {
     gl.uniform1f(clock, time);
     gl.uniform4fv(focus, pointer);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.POINTS, 0, data.length / 5);
+    gl.uniform3f(logo, 0, 0, 0);
+    gl.drawArrays(gl.POINTS, 0, data.count);
+    if (data.logoCount && mark[1] > -mark[2]) {
+      gl.uniform3fv(logo, mark);
+      gl.drawArrays(gl.POINTS, data.count, data.logoCount);
+    }
   }
   draw.animated = true;
   return draw;
 }
 
 // One renderer for the worker and for browsers without OffscreenCanvas.
-export function createField(canvas) {
+export function createField(canvas, mask) {
+  const hasLogo = mask?.some(value => value >= 128);
+  const mark = new Float32Array(3);
+  let centerY, scrolled = false;
   const pointer = new Float32Array(4);
   let draw = renderer(canvas);
   let data, scale, dark, animate, slow, frame, last = 0, time = 0, until = 0, x = 0, y = 0;
 
   function paint() {
-    draw(data, scale, dark, time, pointer);
+    scrolled = false;
+    draw(data, scale, dark, time, pointer, mark);
   }
   function tick(now) {
     const active = now < until;
     const dt = now - last;
     // Let the logo have most of the frame budget when nobody is pointing.
     const interval = active || pointer[3] ? (slow ? 31 : 15) : (slow ? 65 : 40);
-    if (dt >= interval) {
+    if (scrolled || dt >= interval) {
       last = now;
       const step = Math.min(dt, 80);
       time += step / 1000;
@@ -192,6 +257,14 @@ export function createField(canvas) {
   });
 
   return function update(message) {
+    if (message.type === 'scroll') {
+      if (data?.logoCount) {
+        mark[1] = centerY - message.scrollY;
+        scrolled = true;
+        if (!animate || !draw.animated) paint();
+      }
+      return;
+    }
     if (message.type === 'pointer') {
       x = message.x;
       y = message.y;
@@ -211,10 +284,19 @@ export function createField(canvas) {
     slow = message.touch;
     scale = Math.min(dpr, 2, Math.sqrt(2000000 / (width * height)));
     const w = Math.round(width * scale), h = Math.round(height * scale);
-    if (canvas.width !== w) canvas.width = w;
-    if (canvas.height !== h) canvas.height = h;
+    const resized = canvas.width !== w || canvas.height !== h;
+    if (resized) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    mark.set(message.mark);
+    centerY = mark[1];
+    mark[1] -= message.scrollY;
     const count = Math.min(96000, Math.round(width * height * .074));
-    if (!data || data.length !== count * 5) data = particles(count);
+    const logoCount = hasLogo ? Math.round(mark[2] * mark[2] * (mark[2] < 110 ? .25 : .19)) : 0;
+    if (resized || !data || data.count !== count || data.logoCount !== logoCount) {
+      data = particles(count, mask, logoCount);
+    }
     pointer[2] = Math.min(190, width * .28);
     refresh();
   };
@@ -223,7 +305,7 @@ export function createField(canvas) {
 if (typeof document === 'undefined') {
   let update;
   self.onmessage = ({data}) => {
-    if (data.canvas) update = createField(data.canvas);
+    if (data.canvas) update = createField(data.canvas, data.mask);
     else update(data);
   };
 }

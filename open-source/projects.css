@@ -11,6 +11,9 @@
   overflow-wrap: anywhere;
 }
 .oss-profile span { color: var(--blue); }
+@media (max-width: 710px) {
+  .oss-heading { flex-direction: column; }
+}
 .oss-profile:hover, .oss-source:hover { text-decoration: underline; text-underline-offset: .24em; }
 
 .oss-grid {

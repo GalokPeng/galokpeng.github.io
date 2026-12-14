@@ -131,8 +131,13 @@ h1, h2, h3, p { margin: 0; }
   padding-block: clamp(2rem, 5vw, 4.5rem);
 }
 .intro h1 {
-  font: italic 400 clamp(4rem, 7.1vw, 6.75rem)/1 "Instrument Serif", Georgia, serif;
+  width: fit-content;
+  font: italic 400 min(8.45vw, clamp(4rem, 7.1vw, 6.75rem))/1 "Instrument Serif", Georgia, serif;
   letter-spacing: -.045em;
+}
+/* Keep a clear patch of the particle field above the title on wide screens. */
+@media (min-width: 661px) {
+  .intro > :first-child { padding-top: min(4vw, 4rem); }
 }
 .intro p { max-width: 34ch; margin-top: 1.05rem; color: var(--muted); font-size: clamp(.98rem, 1.25vw, 1.14rem); }
 .ink-hero { position: relative; width: 100%; }
@@ -183,7 +188,7 @@ h1, h2, h3, p { margin: 0; }
 .card-info p { color: var(--muted); margin-top: .35rem; font-size: .94rem; }
 .site-card:hover h3, .article-list a:hover .record-title { color: var(--blue); text-decoration: underline; text-underline-offset: .17em; text-decoration-thickness: 1px; }
 .page-heading { padding-block: clamp(2.25rem, 5.5vw, 4.6rem) clamp(1.4rem, 3.4vw, 2.8rem); }
-.page-heading h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); line-height: 1.1; letter-spacing: -.06em; font-weight: 650; }
+.page-heading h1 { width: fit-content; font-size: clamp(2.6rem, 5.2vw, 4.6rem); line-height: 1.1; letter-spacing: -.06em; font-weight: 650; }
 .article-list { list-style: none; margin: 0; padding: 0; }
 .article-list li { border-bottom: 1px solid var(--rule); }
 .article-list a { display: grid; grid-template-columns: minmax(7.5rem, 15%) minmax(0, 1fr) auto; align-items: start; gap: 1rem; padding: 1.4rem 0; }
@@ -199,7 +204,7 @@ time { color: var(--muted); font-size: .89rem; font-variant-numeric: tabular-num
 }
 @media (max-width: 660px) {
   .intro { grid-template-columns: 1fr; gap: .75rem; padding-block: 2rem 1.4rem; }
-  .intro h1 { font-size: clamp(3.7rem, 13.5vw, 5rem); }
+  .intro h1 { font-size: min(14.3vw, 5rem); }
   .intro p { margin-top: .6rem; }
   .ink-hero { width: min(100%, 31rem); justify-self: center; }
   .article-list a { grid-template-columns: minmax(0, 1fr) auto; gap: .45rem .8rem; }
@@ -223,5 +228,6 @@ time { color: var(--muted); font-size: .89rem; font-variant-numeric: tabular-num
 
 @media (max-width: 370px) { .utilities { gap: .35rem; font-size: .78rem; } }
 @media (max-width: 400px) {
+  .page-heading h1 { font-size: min(11vw, 2.6rem); }
   .headline nav { flex-wrap: wrap; gap: 0 clamp(.65rem, 3vw, 1rem); }
 }
