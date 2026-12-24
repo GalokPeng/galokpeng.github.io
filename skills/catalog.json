@@ -1,5 +1,16 @@
 [
   {
+    "name": "Windows 桌面操作",
+    "nameEn": "Desktop Computer Use",
+    "description": "让 Agent 在你授权的 Windows 应用间切换，例如把计算器的结果写入记事本。使用前需配置本地服务，ZIP 内含 Desktop MCP 0.3.1、驱动和中文接入说明。",
+    "descriptionEn": "Work across Windows apps you authorize, for example by entering a Calculator result in Notepad. The ZIP includes the required Desktop MCP 0.3.1 server, driver and setup guide in Chinese.",
+    "file": "desktop-computer-use.zip",
+    "cover": "desktop-computer-use.webp",
+    "guide": "desktop-computer-use",
+    "guideLanguage": "en",
+    "collection": "personal"
+  },
+  {
     "name": "Cloudflare 卡密文件领取",
     "nameEn": "Cloudflare File Claims",
     "description": "在自己的域名上搭建小文件领取站。管理员发放一次性卡密，收件人兑换后可复制下载直链，每个文件的下载次数可以单独设置。",

@@ -42,6 +42,7 @@ Galok's Index 是 Galok 的个人主页。这里收录我做的网站、写下�
 
 | Skill | 用途 | 下载 |
 | --- | --- | --- |
+| [Windows 桌面操作](skills/_sources/desktop-computer-use/SKILL.md) | 通过本地 Desktop MCP 切换已授权的 Windows 应用、读取控件和操作键鼠。ZIP 内含 0.3.1 版服务、驱动和中文接入说明。 | [ZIP](https://galok.cn/skills/desktop-computer-use.zip) |
 | [Cloudflare 卡密文件领取](skills/_sources/cloudflare-file-claims/SKILL.md) | 在自有域名发放小文件。一次性卡密兑换后可复制直链，每个文件独立设置下载次数。 | [ZIP](https://galok.cn/skills/cloudflare-file-claims.zip) |
 | [移动应用交付](skills/_sources/mobile-app-delivery/SKILL.md) | 构建 Android APK 或 iOS IPA，核对签名、升级兼容性和设备安装结果。 | [ZIP](https://galok.cn/skills/mobile-app-delivery.zip) |
 | [网页数据采集](skills/_sources/web-data-collection/SKILL.md) | 从网页、API 和存档采集带来源的数据，按月去重抽样并检查缺口。 | [ZIP](https://galok.cn/skills/web-data-collection.zip) |

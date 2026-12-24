@@ -1,0 +1,4 @@
+interface:
+  display_name: "Desktop Computer Use"
+  short_description: "Find, launch and switch Windows apps through MCP"
+  default_prompt: "Use $desktop-computer-use to inspect the selected window and complete my Windows task."
