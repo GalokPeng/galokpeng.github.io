@@ -1,3 +1,18 @@
+- name: 轻块桌面
+  name_en: Light Block Desktop
+  category: Windows 桌面工具
+  category_en: Windows desktop app
+  description: 把照片、GIF 或视频设成桌面壁纸，随手截图、录屏、记便签。常用工具都在这一个 Windows 应用里。
+  description_en: Set a photo, GIF, or video as your wallpaper, capture the screen, and keep a sticky note close by. These everyday tools live in one Windows app.
+  repository: https://github.com/GalokPeng/light-block-desktop
+  preview: light-block-desktop.webp
+  featured: true
+  stack: [C++23, Qt, Win32]
+  action:
+    url: https://github.com/GalokPeng/light-block-desktop/releases
+    label: 下载 Windows 版
+    label_en: Windows releases
+
 - name: 断层回声
   name_en: Fault Line Echoes
   category: 第一人称冒险
@@ -6,7 +21,6 @@
   description_en: After the rain, the gate bell rings one time too many. Follow its echo through a mountain town and down the valley, or build an adventure of your own with the included worldbuilding skill.
   repository: https://github.com/GalokPeng/Fault-Line-Echoes
   preview: fault-line-echoes.webp
-  featured: true
   stack: [Three.js, Rapier]
   action:
     url: https://fault-line-echoes.vercel.app/
@@ -26,17 +40,3 @@
     url: https://github.com/GalokPeng/LoveShare#快速开始
     label: 部署指南
     label_en: Setup guide
-
-- name: 轻块桌面
-  name_en: Light Block Desktop
-  category: Windows 桌面工具
-  category_en: Windows desktop app
-  description: 把照片、GIF 或视频设成桌面壁纸，随手截图、录屏、记便签。常用工具都在这一个 Windows 应用里。
-  description_en: Set a photo, GIF, or video as your wallpaper, capture the screen, and keep a sticky note close by. These everyday tools live in one Windows app.
-  repository: https://github.com/GalokPeng/light-block-desktop
-  preview: light-block-desktop.webp
-  stack: [C++23, Qt, Win32]
-  action:
-    url: https://github.com/GalokPeng/light-block-desktop/releases
-    label: 下载 Windows 版
-    label_en: Windows releases
