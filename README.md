@@ -128,6 +128,18 @@ description: "一两句介绍文章内容。"
 
 英文界面的标题和摘要用 `title_en`、`description_en`。英文正文可加 `language: en`。需要列表封面时，把图片放在 `articles/`，在文件头填写 `cover: /articles/文件名.webp`。发布后 Jekyll 会更新正文页、文章列表、首页最近三篇和站点地图，两节及以上的普通文章会从二级标题生成目录。
 
+## 全站访问统计
+
+页脚显示启用统计以来的总浏览量和估算访客数，点开数字可以查看统计口径。首页、文章、Skills、开源、World 和 Sea 共用同一组数据。两个沉浸场景只计数，画面里不增加页脚。其他子域名和外部站点单独管理。
+
+- **总浏览量**按在前台打开的页面计数。刷新会增加一次，切换语言、主题、页内跳转和从浏览器往返缓存恢复页面不会增加。
+- **访客数**按浏览器估算。浏览器在本地保存 `galok.index.counted` 标记，清除站点数据、换浏览器或设备都可能重复计数。禁用本地存储时只计浏览量。启用 DNT 或 GPC 时只读取汇总值。
+- [统计脚本](home/traffic.js) 仅在 `https://galok.cn` 顶层页面启用。请求不带 Cookie、页面路径或查询参数。统计服务只保存两个累计数字，不保存访客明细。网络异常时页脚隐藏数字。
+
+[Cloudflare Worker](_traffic/worker.js) 仅处理 [统计接口](https://galok.cn/api/site-totals)，使用一个 SQLite Durable Object 持久化计数。GET 只读。GitHub Pages 发布前端，修改统计后端需单独部署，沿用现有 Worker 名称、对象类和实例名以保留累计数据。
+
+在仓库根目录运行 `npx wrangler dev --local --config _traffic/wrangler.toml --port 8974`，另开终端执行 `node --test _traffic/test.mjs`。测试只写本地数据。部署后端使用 `npx wrangler deploy --config _traffic/wrangler.toml`。
+
 ## 本地预览与部署
 
 项目使用 Jekyll、原生 HTML/CSS/JavaScript 和 GitHub Pages。安装 Ruby 和 Bundler 后，在仓库根目录运行：
