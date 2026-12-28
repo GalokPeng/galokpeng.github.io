@@ -2,8 +2,8 @@
   {
     "name": "Windows 桌面操作",
     "nameEn": "Desktop Computer Use",
-    "description": "让 Agent 在你授权的 Windows 应用间切换，例如把计算器的结果写入记事本。使用前需配置本地服务，ZIP 内含 Desktop MCP 0.3.1、驱动和中文接入说明。",
-    "descriptionEn": "Work across Windows apps you authorize, for example by entering a Calculator result in Notepad. The ZIP includes the required Desktop MCP 0.3.1 server, driver and setup guide in Chinese.",
+    "description": "让 Agent 在你授权的 Windows 应用间切换，批量填写表单并核对结果。ZIP 内含 Desktop MCP 0.5.0 本地服务、驱动、Skill 和中文接入说明。",
+    "descriptionEn": "Switch between authorized Windows apps, fill multiple form fields in one batch and verify the results. Includes the Desktop MCP 0.5.0 local server, driver, skill and setup guide in Chinese.",
     "file": "desktop-computer-use.zip",
     "cover": "desktop-computer-use.webp",
     "guide": "desktop-computer-use",

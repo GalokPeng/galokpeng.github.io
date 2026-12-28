@@ -42,7 +42,7 @@ Galok's Index 是 Galok 的个人主页。这里收录我做的网站、写下�
 
 | Skill | 用途 | 下载 |
 | --- | --- | --- |
-| [Windows 桌面操作](skills/_sources/desktop-computer-use/SKILL.md) | 通过本地 Desktop MCP 切换已授权的 Windows 应用、读取控件和操作键鼠。ZIP 内含 0.3.1 版服务、驱动和中文接入说明。 | [ZIP](https://galok.cn/skills/desktop-computer-use.zip) |
+| [Windows 桌面操作](skills/_sources/desktop-computer-use/SKILL.md) | 在已授权的 Windows 应用间切换、批量填写表单并核对结果。ZIP 内含 Desktop MCP 0.5.0 服务、驱动、Skill 和中文接入说明。 | [ZIP](https://galok.cn/skills/desktop-computer-use.zip) |
 | [Cloudflare 卡密文件领取](skills/_sources/cloudflare-file-claims/SKILL.md) | 在自有域名发放小文件。一次性卡密兑换后可复制直链，每个文件独立设置下载次数。 | [ZIP](https://galok.cn/skills/cloudflare-file-claims.zip) |
 | [移动应用交付](skills/_sources/mobile-app-delivery/SKILL.md) | 构建 Android APK 或 iOS IPA，核对签名、升级兼容性和设备安装结果。 | [ZIP](https://galok.cn/skills/mobile-app-delivery.zip) |
 | [网页数据采集](skills/_sources/web-data-collection/SKILL.md) | 从网页、API 和存档采集带来源的数据，按月去重抽样并检查缺口。 | [ZIP](https://galok.cn/skills/web-data-collection.zip) |
@@ -130,7 +130,7 @@ description: "一两句介绍文章内容。"
 
 ## 全站访问统计
 
-页脚显示启用统计以来的总浏览量和估算访客数，点开数字可以查看统计口径。首页、文章、Skills、开源、World 和 Sea 共用同一组数据。两个沉浸场景只计数，画面里不增加页脚。其他子域名和外部站点单独管理。
+页脚显示总浏览量和估算访客数。首页、文章、Skills、开源、World 和 Sea 共用同一组数据。两个沉浸场景只计数，画面里不增加页脚。其他子域名和外部站点单独管理。
 
 - **总浏览量**按在前台打开的页面计数。刷新会增加一次，切换语言、主题、页内跳转和从浏览器往返缓存恢复页面不会增加。
 - **访客数**按浏览器估算。浏览器在本地保存 `galok.index.counted` 标记，清除站点数据、换浏览器或设备都可能重复计数。禁用本地存储时只计浏览量。启用 DNT 或 GPC 时只读取汇总值。

@@ -5,10 +5,6 @@
   const key = 'galok.index.counted';
   const readOnly = navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === '1';
 
-  counter?.addEventListener('toggle', () => {
-    if (counter.open) counter.scrollIntoView({block: 'nearest'});
-  });
-
   function firstVisit() {
     try {
       if (localStorage.getItem(key) === '1') return false;
