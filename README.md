@@ -128,6 +128,12 @@ description: "一两句介绍文章内容。"
 
 英文界面的标题和摘要用 `title_en`、`description_en`。英文正文可加 `language: en`。需要列表封面时，把图片放在 `articles/`，在文件头填写 `cover: /articles/文件名.webp`。发布后 Jekyll 会更新正文页、文章列表、首页最近三篇和站点地图，两节及以上的普通文章会从二级标题生成目录。
 
+### 文章首屏动画
+
+从文章列表打开 [Ladder 实验指南](https://galok.cn/articles/ladder-experiments/) 或 [LoRA / SFT 训练实战](https://galok.cn/articles/lora-sft-training/)，首屏会按段播放 HTML Canvas 动画、中文语音和短字幕。取消「连续播放」后，每段结束会停留在最后一帧。下滑阅读原文时自动暂停，也可以从「阅读本段原文」跳到对应章节。浏览器限制声音时点扬声器开启解说。启用「减少动态效果」后由读者手动开始，并按句切换定帧。
+
+在文章头部设置 `lesson: ladder` 这样的标识，会加载 [播放器模板](_includes/lesson.html) 和 [对应的分镜与音轨](articles/lessons/)。以 Ladder 为例，`ladder.js` 负责绘制，`ladder.mp3` 是本地合成的中文解说，`ladder-cues.js` 记录每段的绘图函数名、正文锚点、标题，以及每句结束时的累计秒数和字幕。普通 Markdown 的 `section` 也可以填写从 1 开始的二级标题序号。改动原文时应一并核对分镜、配音和时间点。没有配置动画的文章沿用文字阅读页。
+
 ## 全站访问统计
 
 页脚显示总浏览量和估算访客数。首页、文章、Skills、开源、World 和 Sea 共用同一组数据。两个沉浸场景只计数，画面里不增加页脚。其他子域名和外部站点单独管理。

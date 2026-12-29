@@ -1,0 +1,54 @@
+<section class="lesson" hidden aria-label="动画讲解" data-en-label="Animated article">
+  <div class="lesson-line">
+    <a href="/articles/" data-site-link aria-label="返回全部文章" data-en-label="Back to articles">
+      <svg viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></svg>
+    </a>
+    <strong data-en="{{ page.title_en | default: page.title | escape }}">{{ page.title | escape }}</strong>
+    <a href="#original">
+      <svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+      <span data-en="Read article">阅读原文</span>
+    </a>
+  </div>
+  <div class="theatre" role="group" aria-label="播放控制" data-en-label="Playback controls">
+    <div class="scene-head">
+      <span class="scene-number"></span>
+      <h2 lang="zh-CN"></h2>
+      <button class="chapters" aria-label="分段目录" data-en-label="Chapters" aria-expanded="false" aria-controls="scene-list">
+        <svg viewBox="0 0 24 24"><path d="M4 6h.1M4 12h.1M4 18h.1M9 6h12M9 12h12M9 18h12"/></svg>
+        <span data-en="Chapters">分段目录</span>
+      </button>
+    </div>
+    <div class="screen">
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <p class="subtitles" lang="zh-CN" aria-live="off"></p>
+    <div class="timeline">
+      <div class="segments"></div>
+      <div class="playhead" aria-hidden="true"></div>
+      <input type="range" min="0" step="0.001" value="0" aria-label="播放进度" data-en-label="Playback position">
+      <output hidden></output>
+    </div>
+    <div class="transport">
+      <button class="previous" aria-label="上一段" data-en-label="Previous chapter">
+        <svg viewBox="0 0 24 24"><path d="M5 5v14"/><path d="M19 5v14L8 12Z" fill="currentColor"/></svg>
+      </button>
+      <button class="toggle"><svg viewBox="0 0 24 24"></svg></button>
+      <button class="next" aria-label="下一段" data-en-label="Next chapter">
+        <svg viewBox="0 0 24 24"><path d="M19 5v14"/><path d="M5 5v14l11-7Z" fill="currentColor"/></svg>
+      </button>
+      <button class="replay" aria-label="重播本段" data-en-label="Replay this chapter">
+        <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>
+        <span data-en="Replay">重播本段</span>
+      </button>
+      <span class="elapsed"></span>
+      <label class="continuous"><input type="checkbox" checked autocomplete="off"><span data-en="Auto-advance">连续播放</span></label>
+      <button class="sound"><svg viewBox="0 0 24 24"></svg><span></span></button>
+      <button class="speed" aria-label="播放倍速" data-en-label="Playback speed">1×</button>
+      <button class="expand"><svg viewBox="0 0 24 24"></svg></button>
+    </div>
+    <nav id="scene-list" hidden lang="zh-CN" aria-label="选择讲解段落"></nav>
+    <audio preload="none" src="/articles/lessons/{{ page.lesson }}.mp3"></audio>
+  </div>
+  <a class="scene-source"><span></span><svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></svg></a>
+</section>
+<script type="module" src="/articles/lessons/{{ page.lesson }}.js"></script>

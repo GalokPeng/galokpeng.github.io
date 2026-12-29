@@ -1,7 +1,8 @@
 ---
 layout: index-shell
 ---
-<header class="reading-head{% if page.reading_figure %} illustrated-head{% endif %}">
+{% if page.lesson %}{% include lesson.html %}{% endif %}
+<header id="original" class="reading-head{% if page.reading_figure %} illustrated-head{% endif %}">
   <div class="reading-heading">
   <a class="back-link" href="/articles/" data-site-link><span aria-hidden="true">←</span> <span data-en="All articles">全部文章</span></a>
   <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>

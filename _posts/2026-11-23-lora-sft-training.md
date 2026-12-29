@@ -1,4 +1,5 @@
 ---
+lesson: lora
 cover: /articles/low-rank-matrices.webp
 title: "LoRA / SFT 训练实战：从数据均衡到可信评测"
 title_en: "LoRA / SFT in practice: From balanced data to reliable evaluation"

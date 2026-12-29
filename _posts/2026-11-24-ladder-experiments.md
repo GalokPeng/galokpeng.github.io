@@ -1,5 +1,6 @@
 ---
 layout: reading
+lesson: ladder
 headline: Ladder 实验指南
 headline_en: Ladder Experiment Guide
 subtitle: MoE 规模、数据与评测

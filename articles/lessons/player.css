@@ -1,0 +1,147 @@
+.lesson { --light: #6ce6dd; --ghost: #b6c9e4; }
+.lesson [hidden] { display: none; }
+.lesson svg {
+  width: 21px; height: 21px; fill: none; stroke: currentColor;
+  stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex: none;
+}
+.lesson-line, .scene-head, .transport, .lesson a, .lesson button, .continuous {
+  display: flex; align-items: center;
+}
+.lesson-line { min-height: clamp(62px, 9svh, 94px); gap: 1rem; padding: .5rem 0; }
+.lesson-line strong { font-size: clamp(1rem, 1.65vw, 1.35rem); letter-spacing: -.025em; font-weight: 650; line-height: 1.4; text-wrap: balance; }
+.lesson a { color: var(--blue); min-height: 44px; font-size: .94rem; font-weight: 600; gap: .5rem; flex: none; }
+.lesson a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.lesson-line a:first-child { width: 40px; justify-content: center; margin-left: -9px; }
+.lesson-line a:last-child { margin-left: auto; }
+.theatre {
+  --pad: clamp(18px, 3.1vw, 42px);
+  position: relative; isolation: isolate; display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto 32px auto;
+  height: clamp(420px, calc(100svh - 240px), 780px);
+  border-radius: 18px; overflow: hidden; background: #091629; color: #f6faff;
+  background-image: radial-gradient(ellipse at 48% 38%, #173867 0%, #0e2443 47%, #091629 80%);
+  box-shadow: 0 16px 40px -22px #04205077, inset 0 0 0 1px #d8f9ff12;
+  font-variant-numeric: tabular-nums;
+}
+.theatre::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background-image: radial-gradient(#9bc7fe30 .8px, transparent 1px);
+  background-position: center; background-size: 19px 19px;
+  mask-image: linear-gradient(transparent, black 30%, #0008 70%, transparent 92%);
+}
+.theatre:fullscreen, .theatre.expanded { height: 100dvh; width: 100%; border-radius: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.theatre.expanded { position: fixed; inset: 0; z-index: 10; }
+body:has(.expanded) { overflow: hidden; }
+.scene-head { padding: clamp(14px, 2.6vh, 30px) var(--pad) 0; gap: 18px; }
+.scene-number { font-size: 1rem; color: var(--light); font-weight: 650; white-space: nowrap; }
+.scene-head h2 { line-height: 1.25; font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 600; letter-spacing: -.025em; }
+.scene-head h2::before { content: ''; border-left: 1px solid #afc7e655; margin-right: 18px; }
+.theatre button, .continuous {
+  -webkit-tap-highlight-color: transparent;
+  background: transparent; color: inherit; border: 0; font: inherit; font-size: .92rem;
+  padding: 0 .65rem; gap: .45rem; min-height: 44px; min-width: 42px;
+  justify-content: center; border-radius: 8px; cursor: pointer;
+  transition: background-color .16s, transform .15s cubic-bezier(.23,1,.32,1);
+}
+.theatre button:disabled { opacity: .34; cursor: default; }
+.theatre :focus-visible { outline: 2px solid var(--light); outline-offset: 1px; }
+.theatre button:active:not(:disabled) { transform: scale(.96); }
+.theatre .chapters { margin-left: auto; margin-right: -.65rem; flex: none; color: #dfebff; }
+.theatre .chapters svg { width: 19px; }
+.screen { min-width: 0; min-height: 0; position: relative; cursor: pointer; touch-action: manipulation; }
+.screen canvas { width: 100%; height: 100%; display: block; }
+.subtitles {
+  padding: 0 var(--pad); display: grid; place-items: center; text-align: center;
+  min-height: 2.3em; text-wrap: balance; font-size: clamp(1.1rem, 1.6vw, 1.43rem);
+  font-weight: 500; line-height: 1.55; letter-spacing: .02em;
+}
+.timeline { margin-inline: var(--pad); position: relative; display: flex; align-items: center; }
+.timeline input { opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; position: absolute; inset: 0; }
+.timeline:focus-within .segments { outline: 2px solid var(--light); outline-offset: 4px; }
+.segments { display: flex; width: 100%; height: 5px; position: relative; }
+.segments i { display: block; min-width: 0; position: relative; background: #425571; border-radius: 2px; }
+.segments i:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 0; width: 3px; height: 100%; background: #0a192f; }
+.segments b { display: block; width: 100%; height: 100%; transform-origin: left; background: var(--light); border-radius: inherit; }
+.playhead { position: absolute; width: 0; height: 0; pointer-events: none; }
+.playhead::after { content: ''; width: 12px; height: 12px; background: white; position: absolute; transform: translate(-50%,-50%); border-radius: 50%; box-shadow: 0 0 0 3px #81ffef33; }
+.timeline output { position: absolute; bottom: 100%; transform: translateX(-50%); background: #edf6fc; color: #112a4c; white-space: nowrap; font-size: .84rem; border-radius: 5px; padding: 6px 12px; pointer-events: none; }
+.transport { gap: clamp(2px, .75vw, 14px); margin: 0 calc(var(--pad) - 10px) clamp(14px, 2vh, 26px); }
+.theatre .toggle { background: var(--light); color: #0b2541; width: 46px; height: 46px; border-radius: 100%; }
+.theatre .replay { margin-left: 4px; }
+.transport .elapsed { font-size: .87rem; color: var(--ghost); }
+.continuous { margin-left: auto; white-space: nowrap; }
+.continuous input { width: 16px; height: 16px; cursor: pointer; margin: 0; accent-color: var(--light); }
+.transport .sound { min-width: 7em; }
+.transport .speed { font-weight: 650; min-width: 60px; }
+.theatre .scene-number, .theatre .elapsed { font-family: "DM Sans", sans-serif; }
+#scene-list {
+  position: absolute; right: var(--pad); top: 11%; max-height: 72%; width: min(370px, 92%); z-index: 1;
+  border: 1px solid #cedfff40; border-radius: 12px; padding: 6px; overflow-y: auto; overscroll-behavior: contain;
+  background: #0a192ffa; box-shadow: 0 20px 56px #02081388; scrollbar-width: thin; color-scheme: dark;
+}
+#scene-list button { justify-content: flex-start; text-align: left; width: 100%; gap: .8rem; }
+#scene-list button[aria-current] { color: var(--light); background: #78dfff18; }
+#scene-list small { color: var(--ghost); }
+.lesson .scene-source { justify-content: center; min-height: clamp(60px, 9svh, 100px); font-size: .9rem; width: fit-content; margin: auto; }
+.lesson .scene-source svg { width: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  .theatre button:enabled:hover, .continuous:hover { background-color: #bdd8ff17; }
+  .theatre .toggle:hover { background-color: #acfff6; }
+}
+@media (max-width: 850px) {
+  .transport { display: grid; grid-template-columns: repeat(4, auto) 1fr auto auto auto; row-gap: 0; }
+  .transport .elapsed { grid-area: 2 / 1 / auto / 5; padding-left: .65rem; }
+  .continuous { grid-area: 2 / 5 / auto / -1; }
+  .transport .sound { grid-column: 6; }
+  .transport .replay span { display: none; }
+  .theatre { height: clamp(415px, calc(100svh - 245px), 680px); }
+}
+@media (max-width: 620px) {
+  .lesson { margin-inline: calc(-1 * var(--space)); }
+  .lesson-line { padding-inline: var(--space); gap: .45rem; min-height: 70px; }
+  .lesson-line strong { font-size: .94rem; }
+  .lesson-line a:first-child { width: 32px; }
+  .lesson-line a:last-child { font-size: .8rem; gap: .25rem; }
+  .lesson-line a svg { width: 18px; }
+  .theatre { border-radius: 0; height: clamp(380px, calc(100svh - 226px), 628px); grid-template-rows: auto minmax(0,1fr) auto 26px auto; }
+  .scene-head { gap: 10px; padding-top: 12px; }
+  .scene-number { font-size: .84rem; }
+  .scene-head h2 { font-size: clamp(.96rem, 4.4vw, 1.18rem); }
+  .scene-head h2::before, .chapters span, .transport .sound span { display: none; }
+  .theatre .chapters svg { width: 24px; height: 24px; }
+  .subtitles { min-height: 3.2em; font-size: 1.03rem; }
+  .segments i:not(:last-child)::after { width: 2px; }
+  .transport { gap: 0; margin-bottom: 4px; grid-template-columns: repeat(4,1fr) .45fr repeat(3,1fr); }
+  .transport button { padding: 0; min-width: 36px; }
+  .transport .toggle { width: 41px; height: 41px; min-height: 41px; justify-self: center; }
+  .transport .replay { margin: 0; }
+  .transport .speed { min-width: 44px; }
+  .transport .elapsed, .continuous { font-size: .84rem; }
+  .transport .sound { min-width: 0; }
+  .lesson .scene-source { min-height: 56px; }
+  #scene-list { inset: 62px 4% auto; }
+}
+@media (max-height: 670px) and (orientation: portrait) {
+  .theatre { height: max(370px, calc(100svh - 180px)); }
+  .scene-head { padding-top: 4px; }
+  .subtitles { font-size: .95rem; }
+}
+@media (max-width: 355px) {
+  .scene-head { gap: 7px; }
+  .scene-number { font-size: .76rem; }
+  .scene-head h2 { text-wrap: balance; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .theatre { height: 100svh; min-height: 300px; grid-template-rows: auto minmax(0,1fr) auto 20px auto; }
+  .scene-head { padding-top: 0; }
+  .scene-head h2 { font-size: 1rem; }
+  .transport { display: flex; margin-bottom: 4px; }
+  .transport .elapsed, .transport .sound span { display: none; }
+  .transport .sound { min-width: 40px; }
+  .subtitles { font-size: .98rem; min-height: 1.7em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theatre button, .continuous { transition: none; }
+  .theatre button:active:not(:disabled) { transform: none; }
+}
+@media print { .lesson { display: none; } }
