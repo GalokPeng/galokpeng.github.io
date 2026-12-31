@@ -1,4 +1,2 @@
 _sources/** -text
-# Keep the downloadable report's original CRLF lines and final blank lines.
-ranking/index.html -text whitespace=cr-at-eol,-blank-at-eof
 *.zip binary

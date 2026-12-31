@@ -1,0 +1,172 @@
+<div class="ranking-report">
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 12h1"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.6"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h1m3 0h1m3 0h.3M8 17h1m3 0h1"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 19a2 2 0 0 1 2-2h13M9 3v7l2-1.6 2 1.6V3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="verified" viewBox="0 0 24 24"><path d="M12 2 21 6v5c0 5-4 9-9 11-5-2-9-6-9-11V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+</defs></svg>
+
+<header class="page-heading">
+  {% unless page.offline %}<a class="back-link" href="/skills/" data-site-link>← <span data-en="Skill library">技能库</span></a>{% endunless %}
+  <h1 data-en="Agent Skills Rankings">Agent Skills 排行榜</h1>
+  <p class="summary"><button data-id="1">find-skills</button> <span data-en="leads in total installs.">累计安装量第一，</span> <button data-id="2">agent-browser</button> <span data-en="leads over the last eight weeks.">近 8 期安装量合计第一。</span></p>
+  <div class="meta">
+    <span><svg class="ic"><use href="#calendar"/></svg><span data-en="Dec 31, 2026">2026 年 12 月 31 日</span></span>
+    <span><svg class="ic"><use href="#layers"/></svg><span data-en="63 skills">63 项技能</span></span>
+    <span><svg class="ic"><use href="#book"/></svg><span data-en="13 repositories">13 个仓库</span></span>
+  </div>
+</header>
+<div class="bar">
+  <nav aria-label="报告导航" data-en-label="Report sections">
+    <a class="active" href="#rank" data-en="Rankings">技能排行</a>
+    <a href="#guide" data-en="Guide">选用指南</a>
+    <a href="#method" data-en="Method">数据与方法</a>
+  </nav>
+  <div class="actions">
+    <button class="btn print" aria-label="打印报告" data-en-label="Print report" onclick="window.print()"><svg class="ic"><use href="#printer"/></svg></button>
+    <button class="btn download" id="export" aria-label="导出 CSV" data-en-label="Export CSV"><svg class="ic"><use href="#down"/></svg><span data-en="Export CSV">导出 CSV</span></button>
+  </div>
+</div>
+<noscript>
+  <style>
+    .ranking-report :is(.board,.actions,.sub,#routes,.lead figure) { display: none; }
+    .ranking-report .lead { display: block; }
+    .ranking-report .alternate { background: var(--surface); border-radius: 14px; padding: 22px; overflow-wrap: anywhere; }
+    .ranking-report .alternate a { color: var(--blue); font-weight: 600; }
+    .ranking-report .alternate li { padding: 9px 0; border-bottom: 1px solid var(--rule); }
+  </style>
+<section class="alternate"><h2>安装量排名</h2><p>目前为静态阅读模式，点击技能名称可查看目录详情。启用 JavaScript 后可搜索、筛选和导出数据。</p><h3>累计安装榜前 30 名</h3><ol>
+<li><a href="https://www.skills.sh/vercel-labs/skills/find-skills">find-skills</a>　<b>4,957,402</b>　有警告<br><small>vercel-labs/skills</small>　按任务搜索和筛选可安装的技能　<a href="https://github.com/vercel-labs/skills/blob/d39719a60cc463f507bec94c362b15b2bdd08a4e/skills/find-skills/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/vercel-labs/agent-browser/agent-browser">agent-browser</a>　<b>2,286,539</b>　有警告<br><small>vercel-labs/agent-browser</small>　自动操作网页、提取数据和截图　<a href="https://github.com/vercel-labs/agent-browser/blob/e8d8cd2531f4b945c2d442b23cdadad7f80d3b80/skills/agent-browser/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-cli">hyperframes-cli</a>　<b>2,103,477</b>　未通过<br><small>heygen-com/hyperframes</small>　创建、检查并渲染视频项目　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-cli/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes">hyperframes</a>　<b>2,082,481</b>　有警告<br><small>heygen-com/hyperframes</small>　用 HTML 编排视频场景与时间线　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/media-use">media-use</a>　<b>1,975,325</b>　未通过<br><small>heygen-com/hyperframes</small>　准备视频素材、配音与音轨　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/media-use/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-registry">hyperframes-registry</a>　<b>1,835,704</b>　有警告<br><small>heygen-com/hyperframes</small>　查找并接入可编辑的视频组件　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-registry/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/grill-me">grill-me</a>　<b>1,789,761</b>　通过<br><small>mattpocock/skills</small>　通过连续提问检验方案　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grill-me/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/grill-with-docs">grill-with-docs</a>　<b>1,511,014</b>　通过<br><small>mattpocock/skills</small>　追问设计细节并记录架构决策　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/improve-codebase-architecture">improve-codebase-architecture</a>　<b>1,430,832</b>　有警告<br><small>mattpocock/skills</small>　定位架构问题并生成重构报告　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/improve-codebase-architecture/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/tdd">tdd</a>　<b>1,409,994</b>　通过<br><small>mattpocock/skills</small>　按用户行为逐项写测试、做实现　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/grilling">grilling</a>　<b>1,355,882</b>　有警告<br><small>mattpocock/skills</small>　按决策依赖分轮澄清需求　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/anthropics/skills/frontend-design">frontend-design</a>　<b>1,316,716</b>　通过<br><small>anthropics/skills</small>　设计并实现有辨识度的网页界面　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/setup-matt-pocock-skills">setup-matt-pocock-skills</a>　<b>1,304,028</b>　有警告<br><small>mattpocock/skills</small>　配置项目工单、标签和文档位置　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/setup-matt-pocock-skills/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/handoff">handoff</a>　<b>1,299,835</b>　通过<br><small>mattpocock/skills</small>　为下一次会话整理交接文档　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/handoff/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/prototype">prototype</a>　<b>1,239,239</b>　通过<br><small>mattpocock/skills</small>　制作小型原型验证一个设计问题　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/triage">triage</a>　<b>1,218,635</b>　未通过<br><small>mattpocock/skills</small>　分类工单并整理可执行的任务说明　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/triage/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/remotion-dev/skills/remotion-best-practices">remotion-best-practices</a>　<b>1,206,882</b>　未通过<br><small>remotion-dev/skills</small>　为 Remotion 项目选择制作流程　<a href="https://github.com/remotion-dev/skills/blob/82b4a2d87e24bab5384976b91a8aa2ed3da4162a/skills/remotion-best-practices/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/domain-modeling">domain-modeling</a>　<b>1,168,904</b>　通过<br><small>mattpocock/skills</small>　统一业务术语并记录关键决策　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/domain-modeling/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/codebase-design">codebase-design</a>　<b>1,123,475</b>　通过<br><small>mattpocock/skills</small>　划分模块职责并简化接口　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/teach">teach</a>　<b>1,098,057</b>　有警告<br><small>mattpocock/skills</small>　把长期学习任务拆成课程与练习　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/teach/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/diagnosing-bugs">diagnosing-bugs</a>　<b>1,092,375</b>　未通过<br><small>mattpocock/skills</small>　复现复杂故障并排查性能回退　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/code-review">code-review</a>　<b>1,060,753</b>　有警告<br><small>mattpocock/skills</small>　对照需求与代码规范审查变更　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/code-review/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines">web-design-guidelines</a>　<b>1,037,900</b>　通过<br><small>vercel-labs/agent-skills</small>　检查网页可访问性与交互规范　<a href="https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices">vercel-react-best-practices</a>　<b>1,030,780</b>　通过<br><small>vercel-labs/agent-skills</small>　优化 React 与 Next.js 性能　<a href="https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/implement">implement</a>　<b>1,018,809</b>　有警告<br><small>mattpocock/skills</small>　依据规格或工单实现并审查代码　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/implement/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-animation">hyperframes-animation</a>　<b>1,006,299</b>　通过<br><small>heygen-com/hyperframes</small>　历史条目，动画指南已并入主技能　<a href="https://github.com/heygen-com/hyperframes/commit/688229314fb219c4317351c25483ecc3c56a519b">合并记录</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/ask-matt">ask-matt</a>　<b>989,349</b>　有警告<br><small>mattpocock/skills</small>　在同一仓库内挑选合适的技能　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/to-spec">to-spec</a>　<b>971,159</b>　通过<br><small>mattpocock/skills</small>　将已讨论的需求整理成规格说明　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-spec/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/microsoft/azure-skills/microsoft-foundry">microsoft-foundry</a>　<b>970,430</b>　未通过<br><small>microsoft/azure-skills</small>　在 Microsoft Foundry 构建和评估 Agent　<a href="https://github.com/microsoft/azure-skills/blob/e64f40c83efc03501dd1d264bc6d8a5df3eff10f/skills/microsoft-foundry/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/to-tickets">to-tickets</a>　<b>964,655</b>　有警告<br><small>mattpocock/skills</small>　把方案拆成有先后依赖的工单　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-tickets/SKILL.md">源码</a></li></ol><h3>近 8 期安装量前 10 名</h3><ol>
+<li><a href="https://www.skills.sh/vercel-labs/agent-browser/agent-browser">agent-browser</a>　<b>940,251</b>　有警告<br><small>vercel-labs/agent-browser</small>　自动操作网页、提取数据和截图　<a href="https://github.com/vercel-labs/agent-browser/blob/e8d8cd2531f4b945c2d442b23cdadad7f80d3b80/skills/agent-browser/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/vercel-labs/skills/find-skills">find-skills</a>　<b>772,906</b>　有警告<br><small>vercel-labs/skills</small>　按任务搜索和筛选可安装的技能　<a href="https://github.com/vercel-labs/skills/blob/d39719a60cc463f507bec94c362b15b2bdd08a4e/skills/find-skills/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes">hyperframes</a>　<b>708,997</b>　有警告<br><small>heygen-com/hyperframes</small>　用 HTML 编排视频场景与时间线　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/media-use">media-use</a>　<b>694,343</b>　未通过<br><small>heygen-com/hyperframes</small>　准备视频素材、配音与音轨　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/media-use/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-cli">hyperframes-cli</a>　<b>693,698</b>　未通过<br><small>heygen-com/hyperframes</small>　创建、检查并渲染视频项目　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-cli/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-registry">hyperframes-registry</a>　<b>668,630</b>　有警告<br><small>heygen-com/hyperframes</small>　查找并接入可编辑的视频组件　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-registry/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/reverse-any-video">reverse-any-video</a>　<b>554,848</b>　未通过<br><small>heygen-com/hyperframes</small>　将已有视频整理成可编辑项目　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/reverse-any-video/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/heygen-com/hyperframes/style-sampling">style-sampling</a>　<b>550,424</b>　有警告<br><small>heygen-com/hyperframes</small>　按既定视觉风格策划系列视频　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/style-sampling/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/remotion-dev/skills/remotion-best-practices">remotion-best-practices</a>　<b>453,548</b>　未通过<br><small>remotion-dev/skills</small>　为 Remotion 项目选择制作流程　<a href="https://github.com/remotion-dev/skills/blob/82b4a2d87e24bab5384976b91a8aa2ed3da4162a/skills/remotion-best-practices/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/remotion-dev/skills/remotion-render">remotion-render</a>　<b>423,024</b>　未通过<br><small>remotion-dev/skills</small>　从 Remotion 项目导出视频或静帧　<a href="https://github.com/remotion-dev/skills/blob/82b4a2d87e24bab5384976b91a8aa2ed3da4162a/skills/remotion-render/SKILL.md">源码</a></li></ol><h3>Agent 工作流榜</h3><ol>
+<li><a href="https://www.skills.sh/vercel-labs/skills/find-skills">find-skills</a>　<b>4,957,402</b>　有警告<br><small>vercel-labs/skills</small>　按任务搜索和筛选可安装的技能　<a href="https://github.com/vercel-labs/skills/blob/d39719a60cc463f507bec94c362b15b2bdd08a4e/skills/find-skills/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/vercel-labs/agent-browser/agent-browser">agent-browser</a>　<b>2,286,539</b>　有警告<br><small>vercel-labs/agent-browser</small>　自动操作网页、提取数据和截图　<a href="https://github.com/vercel-labs/agent-browser/blob/e8d8cd2531f4b945c2d442b23cdadad7f80d3b80/skills/agent-browser/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/brainstorming">brainstorming</a>　<b>481,518</b>　未通过<br><small>obra/superpowers</small>　先讨论备选方案，再确认设计　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/anthropics/skills/skill-creator">skill-creator</a>　<b>479,175</b>　有警告<br><small>anthropics/skills</small>　创建、评测并持续改进技能　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/systematic-debugging">systematic-debugging</a>　<b>395,719</b>　通过<br><small>obra/superpowers</small>　从可复现的证据追查故障根因　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/writing-plans">writing-plans</a>　<b>351,918</b>　通过<br><small>obra/superpowers</small>　把确定的规格拆成可测试步骤　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/verification-before-completion">verification-before-completion</a>　<b>332,876</b>　通过<br><small>obra/superpowers</small>　在交付前用最新结果核实完成情况　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/test-driven-development">test-driven-development</a>　<b>328,368</b>　通过<br><small>obra/superpowers</small>　用先失败后通过的测试约束修改　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/requesting-code-review">requesting-code-review</a>　<b>325,192</b>　未通过<br><small>obra/superpowers</small>　准备上下文并发起独立代码审查　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/executing-plans">executing-plans</a>　<b>305,894</b>　通过<br><small>obra/superpowers</small>　在当前会话中按计划逐项实现　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/subagent-driven-development">subagent-driven-development</a>　<b>298,007</b>　未通过<br><small>obra/superpowers</small>　分派实现任务并逐项检查交付物　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/dispatching-parallel-agents">dispatching-parallel-agents</a>　<b>276,362</b>　通过<br><small>obra/superpowers</small>　并行处理互不依赖的任务　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/using-git-worktrees">using-git-worktrees</a>　<b>275,479</b>　未通过<br><small>obra/superpowers</small>　用 Git 工作树隔离并行改动　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/obra/superpowers/finishing-a-development-branch">finishing-a-development-branch</a>　<b>272,715</b>　通过<br><small>obra/superpowers</small>　验证分支并选择合并或保留方案　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/browser-use/browser-use/browser-use">browser-use</a>　<b>102,209</b>　未通过<br><small>browser-use/browser-use</small>　通过 CDP 操作本地或云端浏览器　<a href="https://github.com/browser-use/browser-use/blob/fb2d8d0d31b2ad1203c291c9f304a53e833d360f/skills/browser-use/SKILL.md">源码</a></li></ol><h3>Agent 开发选集</h3><ol>
+<li><a href="https://www.skills.sh/microsoft/azure-skills/microsoft-foundry">microsoft-foundry</a>　<b>970,430</b>　未通过<br><small>microsoft/azure-skills</small>　在 Microsoft Foundry 构建和评估 Agent　<a href="https://github.com/microsoft/azure-skills/blob/e64f40c83efc03501dd1d264bc6d8a5df3eff10f/skills/microsoft-foundry/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/microsoft/azure-skills/entra-agent-id">entra-agent-id</a>　<b>726,692</b>　未通过<br><small>microsoft/azure-skills</small>　为 Agent 分配独立的 Entra 身份　<a href="https://github.com/microsoft/azure-skills/blob/e64f40c83efc03501dd1d264bc6d8a5df3eff10f/skills/entra-agent-id/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/mattpocock/skills/writing-for-agents">writing-for-agents</a>　<b>714,654</b>　通过<br><small>mattpocock/skills</small>　编写 Agent 能稳定遵循的项目指引　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/writing-for-agents/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-adk-code">google-agents-cli-adk-code</a>　<b>672,132</b>　未通过<br><small>google/agents-cli</small>　用 Google ADK 接入工具和子 Agent　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-adk-code/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-deploy">google-agents-cli-deploy</a>　<b>671,061</b>　未通过<br><small>google/agents-cli</small>　为 Agent 选择部署目标与回滚方式　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-deploy/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-publish">google-agents-cli-publish</a>　<b>670,881</b>　有警告<br><small>google/agents-cli</small>　将已部署的 Agent 登记到企业目录　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-publish/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-workflow">google-agents-cli-workflow</a>　<b>668,684</b>　有警告<br><small>google/agents-cli</small>　规划从创建到上线的 Agent 流程　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-workflow/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-eval">google-agents-cli-eval</a>　<b>668,658</b>　有警告<br><small>google/agents-cli</small>　用样例集评估 Agent 的任务表现　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-eval/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-scaffold">google-agents-cli-scaffold</a>　<b>668,501</b>　有警告<br><small>google/agents-cli</small>　从模板创建或升级 Agent 项目　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-scaffold/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-observability">google-agents-cli-observability</a>　<b>668,464</b>　有警告<br><small>google/agents-cli</small>　追踪 Agent 的调用、延迟和成本　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-observability/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/cloudflare/skills/agents-sdk">agents-sdk</a>　<b>168,081</b>　有警告<br><small>cloudflare/skills</small>　在 Cloudflare 上开发有状态的 Agent　<a href="https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/agents-sdk/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/anthropics/skills/mcp-builder">mcp-builder</a>　<b>165,105</b>　未通过<br><small>anthropics/skills</small>　将外部服务封装为 MCP 工具　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/mcp-builder/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/vercel/ai/ai-sdk">ai-sdk</a>　<b>74,886</b>　通过<br><small>vercel/ai</small>　用 Vercel AI SDK 接入模型和工具　<a href="https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/skills/ai-sdk/SKILL.md">源码</a></li></ol><h3>文档办公选集</h3><ol>
+<li><a href="https://www.skills.sh/anthropics/skills/pptx">pptx</a>　<b>288,469</b>　未通过<br><small>anthropics/skills</small>　制作、编辑和检查 PowerPoint 演示稿　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pptx/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/anthropics/skills/pdf">pdf</a>　<b>260,741</b>　未通过<br><small>anthropics/skills</small>　提取、拆合或识别 PDF 内容　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pdf/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/anthropics/skills/docx">docx</a>　<b>248,090</b>　未通过<br><small>anthropics/skills</small>　按样式创建和编辑 Word 文件　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/docx/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/anthropics/skills/xlsx">xlsx</a>　<b>227,298</b>　通过<br><small>anthropics/skills</small>　分析电子表格并检查公式与格式　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/xlsx/SKILL.md">源码</a></li>
+<li><a href="https://www.skills.sh/anthropics/skills/doc-coauthoring">doc-coauthoring</a>　<b>119,582</b>　通过<br><small>anthropics/skills</small>　协作起草并从读者角度检查文档　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/doc-coauthoring/SKILL.md">源码</a></li></ol></section>
+</noscript>
+<section id="rank" class="board" aria-label="技能排行" data-en-label="Rankings">
+<div class="tools"><div class="tabs" role="group" aria-label="选择榜单" data-en-label="Select ranking" id="tabs"></div>
+<div class="controls">
+<label class="searchbox"><svg class="ic"><use href="#search"/></svg><input id="q" type="search" placeholder="搜索技能、用途或仓库" aria-label="搜索全部技能、用途或仓库" data-en-label="Search skills, tasks or repositories" autocomplete="off" maxlength="80"></label>
+<button class="btn" id="filterbtn" aria-expanded="false" aria-controls="filters"><svg class="ic"><use href="#filter"/></svg><span data-en="Filters">筛选</span></button>
+</div></div>
+<div id="filters" hidden>
+<label><span data-en="Category">分类</span><select id="type" aria-label="按分类筛选"></select></label>
+<label><span data-en="Repository">仓库</span><select id="repo" aria-label="按仓库筛选"></select></label>
+<label><span data-en="Audit">审计</span><select id="audit" aria-label="按审计结果筛选"><option value="" data-en="All results">全部结果</option><option value="0" data-en="All passed">三项通过</option><option value="1" data-en="Warnings">有警告</option><option value="2" data-en="Failed checks">有未通过项</option></select></label>
+<button class="reset clear" data-en="Reset filters">重置筛选</button>
+</div>
+<div class="context" id="context" hidden></div>
+
+<div class="p-title"></div>
+<table aria-label="按安装量降序排列的技能"><thead><tr><th scope="col" data-en="Rank">排名</th><th scope="col"><span data-en="Skill">技能名称</span> <span class="faded">/</span> <span data-en="Repository">仓库</span></th><th scope="col" data-en="Purpose (中文)">核心用途</th><th scope="col" class="num"><span id="metric">累计安装量</span><svg class="ic"><use href="#arrow"/></svg></th><th scope="col" class="trend" data-en="8-week trend">近 8 期走势</th><th scope="col" class="safety"><span data-en="Audits">安全审计</span><a href="#auditnote" title="查看安全审计口径" aria-label="查看安全审计口径"><svg class="ic"><use href="#info"/></svg></a></th><th scope="col"><span class="sr">详情</span></th></tr></thead>
+<tbody id="tbody"></tbody></table>
+<div id="empty" hidden><span data-en="No matching skills.">没有符合条件的技能。</span> <button class="clear reset" data-en="Clear filters">清空筛选</button></div>
+<div class="tablefoot"><span id="count" role="status"></span><span><span data-en="Source">来源</span> <a href="https://www.skills.sh/">skills.sh <svg class="ic"><use href="#external"/></svg></a></span><a href="#method" data-en="Methodology">排名口径</a></div>
+</section>
+<section id="guide" class="chapter" lang="zh-CN">
+<h2 data-en="Selection guide (中文)">选用指南</h2>
+<div class="findings">
+<article class="lead"><div><h3>累计第一和近期第一，差在哪里？</h3>
+<p>按累计安装量，find-skills 是 agent-browser 的 <b>2.17 倍</b>。但在榜单展示的 8 个周数据点中，agent-browser 有 5 期领先，合计多出 <b>167,345</b> 次安装。想找新能力，先查前者。要让 Agent 实际操作网页，先评估后者。</p>
+<div class="legend"><button data-id="1">find-skills <strong>772,906</strong></button><button data-id="2">agent-browser <strong>940,251</strong></button></div></div>
+<figure><div id="duel"></div><figcaption>周安装量按原站顺序排列，末期可能尚未结束。图例数字为 8 期合计。</figcaption></figure></article>
+<div class="briefs"><article><h3>前 30 名里，两个仓库占了 23 席</h3>
+<p><a href="https://github.com/mattpocock/skills">mattpocock/skills</a> 占 18 席，<a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a> 占 5 席，合计贡献总榜前 30 名安装量的 <b>70.8%</b>。成套安装和技能间的调用关系都可能影响排名。例如 <button data-id="6">grill-me</button> 会调用 <button data-id="11">grilling</button>，单独安装入口前应检查依赖。</p></article>
+<article><h3>百万次安装的条目也可能已合并</h3><p>累计第 26 名 <button data-id="25">hyperframes-animation</button> 有 1,006,299 次安装。维护者已在 <a href="https://github.com/heygen-com/hyperframes/commit/688229314fb219c4317351c25483ecc3c56a519b">10 月 21 日的变更</a>中将其并入 <button data-id="4">hyperframes</button>。选用时先查当前仓库，避免照旧榜单寻找已撤下的独立入口。</p></article></div>
+</div>
+<h3 class="sub">按任务挑选</h3><div id="routes"></div>
+</section>
+<section id="method" class="chapter" lang="zh-CN">
+<h2 data-en="Data and methods (中文)">数据与方法</h2>
+<div class="methods">
+<article><h3>统计范围</h3><p>截至 2026 年 12 月 31 日，读取 <a href="https://www.skills.sh/">skills.sh 累计榜</a> 同一页面首批返回的 600 条数据，包含界面折叠的同仓库条目。以“仓库地址 + 技能 ID”区分条目。依照 <a href="https://agentskills.io/home">Agent Skills 开放规范</a>，这里关注通过 SKILL.md 描述任务和流程的技能，可附带脚本或资料。未统计框架本身、模型或私有技能。</p></article>
+<article><h3>两种排名</h3><p>总榜按原始 <code>installs</code> 降序取前 30，近期榜对 <code>weeklyInstalls</code> 的 8 个值求和，再在相同的 600 条记录内取前 10。周数据未给出各期起止日，末期可能不完整。近期榜由本报告计算。每行小图独立缩放，适合看变化，跨行比较请看数字。</p><p>原站顺序与数值有局部差异，例如原第 7 位的安装量高于第 6 位。本报告按数值重排，若并列则保持原顺序。详情保留原站位置。搜索与筛选保留所选榜内名次。</p></article>
+<article><h3>专题样本</h3><p>工作流榜取 <a href="https://www.skills.sh/topic/agent-workflows">Agent workflows 专题</a> 20 项与这 600 条的交集，共 15 项。开发榜选取 13 项，覆盖 Microsoft Foundry 与 Entra、Google agents-cli、Cloudflare、Vercel AI SDK、MCP 和指令编写。办公榜选取 <a href="https://github.com/anthropics/skills">Anthropic</a> 的文档协作与四种常见文件技能。后两组为人工选样。三个专题都按样本内累计安装量排序。五榜合并去重后共 63 项。</p></article>
+<article><h3>数据的含义</h3><p><a href="https://www.skills.sh/docs/faq">站点 FAQ</a> 说明安装数据来自 Skills CLI 的匿名汇总，<a href="https://www.skills.sh/docs/api">字段文档</a> 将累计量定义为去重安装数。它反映该渠道的采用规模，无法衡量独立用户数、使用频率或任务完成率。<a href="https://www.skills.sh/docs/packs">技能包</a> 可一次安装多项，合计安装量可能包含同一用户的多次选择。未将仓库星标计入单项排名。</p></article>
+<article id="auditnote"><h3>审计如何读</h3><p>逐项读取 skills.sh 详情页上的 Gen Agent Trust Hub、Socket 和 Snyk 结果。任一 Fail 标为“未通过”，否则任一 Warn 标为“有警告”，其余标为“通过”。全部 63 项中，23 项通过、20 项有警告、20 项至少一项未通过。只看累计前 30，分别为 12、12、6 项。详情可打开每一份扫描报告。</p><p>自动扫描可能误报或漏报。未通过不足以认定恶意，通过也不保证安全。参考 <a href="https://www.skills.sh/docs">目录说明</a> 与 <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh">Vercel 安全公告</a>，安装前核对仓库所有者、脚本、权限及对外发送的数据。</p></article>
+<article><h3>源码与时效</h3><p>核对 13 个 GitHub 仓库的默认分支，62 项能对应到具名 SKILL.md，链接固定到查阅时的提交。另 1 项指向合并记录。推送日期来自 GitHub 仓库的 <code>pushed_at</code>，按 UTC 展示，仅表示仓库活动。扫描结果与源码可能对应不同版本。目录、安装量和审计状态均会变化。</p><p>本报告依据公开说明、源码与统计数据编写，未批量安装或运行这些技能。适用场景、试用提问和选用建议由本报告整理，未进行统一任务实测。报告本身可离线阅读，查看外部证据需要联网。</p></article>
+</div>
+</section>
+<dialog lang="zh-CN" id="detail" aria-label="技能详情"><div id="detailbody"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<button id="back" class="btn" aria-label="返回榜首" data-en-label="Back to rankings" hidden><svg class="ic"><use href="#up"/></svg></button>
+<script type="application/json" id="data">{% include_relative _data.json %}</script>
+</div>
