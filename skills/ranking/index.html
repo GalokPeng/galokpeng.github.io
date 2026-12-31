@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Skills 排行榜 · 2026 年 12 月 31 日 | Skill Atlas</title>
+<meta name="description" content="按累计安装量和近期周数据比较 63 项 Agent Skills，核对用途、审计结果和源码。">
+<style>*{box-sizing:border-box}
+:root{--ink:#12203a;--blue:#2a55e5;--dim:#5a6982;--rule:#e5eaf3;--bg:#f4f7fc;--width:1200px;--font:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:linear-gradient(180deg,#edf4ff 0,#f5f8fd 460px,var(--bg) 680px);color:var(--ink);font:15px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}a:hover{color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #7699ff;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure{margin:0}
+.wrap{width:min(calc(100% - 112px),var(--width));margin:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ic{display:inline-block;width:18px;height:18px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;z-index:10;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid #dfe6f2}
+.bar,.logo,nav,nav a,.actions,.btn,.meta,.meta span,.tools,.tabs,.controls,.searchbox,.tablefoot,.tablefoot a,.legend,.line,.auditrow,.dtop,footer,footer a,.sourceactions,.example h3,.detailname{display:flex;align-items:center}
+.bar{height:68px}
+.logo{font-family:"Segoe UI Variable Display",var(--font);font-weight:750;letter-spacing:-.85px;font-size:22px;gap:10px;line-height:1}
+.logo svg{width:32px;height:34px}
+nav{margin-left:58px;gap:37px;height:100%}
+nav a{position:relative;height:100%;font-size:14px;font-weight:550;color:var(--dim);white-space:nowrap}
+nav a.active{font-weight:700;color:var(--blue)}
+nav a.active:after,.tabs button[aria-pressed="true"]:after{content:"";position:absolute;bottom:-1px;background:var(--blue);height:3px;left:0;right:0;border-radius:4px 4px 0 0}
+.actions{margin-left:auto;gap:10px}
+.btn{gap:7px;font-size:14px;line-height:1;font-weight:550;height:37px;justify-content:center;background:#fff;border:1px solid #dae2ef;border-radius:9px;padding:0 14px;color:#344664;transition:background-color .15s,border-color .15s}
+.btn:hover,#filterbtn[aria-expanded=true]{color:var(--blue);border-color:#a1b9fa;background:#f1f6ff}
+.print{width:38px;padding:0}
+.download{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 3px 8px #2b50cb14}
+.download:hover{background:#193fbf;border-color:#193fbf;color:#fff}
+.hero{position:relative;height:243px;display:flex;align-items:center}
+.stack{position:absolute;width:48%;height:100%;right:-1.9%;top:0;pointer-events:none}
+.copy{z-index:1;position:relative;padding-bottom:3px}
+h1{font:745 clamp(42px,4vw,56px)/1.2 "Segoe UI Variable Display",var(--font);letter-spacing:-1.9px;color:#101d38}
+.copy p{font-size:16px;color:#425677;margin:15px 0 22px}
+.copy button,.chapter p button,.chapter p a,.tablefoot a:hover,.reset,.textlink{color:var(--blue);font-weight:600}
+.copy button:hover,.chapter p button:hover,.chapter p a:hover,.reset:hover,.textlink:hover{text-decoration:underline;text-underline-offset:3px}
+.meta{color:#5a6d8c;font-size:13px;font-weight:500}
+.meta span{gap:7px}
+.meta span+span:before{content:"";background:#cdd9ed;width:1px;height:13px;margin:0 9px 0 16px}
+.meta .ic{width:16px;height:16px}
+.board{background:white;border:1px solid #e0e7f2;border-radius:18px;box-shadow:0 9px 32px #223f8010,0 2px 3px #223f8003;overflow:clip}
+.tools{justify-content:space-between;gap:15px;min-height:72px;padding:0 27px;border-bottom:1px solid var(--rule)}
+.tabs{gap:29px;min-width:0}
+.tabs button{position:relative;display:flex;align-items:center;gap:6px;height:71px;white-space:nowrap;font-size:15px;font-weight:600;color:#52607a;flex-shrink:0}
+.tabs small{font:600 12px/20px var(--font);color:#677994;min-width:21px;text-align:center;background:#f0f3f8;border-radius:6px;padding:0 5px;font-variant-numeric:tabular-nums}
+.tabs button[aria-pressed="true"],.tabs button:hover{color:var(--blue)}
+.tabs button[aria-pressed="true"] small{background:#e5eeff;color:var(--blue)}
+.controls{gap:10px;flex-shrink:0}
+.searchbox{height:37px;border:1px solid #dce3ef;border-radius:9px;padding:0 11px;gap:8px;color:#8090aa;background:#fbfcff}
+.searchbox:focus-within{border-color:#719cff;box-shadow:0 0 0 3px #ebf1ff}
+.searchbox input{padding:0;outline:none;background:transparent;border:0;font-size:13px;color:var(--ink);width:166px;min-width:0}
+.searchbox input::placeholder{color:#73829b}
+#filterbtn{position:relative;padding:0 12px;font-size:13px}
+#filterbtn.set:after{position:absolute;right:1px;top:1px;width:7px;height:7px;content:"";border-radius:99px;background:var(--blue)}
+#filters,.context{padding:14px 27px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--dim);border-bottom:1px solid var(--rule);font-size:13px}
+#filters label{display:flex;align-items:center;gap:8px}
+select{height:32px;font-size:13px;max-width:226px;border-radius:6px;border:1px solid #d4deed;padding:0 6px;background:white;color:#22344f}
+.context{background:#f3f7ff;padding-block:10px;gap:10px}
+.context .reset{margin-left:auto}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:0 9px;vertical-align:middle}
+thead th{font-weight:550;font-size:13px;color:#657590;background:#f8fafe;height:45px;white-space:nowrap;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{width:7.65%;text-align:center}
+th:nth-child(2){width:26.3%}
+th:nth-child(4){width:14.5%}
+th:nth-child(5){width:15.25%}
+th:nth-child(6){width:10%}
+th:last-child,td:last-child{width:4.35%;padding-left:0;padding-right:22px;text-align:right}
+.faded{color:#aab5c6;margin:0 3px}
+.num{text-align:right;white-space:nowrap}
+.num .ic{width:15px;height:15px;margin-left:3px;stroke-width:2.2;vertical-align:-2px;color:#5374cc}
+.trend,.safety{text-align:center}
+.safety a{display:inline-flex;vertical-align:-2px;margin-left:5px;color:#8394ae}
+.safety .ic{width:15px;height:15px}
+tbody tr{cursor:pointer;transition:background .12s}
+tbody tr:hover,tbody tr:focus-within{background:#f5f8ff}
+tbody td{height:78px;border-bottom:1px solid #e9edf5}
+.position{font-size:16px;font-weight:630;color:#657490}
+.medal{width:36px;height:34px;display:block;margin:auto}
+.line{gap:13px;min-width:0}
+.emblem{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;flex:none;overflow:hidden;line-height:1;box-shadow:inset 0 0 0 1px #1323460b}
+.emblem svg{width:68%;height:68%}
+.emblem.hey svg{width:74%;height:74%}
+.emblem.matt{font:bold 15px/1 var(--font);letter-spacing:-.6px;color:#fff}
+.names{min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.skill{color:#152341;font-size:16px;display:block;text-align:left;font-weight:680;letter-spacing:-.28px;line-height:1.32;overflow-wrap:anywhere}
+.skill.long{font-size:14.5px}
+tr:hover .skill,.skill:focus-visible{color:var(--blue)}
+.repository{display:block;font-size:12.5px;color:#657590;margin-top:4px}
+.brief{color:#384963;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.vol{position:relative;font-size:16px;font-weight:650;line-height:1.35;display:block;letter-spacing:.1px}
+.gauge{display:block;margin:8px 0 0 auto;border-radius:9px;background:#eaf0fc;height:4px;width:min(112px,100%);overflow:hidden}
+.gauge i{display:block;height:100%;background:#547afb;border-radius:9px}
+.spark{width:min(110px,95%);height:38px;vertical-align:middle;overflow:visible}
+.badge{display:inline-flex;white-space:nowrap;align-items:center;font-weight:550;line-height:24px;gap:6px;border-radius:7px;font-size:12px;padding:0 9px}
+.badge:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.l0{background:#e4f8f1;color:#08765b}.l1{background:#fff5de;color:#995500}.l2{background:#ffefef;color:#bf3b45}
+.l1:before{background:#e49711}.l0:before{background:#12aa80}.l2:before{background:#eb5c66}
+.go{color:#91a1bc;stroke-width:1.8;width:17px}
+tr:hover .go{color:var(--blue)}
+.tablefoot{padding:16px 27px;color:var(--dim);gap:20px;font-size:13px}
+.tablefoot span:nth-child(2){margin-left:auto}
+.tablefoot a{display:inline-flex;gap:4px}.tablefoot a .ic{width:13px;height:13px}
+#empty{padding:60px 20px 70px;text-align:center;color:var(--dim);border-bottom:1px solid var(--rule)}
+.chapter{padding-top:56px}
+h2{font-size:28px;font-weight:730;letter-spacing:-.8px;margin-bottom:20px}
+h3{font-size:18px;line-height:1.45;letter-spacing:-.28px}
+.chapter p,.dsection p,.route p{font-size:14px;color:#485974;line-height:1.9;margin-top:10px}
+.chapter p b{color:var(--ink)}
+.chapter p button,.chapter p a{display:inline;font-size:inherit;text-align:left}
+.findings,.methods,#routes{border:1px solid #e0e7f2;background:white;border-radius:16px}
+.lead,.briefs,.methods{display:grid;grid-template-columns:1fr 1fr}
+.lead{align-items:center;gap:44px;padding:28px 33px;border-bottom:1px solid var(--rule)}
+.legend{gap:18px;flex-wrap:wrap;margin-top:16px;font-size:13px}
+.legend button:before{display:inline-block;content:"";width:9px;height:9px;border-radius:50%;background:#416bf1;margin-right:7px}
+.legend button+button:before{background:#039e87}
+.legend strong{margin-left:6px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:12px;text-align:center;color:var(--dim)}
+.briefs article,.methods article{padding:26px 33px 30px;min-width:0;overflow-wrap:anywhere}
+.briefs article+article,.methods article:nth-child(even){border-left:1px solid var(--rule)}
+.methods article:nth-child(n+3){border-top:1px solid var(--rule)}
+.sub{margin:32px 0 14px;font-size:21px}
+.route{display:grid;align-items:center;grid-template-columns:19% 39% 1fr;gap:15px;padding:18px 32px}
+.route+.route{border-top:1px solid var(--rule)}
+.route p{margin:0;line-height:1.7}
+.route div{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:4px 10px;background:#eff4ff;color:#224ecc;font-size:13px;border-radius:7px;line-height:1.6;overflow-wrap:anywhere;font-weight:600}
+.chip:hover{background:#dfe9ff}
+footer{margin:36px 0 0;padding:16px 0 32px;justify-content:space-between;color:var(--dim);font-size:13px}
+footer .ic{width:16px;margin-left:5px}
+#back{position:fixed;bottom:25px;right:14px;width:39px;height:39px;border-radius:50%;box-shadow:0 3px 12px #274a8e18}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);padding:10px 18px;color:white;background:#16284c;border-radius:9px;box-shadow:0 6px 25px #18335420;z-index:12}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(566px,100%);height:100dvh;max-height:100%;max-width:100%;margin:0 0 0 auto;border:none;padding:0;background:white;box-shadow:-14px 0 60px #1029501f;color:var(--ink);overscroll-behavior:contain}
+dialog[open]{animation:enter .18s ease-out}
+@keyframes enter{from{transform:translateX(28px);opacity:.7}}
+dialog::backdrop{background:rgba(12,28,62,.36)}
+.dtop{position:sticky;top:0;background:#fff;justify-content:space-between;z-index:2;padding:18px 30px;border-bottom:1px solid var(--rule);font-size:15px;font-weight:600}
+.dtop .btn{width:33px;height:33px;padding:0}.dtop .ic{width:20px;height:20px}
+.inside{padding:26px 30px 36px}
+.detailname{gap:15px;overflow-wrap:anywhere}
+.detailname .emblem{width:48px;height:48px;border-radius:14px}
+.detailname h2{font-size:23px;line-height:1.25;margin-bottom:4px;letter-spacing:-.45px}
+.detailname a{font-size:14px;color:var(--dim)}
+.detailname a .ic,.auditrow .ic,.aux .ic{width:14px;height:14px;margin-left:3px;vertical-align:-2px}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;gap:16px;padding:16px 20px;border-radius:12px;background:#f2f6ff}
+.stats div+div{border-left:1px solid #d5e1fa;padding-left:25px}
+.stats small{font-size:13px;color:var(--dim)}
+.stats b{display:block;font-size:23px;line-height:1.4}
+.week{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;text-align:center;margin-top:18px;font-variant-numeric:tabular-nums}
+.week small{font-size:11px;color:#3e516e}.week i{background:#d9e4ff;width:45%;display:block;align-self:end;border-radius:4px 4px 0 0;margin:0 auto}
+.week span{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;color:var(--dim);font-size:11px}
+.dsection{margin-top:21px}.dsection h3{font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dsection p{margin-top:6px;line-height:1.75}
+.dsection p.muted,.muted{color:#627590;font-size:12px;margin-top:8px}
+.dsection .chip{margin-top:10px}
+.au-set{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.auditrow{font-size:12px;border-radius:6px;padding:4px 8px;gap:4px}
+.auditrow:hover{text-decoration:underline}
+.example{background:#f6f8fd;padding:15px 17px 17px;border-radius:12px}
+.example button{font-size:13px;color:var(--blue);display:flex;gap:5px;align-items:center}
+.example .ic{width:15px}
+.sourceactions{gap:10px;flex-wrap:wrap;margin-top:14px}
+.sourceactions .btn{font-size:13px;height:34px;padding:0 11px}
+.sourceactions .ic{width:14px}
+.aux{color:var(--blue);font-size:13px}
+.p-title{display:none}
+@media(max-width:1250px){
+.wrap{width:calc(100% - 84px)}.tabs{gap:20px}.tabs button{font-size:14px}.tools{padding:0 23px}.searchbox input{width:148px}
+th:nth-child(2){width:27%}th:nth-child(5){width:14%}
+.emblem{width:36px;height:36px}.line{gap:10px}
+.hero{height:222px}
+}
+@media(max-width:1090px){
+.wrap{width:calc(100% - 56px)}.hero{height:211px}.stack{width:43%;right:-2%}.copy p{font-size:15px}
+.tools{align-items:stretch;flex-direction:column;padding:0;gap:0}
+.tabs{padding:0 22px;gap:28px;border-bottom:1px solid var(--rule)}
+.tabs button{height:55px}
+.controls{padding:12px 22px}.searchbox{flex:1}.searchbox input{flex:1}
+th:nth-child(2){width:28%}th:nth-child(5){width:13.5%}
+th,td{padding:0 6px}.brief{font-size:13px}.skill{font-size:15px}.skill.long{font-size:14px}
+.repository{font-size:12px}.hero h1{font-size:40px}
+#back{right:7px;bottom:14px}
+.route{grid-template-columns:18% 36% 1fr}
+}
+@media(max-width:880px){
+.wrap{width:calc(100% - 42px)}nav{margin-left:33px;gap:21px}
+.hero{height:218px}.hero .copy{max-width:68%}.hero p{margin:10px 0 16px;max-width:92%}.hero h1{font-size:36px}
+.trend{display:none}th:nth-child(2){width:33%}th:nth-child(4){width:16%}th:nth-child(6){width:13%}th:last-child,td:last-child{padding-right:12px}
+.lead{grid-template-columns:1fr;gap:15px}.route{grid-template-columns:25% 1fr}.route p{grid-column:2}
+.route,.briefs article,.methods article,.lead{padding:21px 23px}
+#filters{gap:10px}.chapter{padding-top:37px}
+}
+@media(max-width:720px){
+html{scroll-padding-top:68px}.wrap{width:calc(100% - 28px)}.bar{height:58px}
+nav{margin-left:auto;gap:14px}nav a{font-size:12px}nav a:last-child{display:none}
+.logo{font-size:19px;gap:6px}.logo svg{width:25px;height:27px}
+.print{display:none}.download{height:33px;width:35px;padding:0}.download span{display:none}
+.hero{height:auto;padding:27px 4px 25px}.hero .copy{max-width:100%}
+.stack{width:43%;height:88px;right:0;top:6px;display:none}
+.hero h1{font-size:clamp(28px,6.5vw,35px);letter-spacing:-.9px}
+.copy p{font-size:14px;line-height:1.8}.hero p{margin:10px 0 13px;max-width:none}
+.meta{font-size:12px;flex-wrap:wrap}.meta .ic{width:14px;height:14px}.meta span{gap:5px}
+.meta span+span:before{margin:0 6px 0 11px}
+.board{border-radius:13px}.tabs{padding:0 14px;gap:19px;overflow-x:auto;scrollbar-width:none;scroll-padding-left:14px}
+.tabs button{height:49px;font-size:14px;gap:5px}.tabs button:after{bottom:0!important}
+.tabs small{font-size:11px;min-width:17px;line-height:18px}
+.controls{padding:11px 13px;gap:7px}.searchbox{min-width:0}#filterbtn{padding:0 9px}
+#filters{padding:12px 14px}#filters label{width:100%;justify-content:space-between}#filters select{max-width:calc(100% - 45px);flex:1}
+.context{font-size:12px;padding:10px 14px;display:block}.context .reset{margin-left:6px}
+table,tbody{display:block;width:100%}
+thead,thead tr{display:block}thead tr{height:37px;display:flex;background:#f8fafe;border-bottom:1px solid var(--rule);padding:0 13px;align-items:center}
+thead th{border:0;padding:0;height:auto;font-size:12px;background:none}
+th:first-child{width:40px;text-align:left}
+th:nth-child(2){width:auto}th:nth-child(3),th:nth-child(6),th:last-child{display:none}
+th:nth-child(4){margin-left:auto;width:auto}th.num .ic{width:13px}
+tbody tr{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) max-content;grid-template-rows:auto auto;gap:7px 7px;align-items:start;border-bottom:1px solid var(--rule);padding:15px 13px 14px 9px}
+tbody td{padding:0;border:none;height:auto}
+td:first-child{grid-column:1;grid-row:1;width:100%;text-align:center;padding-top:4px}
+td:nth-child(2){grid-column:2;grid-row:1;align-self:center}td:nth-child(3){grid-column:2/4;grid-row:2}
+td:nth-child(4){grid-column:3;grid-row:1;padding-top:0}
+td:nth-child(6){grid-column:3;grid-row:1;align-self:end;text-align:right;position:relative;top:2px}
+td:last-child{display:none}
+.skill,.skill.long{font-size:14px;line-height:1.3;letter-spacing:-.2px}
+.line{gap:8px;min-height:41px}.emblem{width:31px;height:31px;border-radius:9px}
+.repository{font-size:11px;margin-top:3px}.medal{width:29px;height:28px}
+.vol{font-size:14px}.gauge{display:none}.position{font-size:14px}
+.brief{font-size:12.5px;color:#50617b}.badge{font-size:10.5px;line-height:18px;gap:4px;padding:0 6px;border-radius:5px}
+.badge:before{width:5px;height:5px}
+.tablefoot{padding:13px 14px;font-size:12px;gap:10px;flex-wrap:wrap}
+.chapter h2{font-size:23px;margin-bottom:13px}
+.briefs,.methods,.route{grid-template-columns:1fr}
+.route{gap:9px}.route p{grid-column:auto}.route b{font-size:16px}
+.briefs article+article,.methods article:nth-child(even){border-left:0;border-top:1px solid var(--rule)}
+.briefs article,.methods article,.lead,.route{padding:19px}
+.legend{gap:5px 16px}.chapter h3{font-size:17px}
+.dtop{padding:13px 17px}.inside{padding:22px 17px 36px}
+.detailname h2{font-size:20px}.detailname .emblem{width:40px;height:40px}
+.stats{padding:13px 15px}.stats div+div{padding-left:15px}.stats b{font-size:20px}
+.week small{font-size:clamp(8px,2.45vw,11px)}.week{gap:0}
+#back{opacity:.94;width:34px;height:34px}
+}
+@media(max-width:370px){
+.meta{font-size:11px}.meta span+span:before{margin:0 3px 0 6px}
+.line .emblem{display:none}nav{gap:11px}.logo{font-size:17px}.btn.download{width:30px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:white!important}.wrap{width:100%}
+header,.stack,.tools,.tablefoot,.go,#filters,.reset,#back,dialog,.toast,footer,.context .ic{display:none!important}
+.hero{height:auto;padding:0 0 14px}.hero .copy{max-width:none}h1,.hero h1{font-size:25px}
+.copy p{margin:6px 0;font-size:12px}.meta{font-size:11px}
+.board{overflow:visible;box-shadow:none;border-radius:0}
+.p-title{display:block;padding:8px 10px;font-size:13px;font-weight:600}
+thead{display:table-header-group}table{display:table}tr{break-inside:avoid}tbody td{height:48px}thead th{height:32px}
+td,th,.brief,.skill,.skill.long,.vol,.position,.chapter p{font-size:11px}.emblem{width:26px;height:26px}
+.repository,.badge{font-size:10px}.badge{line-height:19px}.trend{display:table-cell}
+.medal{height:26px}.chapter{break-before:page;padding-top:0}.spark{height:27px}
+.chapter h2{font-size:20px;margin-bottom:10px}.chapter h3{font-size:14px}.chapter .sub{margin:14px 0 8px}
+.lead,.route,.briefs article,.methods article{padding:10px 16px}
+.lead,.briefs,.methods{grid-template-columns:1fr 1fr}.chip,.route b,figcaption,.legend{font-size:10px}.route{grid-template-columns:16% 40% 1fr;gap:5px;font-size:10px}.route p{grid-column:auto}
+.chapter p{line-height:1.6;margin-top:3px}.route p{margin-top:0}.chapter article,.route{break-inside:avoid}
+}
+@media screen and (max-width:720px){
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 3px;padding:9px 7px;overflow:visible}
+.tabs button{height:34px;font-size:clamp(11px,3.15vw,14px);justify-content:center;border-radius:7px;gap:4px}
+.tabs button[aria-pressed="true"]{background:#eaf0ff}.tabs button[aria-pressed="true"]:after{display:none}
+.tabs small{font-size:10px;background:transparent!important;color:inherit;padding:0;min-width:auto}
+.copy p{text-wrap:balance}
+}
+@media screen and (min-width:721px) and (max-width:890px){
+.brief{text-wrap:balance}.copy p{text-wrap:balance}
+}
+@media screen and (max-width:360px){.tabs small{display:none}}
+@media print{.tabs{display:none}}
+@media print{
+ .hero p{max-width:none;margin:6px 0;white-space:nowrap}.hero{display:block;padding-bottom:9px}
+ .board tbody tr,.board tbody tr:focus-within{background:white}
+ th:first-child,td:first-child{width:7%}th:nth-child(2){width:27%}th:nth-child(4){width:14%}th:nth-child(5){width:14%}th:nth-child(6){width:10%}th:last-child,td:last-child{width:2%}
+ td,th{padding:0 6px}tbody td{height:40px}.vol{font-size:11px}.gauge{height:3px;width:76px;margin-top:3px}.repository{margin-top:0}.skill{line-height:1.3}
+ .route{min-height:56px}.board th:last-child,.board td:last-child{padding:0}
+}
+@media screen and (max-width:720px){
+ .context .ic{margin-right:6px}
+}
+@media screen and (min-width:375px) and (max-width:720px){
+ .stack{display:block;right:0;top:2px;height:76px;width:clamp(94px,29vw,167px)}
+}
+@media print{tbody td{height:37px}.gauge{height:2px}.spark{height:24px}}
+</style><noscript><style>.board,.actions,.sub,#routes,.lead figure{display:none}.lead{display:block}.alternate{background:white;border-radius:14px;padding:22px;overflow-wrap:anywhere}.alternate a{color:var(--blue);font-weight:600}.alternate li{padding:9px 0;border-bottom:1px solid var(--rule)}.alternate ol{padding-left:28px}.alternate h3{margin-top:28px}button{cursor:default}</style></noscript></head>
+<body id="top">
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="brand" viewBox="0 0 36 36"><path d="m2 23 16 8 16-8v5l-16 8-16-8Z" fill="#2546C7"/><path d="m2 15 16 8 16-8v5l-16 8-16-8Z" fill="#5487FF"/><path d="M2 10 18 2 34 10 18 18Z" fill="#315AF4"/><path d="m8 10 10-5 6 3-10 5Z" fill="#709AFF"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 12h1"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.6"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h1m3 0h1m3 0h.3M8 17h1m3 0h1"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 19a2 2 0 0 1 2-2h13M9 3v7l2-1.6 2 1.6V3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="verified" viewBox="0 0 24 24"><path d="M12 2 21 6v5c0 5-4 9-9 11-5-2-9-6-9-11V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a href="#top" class="logo" aria-label="Skill Atlas 首页"><svg aria-hidden="true"><use href="#brand"/></svg>Skill Atlas</a>
+<nav aria-label="报告导航"><a class="active" href="#top">技能排行</a><a href="#guide">选用指南</a><a href="#method">数据与方法</a></nav>
+<div class="actions"><button class="btn print" aria-label="打印报告" title="打印当前榜单与报告" onclick="window.print()"><svg class="ic"><use href="#printer"/></svg></button><button class="btn download" id="export" aria-label="导出 CSV" title="导出当前筛选结果"><svg class="ic"><use href="#down"/></svg><span>导出 CSV</span></button></div></div></header>
+<main>
+<section class="hero wrap" aria-labelledby="heading"><svg viewBox="0 0 560 240" fill="none" class="stack" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="cap" x1="0.1" y1="0.25" x2=".85" y2=".86"><stop stop-color="#6BA6FF"/><stop offset=".37" stop-color="#4276FF"/><stop offset=".8" stop-color="#254BEC"/><stop offset="1" stop-color="#1734CB"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#4967ED"/><stop offset=".425" stop-color="#244BEF"/><stop offset=".5" stop-color="#4868FC"/><stop offset=".57" stop-color="#1839CE"/><stop offset="1" stop-color="#0F26A5"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#DBEAFF"/><stop offset=".42" stop-color="#91AEFA"/><stop offset=".5" stop-color="#DAEBFF"/><stop offset=".56" stop-color="#82A4F9"/><stop offset="1" stop-color="#5683EE"/></linearGradient>
+ <linearGradient id="glaze" x2=".9" y2=".56"><stop stop-color="#fff"/><stop offset=".59" stop-color="#C6DBFF"/><stop offset="1" stop-color="#EEF6FF"/></linearGradient>
+ <linearGradient id="lg"><stop stop-color="#315AF0" stop-opacity="0"/><stop offset=".5" stop-color="#315AF0" stop-opacity=".48"/><stop offset="1" stop-color="#315AF0" stop-opacity=".05"/></linearGradient>
+ <radialGradient id="blur"><stop stop-color="#9CBDFF" stop-opacity=".64"/><stop offset="1" stop-color="#D5E7FF" stop-opacity="0"/></radialGradient>
+ <radialGradient id="fade"><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="dust"><ellipse cx="292" cy="130" rx="292" ry="123" fill="url(#fade)"/></mask>
+ <pattern id="dots" width="24" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#91B3F7"/><circle cx="13" cy="7" r="1" fill="#91B3F7"/></pattern>
+ <pattern id="plane" width="96" height="48" patternUnits="userSpaceOnUse"><path d="M0 0 96 48 M0 48 96 0" stroke="#A4BDED" stroke-width=".65"/></pattern>
+ <path id="plate" d="M-104 -8 -17 -51 Q0 -59 17 -51 L104 -8 Q120 0 104 8 L17 51 Q0 59 -17 51 L-104 8 Q-120 0 -104 -8Z"/>
+ <path id="side" d="M-112 0Q-112 4 -104 8 L-17 51Q0 59 17 51L104 8Q112 4 112 0V12Q112 16 104 20L17 63 Q0 71 -17 63L-104 20Q-112 16 -112 12Z"/>
+ <filter id="shade" x="-40%" y="-60%" width="180%" height="230%"><feGaussianBlur stdDeviation="8"/></filter>
+ <g id="glass"><use href="#side" fill="url(#rim)" stroke="#86A6F3" stroke-width=".7"/><use href="#plate" fill="url(#glaze)" stroke="#F9FCFF" stroke-width="1.6"/><use href="#plate" transform="scale(.91)" stroke="#8EADFA" stroke-opacity=".88" stroke-width="1"/><use href="#plate" transform="translate(0 -5) scale(.91 .86)" fill="#4161DD" opacity=".42" filter="url(#shade)"/><path d="m45 42 39 -19" stroke="#FCFFFF" stroke-width="2.1" stroke-linecap="round"/><path d="m-86 23 3 1.5m5 2.5 3 1.5m5 2.5 3 1.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+ <g id="node"><ellipse rx="8" ry="4.25" fill="#fff" stroke="#B4CAFF"/><ellipse rx="4" ry="2.15" fill="#4D72F8"/></g>
+ <g id="unit"><path d="M-10 -5 0 -10 10 -5 0 0Z" fill="#A7CCFF"/><path d="M-10 -5 0 0 0 11 -10 6Z" fill="#6B9AF6"/><path d="M10 -5 0 0 0 11 10 6Z" fill="#3869E9"/></g>
+</defs>
+<ellipse cx="306" cy="132" rx="260" ry="114" fill="url(#blur)"/>
+<g mask="url(#dust)"><path fill="url(#plane)" d="M0 0H560V240H0Z" opacity=".47"/><path fill="url(#dots)" d="M0 0H560V240H0Z" opacity=".66"/></g>
+<g stroke="url(#lg)" stroke-width="1.35" stroke-linejoin="round">
+<path d="M-10 111 83 157H133L211 118H357L458 68H509L569 38"/>
+<path d="M46 191 174 127H211L296 85H391L445 112H481L569 156"/>
+<path d="M52 84 162 139M200 220 292 174H398L477 134H511L557 111"/>
+<path d="M106 35 163 64H211L304 111 447 182H511L551 203"/>
+</g>
+<g stroke="#89A7F6" stroke-width="1" stroke-dasharray="3 4"><path d="M134 108 V144L203 179V193M401 130 452 155V121M423 81V50M355 183 388 200H432"/></g>
+<use href="#node" x="134" y="144"/><use href="#node" x="203" y="193"/><use href="#node" x="452" y="155"/><use href="#node" x="423" y="81"/><use href="#node" x="163" y="64"/><use href="#node" x="432" y="200"/>
+<use href="#unit" transform="translate(134 105) scale(1.07)"/><use href="#unit" transform="translate(423 41) scale(.76)"/><use href="#unit" transform="translate(452 114) scale(1.28)"/><use href="#unit" transform="translate(201 39) scale(.6)" opacity=".78"/><use href="#unit" transform="translate(378 203) scale(.52)"/>
+<g transform="translate(297 146)">
+<use href="#plate" transform="translate(0 22) scale(1.06 .99)" fill="#5879DA" opacity=".32" filter="url(#shade)"/>
+<use href="#glass"/>
+<use href="#glass" y="-39"/>
+<g transform="translate(0 -78)">
+<use href="#side" fill="url(#edge)"/>
+<use href="#plate" fill="url(#cap)" stroke="#88B2FF" stroke-width=".85"/>
+<use href="#plate" transform="scale(.925)" stroke="#C4E2FF" stroke-opacity=".4"/>
+<path d="m-92 20 5 2.5m6 3 5 2.5m6 3 5 2.5" stroke="#A8CCFF" stroke-width="3" stroke-linecap="round"/>
+<g transform="matrix(1 .49 -1 .49 2 -2)" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-18 -15 -35 0 -18 15 M18 -15 35 0 18 15 M6 -26 -6 26"/>
+</g></g></g>
+</svg>
+
+<div class="copy"><h1 id="heading">Agent Skills 排行榜</h1>
+<p><button data-id="1">find-skills</button> 累计安装量第一，<button data-id="2">agent-browser</button> 近 8 期安装量合计第一。</p>
+<div class="meta"><span><svg class="ic"><use href="#calendar"/></svg>2026 年 12 月 31 日</span><span><svg class="ic"><use href="#layers"/></svg>63 项技能</span><span><svg class="ic"><use href="#book"/></svg>13 个仓库</span></div>
+</div>
+</section>
+<div class="wrap">
+<noscript><section class="alternate"><h2>安装量排名</h2><p>目前为静态阅读模式，点击技能名称可查看目录详情。启用 JavaScript 后可搜索、筛选和导出数据。</p><h3>累计安装榜前 30 名</h3><ol><li><a href="https://www.skills.sh/vercel-labs/skills/find-skills">find-skills</a>　<b>4,957,402</b>　有警告<br><small>vercel-labs/skills</small>　按任务搜索和筛选可安装的技能　<a href="https://github.com/vercel-labs/skills/blob/d39719a60cc463f507bec94c362b15b2bdd08a4e/skills/find-skills/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/vercel-labs/agent-browser/agent-browser">agent-browser</a>　<b>2,286,539</b>　有警告<br><small>vercel-labs/agent-browser</small>　自动操作网页、提取数据和截图　<a href="https://github.com/vercel-labs/agent-browser/blob/e8d8cd2531f4b945c2d442b23cdadad7f80d3b80/skills/agent-browser/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-cli">hyperframes-cli</a>　<b>2,103,477</b>　未通过<br><small>heygen-com/hyperframes</small>　创建、检查并渲染视频项目　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-cli/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes">hyperframes</a>　<b>2,082,481</b>　有警告<br><small>heygen-com/hyperframes</small>　用 HTML 编排视频场景与时间线　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/media-use">media-use</a>　<b>1,975,325</b>　未通过<br><small>heygen-com/hyperframes</small>　准备视频素材、配音与音轨　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/media-use/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-registry">hyperframes-registry</a>　<b>1,835,704</b>　有警告<br><small>heygen-com/hyperframes</small>　查找并接入可编辑的视频组件　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-registry/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/grill-me">grill-me</a>　<b>1,789,761</b>　通过<br><small>mattpocock/skills</small>　通过连续提问检验方案　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grill-me/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/grill-with-docs">grill-with-docs</a>　<b>1,511,014</b>　通过<br><small>mattpocock/skills</small>　追问设计细节并记录架构决策　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/improve-codebase-architecture">improve-codebase-architecture</a>　<b>1,430,832</b>　有警告<br><small>mattpocock/skills</small>　定位架构问题并生成重构报告　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/improve-codebase-architecture/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/tdd">tdd</a>　<b>1,409,994</b>　通过<br><small>mattpocock/skills</small>　按用户行为逐项写测试、做实现　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/grilling">grilling</a>　<b>1,355,882</b>　有警告<br><small>mattpocock/skills</small>　按决策依赖分轮澄清需求　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/anthropics/skills/frontend-design">frontend-design</a>　<b>1,316,716</b>　通过<br><small>anthropics/skills</small>　设计并实现有辨识度的网页界面　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/setup-matt-pocock-skills">setup-matt-pocock-skills</a>　<b>1,304,028</b>　有警告<br><small>mattpocock/skills</small>　配置项目工单、标签和文档位置　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/setup-matt-pocock-skills/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/handoff">handoff</a>　<b>1,299,835</b>　通过<br><small>mattpocock/skills</small>　为下一次会话整理交接文档　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/handoff/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/prototype">prototype</a>　<b>1,239,239</b>　通过<br><small>mattpocock/skills</small>　制作小型原型验证一个设计问题　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/triage">triage</a>　<b>1,218,635</b>　未通过<br><small>mattpocock/skills</small>　分类工单并整理可执行的任务说明　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/triage/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/remotion-dev/skills/remotion-best-practices">remotion-best-practices</a>　<b>1,206,882</b>　未通过<br><small>remotion-dev/skills</small>　为 Remotion 项目选择制作流程　<a href="https://github.com/remotion-dev/skills/blob/82b4a2d87e24bab5384976b91a8aa2ed3da4162a/skills/remotion-best-practices/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/domain-modeling">domain-modeling</a>　<b>1,168,904</b>　通过<br><small>mattpocock/skills</small>　统一业务术语并记录关键决策　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/domain-modeling/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/codebase-design">codebase-design</a>　<b>1,123,475</b>　通过<br><small>mattpocock/skills</small>　划分模块职责并简化接口　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/teach">teach</a>　<b>1,098,057</b>　有警告<br><small>mattpocock/skills</small>　把长期学习任务拆成课程与练习　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/teach/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/diagnosing-bugs">diagnosing-bugs</a>　<b>1,092,375</b>　未通过<br><small>mattpocock/skills</small>　复现复杂故障并排查性能回退　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/code-review">code-review</a>　<b>1,060,753</b>　有警告<br><small>mattpocock/skills</small>　对照需求与代码规范审查变更　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/code-review/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines">web-design-guidelines</a>　<b>1,037,900</b>　通过<br><small>vercel-labs/agent-skills</small>　检查网页可访问性与交互规范　<a href="https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices">vercel-react-best-practices</a>　<b>1,030,780</b>　通过<br><small>vercel-labs/agent-skills</small>　优化 React 与 Next.js 性能　<a href="https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/implement">implement</a>　<b>1,018,809</b>　有警告<br><small>mattpocock/skills</small>　依据规格或工单实现并审查代码　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/implement/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-animation">hyperframes-animation</a>　<b>1,006,299</b>　通过<br><small>heygen-com/hyperframes</small>　历史条目，动画指南已并入主技能　<a href="https://github.com/heygen-com/hyperframes/commit/688229314fb219c4317351c25483ecc3c56a519b">合并记录</a></li><li><a href="https://www.skills.sh/mattpocock/skills/ask-matt">ask-matt</a>　<b>989,349</b>　有警告<br><small>mattpocock/skills</small>　在同一仓库内挑选合适的技能　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/to-spec">to-spec</a>　<b>971,159</b>　通过<br><small>mattpocock/skills</small>　将已讨论的需求整理成规格说明　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-spec/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/microsoft/azure-skills/microsoft-foundry">microsoft-foundry</a>　<b>970,430</b>　未通过<br><small>microsoft/azure-skills</small>　在 Microsoft Foundry 构建和评估 Agent　<a href="https://github.com/microsoft/azure-skills/blob/e64f40c83efc03501dd1d264bc6d8a5df3eff10f/skills/microsoft-foundry/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/to-tickets">to-tickets</a>　<b>964,655</b>　有警告<br><small>mattpocock/skills</small>　把方案拆成有先后依赖的工单　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-tickets/SKILL.md">源码</a></li></ol><h3>近 8 期安装量前 10 名</h3><ol><li><a href="https://www.skills.sh/vercel-labs/agent-browser/agent-browser">agent-browser</a>　<b>940,251</b>　有警告<br><small>vercel-labs/agent-browser</small>　自动操作网页、提取数据和截图　<a href="https://github.com/vercel-labs/agent-browser/blob/e8d8cd2531f4b945c2d442b23cdadad7f80d3b80/skills/agent-browser/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/vercel-labs/skills/find-skills">find-skills</a>　<b>772,906</b>　有警告<br><small>vercel-labs/skills</small>　按任务搜索和筛选可安装的技能　<a href="https://github.com/vercel-labs/skills/blob/d39719a60cc463f507bec94c362b15b2bdd08a4e/skills/find-skills/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes">hyperframes</a>　<b>708,997</b>　有警告<br><small>heygen-com/hyperframes</small>　用 HTML 编排视频场景与时间线　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/media-use">media-use</a>　<b>694,343</b>　未通过<br><small>heygen-com/hyperframes</small>　准备视频素材、配音与音轨　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/media-use/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-cli">hyperframes-cli</a>　<b>693,698</b>　未通过<br><small>heygen-com/hyperframes</small>　创建、检查并渲染视频项目　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-cli/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/hyperframes-registry">hyperframes-registry</a>　<b>668,630</b>　有警告<br><small>heygen-com/hyperframes</small>　查找并接入可编辑的视频组件　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-registry/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/reverse-any-video">reverse-any-video</a>　<b>554,848</b>　未通过<br><small>heygen-com/hyperframes</small>　将已有视频整理成可编辑项目　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/reverse-any-video/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/heygen-com/hyperframes/style-sampling">style-sampling</a>　<b>550,424</b>　有警告<br><small>heygen-com/hyperframes</small>　按既定视觉风格策划系列视频　<a href="https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/style-sampling/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/remotion-dev/skills/remotion-best-practices">remotion-best-practices</a>　<b>453,548</b>　未通过<br><small>remotion-dev/skills</small>　为 Remotion 项目选择制作流程　<a href="https://github.com/remotion-dev/skills/blob/82b4a2d87e24bab5384976b91a8aa2ed3da4162a/skills/remotion-best-practices/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/remotion-dev/skills/remotion-render">remotion-render</a>　<b>423,024</b>　未通过<br><small>remotion-dev/skills</small>　从 Remotion 项目导出视频或静帧　<a href="https://github.com/remotion-dev/skills/blob/82b4a2d87e24bab5384976b91a8aa2ed3da4162a/skills/remotion-render/SKILL.md">源码</a></li></ol><h3>Agent 工作流榜</h3><ol><li><a href="https://www.skills.sh/vercel-labs/skills/find-skills">find-skills</a>　<b>4,957,402</b>　有警告<br><small>vercel-labs/skills</small>　按任务搜索和筛选可安装的技能　<a href="https://github.com/vercel-labs/skills/blob/d39719a60cc463f507bec94c362b15b2bdd08a4e/skills/find-skills/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/vercel-labs/agent-browser/agent-browser">agent-browser</a>　<b>2,286,539</b>　有警告<br><small>vercel-labs/agent-browser</small>　自动操作网页、提取数据和截图　<a href="https://github.com/vercel-labs/agent-browser/blob/e8d8cd2531f4b945c2d442b23cdadad7f80d3b80/skills/agent-browser/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/brainstorming">brainstorming</a>　<b>481,518</b>　未通过<br><small>obra/superpowers</small>　先讨论备选方案，再确认设计　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/anthropics/skills/skill-creator">skill-creator</a>　<b>479,175</b>　有警告<br><small>anthropics/skills</small>　创建、评测并持续改进技能　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/systematic-debugging">systematic-debugging</a>　<b>395,719</b>　通过<br><small>obra/superpowers</small>　从可复现的证据追查故障根因　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/writing-plans">writing-plans</a>　<b>351,918</b>　通过<br><small>obra/superpowers</small>　把确定的规格拆成可测试步骤　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/verification-before-completion">verification-before-completion</a>　<b>332,876</b>　通过<br><small>obra/superpowers</small>　在交付前用最新结果核实完成情况　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/test-driven-development">test-driven-development</a>　<b>328,368</b>　通过<br><small>obra/superpowers</small>　用先失败后通过的测试约束修改　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/requesting-code-review">requesting-code-review</a>　<b>325,192</b>　未通过<br><small>obra/superpowers</small>　准备上下文并发起独立代码审查　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/executing-plans">executing-plans</a>　<b>305,894</b>　通过<br><small>obra/superpowers</small>　在当前会话中按计划逐项实现　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/subagent-driven-development">subagent-driven-development</a>　<b>298,007</b>　未通过<br><small>obra/superpowers</small>　分派实现任务并逐项检查交付物　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/dispatching-parallel-agents">dispatching-parallel-agents</a>　<b>276,362</b>　通过<br><small>obra/superpowers</small>　并行处理互不依赖的任务　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/using-git-worktrees">using-git-worktrees</a>　<b>275,479</b>　未通过<br><small>obra/superpowers</small>　用 Git 工作树隔离并行改动　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/obra/superpowers/finishing-a-development-branch">finishing-a-development-branch</a>　<b>272,715</b>　通过<br><small>obra/superpowers</small>　验证分支并选择合并或保留方案　<a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/browser-use/browser-use/browser-use">browser-use</a>　<b>102,209</b>　未通过<br><small>browser-use/browser-use</small>　通过 CDP 操作本地或云端浏览器　<a href="https://github.com/browser-use/browser-use/blob/fb2d8d0d31b2ad1203c291c9f304a53e833d360f/skills/browser-use/SKILL.md">源码</a></li></ol><h3>Agent 开发选集</h3><ol><li><a href="https://www.skills.sh/microsoft/azure-skills/microsoft-foundry">microsoft-foundry</a>　<b>970,430</b>　未通过<br><small>microsoft/azure-skills</small>　在 Microsoft Foundry 构建和评估 Agent　<a href="https://github.com/microsoft/azure-skills/blob/e64f40c83efc03501dd1d264bc6d8a5df3eff10f/skills/microsoft-foundry/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/microsoft/azure-skills/entra-agent-id">entra-agent-id</a>　<b>726,692</b>　未通过<br><small>microsoft/azure-skills</small>　为 Agent 分配独立的 Entra 身份　<a href="https://github.com/microsoft/azure-skills/blob/e64f40c83efc03501dd1d264bc6d8a5df3eff10f/skills/entra-agent-id/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/mattpocock/skills/writing-for-agents">writing-for-agents</a>　<b>714,654</b>　通过<br><small>mattpocock/skills</small>　编写 Agent 能稳定遵循的项目指引　<a href="https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/writing-for-agents/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-adk-code">google-agents-cli-adk-code</a>　<b>672,132</b>　未通过<br><small>google/agents-cli</small>　用 Google ADK 接入工具和子 Agent　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-adk-code/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-deploy">google-agents-cli-deploy</a>　<b>671,061</b>　未通过<br><small>google/agents-cli</small>　为 Agent 选择部署目标与回滚方式　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-deploy/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-publish">google-agents-cli-publish</a>　<b>670,881</b>　有警告<br><small>google/agents-cli</small>　将已部署的 Agent 登记到企业目录　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-publish/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-workflow">google-agents-cli-workflow</a>　<b>668,684</b>　有警告<br><small>google/agents-cli</small>　规划从创建到上线的 Agent 流程　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-workflow/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-eval">google-agents-cli-eval</a>　<b>668,658</b>　有警告<br><small>google/agents-cli</small>　用样例集评估 Agent 的任务表现　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-eval/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-scaffold">google-agents-cli-scaffold</a>　<b>668,501</b>　有警告<br><small>google/agents-cli</small>　从模板创建或升级 Agent 项目　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-scaffold/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/google/agents-cli/google-agents-cli-observability">google-agents-cli-observability</a>　<b>668,464</b>　有警告<br><small>google/agents-cli</small>　追踪 Agent 的调用、延迟和成本　<a href="https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-observability/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/cloudflare/skills/agents-sdk">agents-sdk</a>　<b>168,081</b>　有警告<br><small>cloudflare/skills</small>　在 Cloudflare 上开发有状态的 Agent　<a href="https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/agents-sdk/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/anthropics/skills/mcp-builder">mcp-builder</a>　<b>165,105</b>　未通过<br><small>anthropics/skills</small>　将外部服务封装为 MCP 工具　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/mcp-builder/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/vercel/ai/ai-sdk">ai-sdk</a>　<b>74,886</b>　通过<br><small>vercel/ai</small>　用 Vercel AI SDK 接入模型和工具　<a href="https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/skills/ai-sdk/SKILL.md">源码</a></li></ol><h3>文档办公选集</h3><ol><li><a href="https://www.skills.sh/anthropics/skills/pptx">pptx</a>　<b>288,469</b>　未通过<br><small>anthropics/skills</small>　制作、编辑和检查 PowerPoint 演示稿　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pptx/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/anthropics/skills/pdf">pdf</a>　<b>260,741</b>　未通过<br><small>anthropics/skills</small>　提取、拆合或识别 PDF 内容　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pdf/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/anthropics/skills/docx">docx</a>　<b>248,090</b>　未通过<br><small>anthropics/skills</small>　按样式创建和编辑 Word 文件　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/docx/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/anthropics/skills/xlsx">xlsx</a>　<b>227,298</b>　通过<br><small>anthropics/skills</small>　分析电子表格并检查公式与格式　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/xlsx/SKILL.md">源码</a></li><li><a href="https://www.skills.sh/anthropics/skills/doc-coauthoring">doc-coauthoring</a>　<b>119,582</b>　通过<br><small>anthropics/skills</small>　协作起草并从读者角度检查文档　<a href="https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/doc-coauthoring/SKILL.md">源码</a></li></ol></section></noscript><section id="rank" class="board" aria-label="技能排行">
+<div class="tools"><div class="tabs" role="group" aria-label="选择榜单" id="tabs"></div>
+<div class="controls">
+<label class="searchbox"><svg class="ic"><use href="#search"/></svg><input id="q" type="search" placeholder="搜索技能、用途或仓库" aria-label="搜索全部技能、用途或仓库" autocomplete="off" maxlength="80"></label>
+<button class="btn" id="filterbtn" aria-expanded="false" aria-controls="filters"><svg class="ic"><use href="#filter"/></svg>筛选</button>
+</div></div>
+<div id="filters" hidden>
+<label>分类<select id="type" aria-label="按分类筛选"></select></label>
+<label>仓库<select id="repo" aria-label="按仓库筛选"></select></label>
+<label>审计<select id="audit" aria-label="按审计结果筛选"><option value="">全部结果</option><option value="0">三项通过</option><option value="1">有警告</option><option value="2">有未通过项</option></select></label>
+<button class="reset clear">重置筛选</button>
+</div>
+<div class="context" id="context" hidden></div>
+
+<div class="p-title"></div>
+<table aria-label="按安装量降序排列的技能"><thead><tr><th scope="col">排名</th><th scope="col">技能名称 <span class="faded">/</span> 仓库</th><th scope="col">核心用途</th><th scope="col" class="num"><span id="metric">累计安装量</span><svg class="ic"><use href="#arrow"/></svg></th><th scope="col" class="trend">近 8 期走势</th><th scope="col" class="safety">安全审计<a href="#auditnote" title="查看安全审计口径" aria-label="查看安全审计口径"><svg class="ic"><use href="#info"/></svg></a></th><th scope="col"><span class="sr">详情</span></th></tr></thead>
+<tbody id="tbody"></tbody></table>
+<div id="empty" hidden>没有符合条件的技能。<button class="clear reset">清空筛选</button></div>
+<div class="tablefoot"><span id="count" role="status"></span><span>来源 <a href="https://www.skills.sh/">skills.sh <svg class="ic"><use href="#external"/></svg></a></span><a href="#method">排名口径</a></div>
+</section>
+<section id="guide" class="chapter">
+<h2>选用指南</h2>
+<div class="findings">
+<article class="lead"><div><h3>累计第一和近期第一，差在哪里？</h3>
+<p>按累计安装量，find-skills 是 agent-browser 的 <b>2.17 倍</b>。但在榜单展示的 8 个周数据点中，agent-browser 有 5 期领先，合计多出 <b>167,345</b> 次安装。想找新能力，先查前者。要让 Agent 实际操作网页，先评估后者。</p>
+<div class="legend"><button data-id="1">find-skills <strong>772,906</strong></button><button data-id="2">agent-browser <strong>940,251</strong></button></div></div>
+<figure><div id="duel"></div><figcaption>周安装量按原站顺序排列，末期可能尚未结束。图例数字为 8 期合计。</figcaption></figure></article>
+<div class="briefs"><article><h3>前 30 名里，两个仓库占了 23 席</h3>
+<p><a href="https://github.com/mattpocock/skills">mattpocock/skills</a> 占 18 席，<a href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a> 占 5 席，合计贡献总榜前 30 名安装量的 <b>70.8%</b>。成套安装和技能间的调用关系都可能影响排名。例如 <button data-id="6">grill-me</button> 会调用 <button data-id="11">grilling</button>，单独安装入口前应检查依赖。</p></article>
+<article><h3>百万次安装的条目也可能已合并</h3><p>累计第 26 名 <button data-id="25">hyperframes-animation</button> 有 1,006,299 次安装。维护者已在 <a href="https://github.com/heygen-com/hyperframes/commit/688229314fb219c4317351c25483ecc3c56a519b">10 月 21 日的变更</a>中将其并入 <button data-id="4">hyperframes</button>。选用时先查当前仓库，避免照旧榜单寻找已撤下的独立入口。</p></article></div>
+</div>
+<h3 class="sub">按任务挑选</h3><div id="routes"></div>
+</section>
+<section id="method" class="chapter">
+<h2>数据与方法</h2>
+<div class="methods">
+<article><h3>统计范围</h3><p>截至 2026 年 12 月 31 日，读取 <a href="https://www.skills.sh/">skills.sh 累计榜</a> 同一页面首批返回的 600 条数据，包含界面折叠的同仓库条目。以“仓库地址 + 技能 ID”区分条目。依照 <a href="https://agentskills.io/home">Agent Skills 开放规范</a>，这里关注通过 SKILL.md 描述任务和流程的技能，可附带脚本或资料。未统计框架本身、模型或私有技能。</p></article>
+<article><h3>两种排名</h3><p>总榜按原始 <code>installs</code> 降序取前 30，近期榜对 <code>weeklyInstalls</code> 的 8 个值求和，再在相同的 600 条记录内取前 10。周数据未给出各期起止日，末期可能不完整。近期榜由本报告计算。每行小图独立缩放，适合看变化，跨行比较请看数字。</p><p>原站顺序与数值有局部差异，例如原第 7 位的安装量高于第 6 位。本报告按数值重排，若并列则保持原顺序。详情保留原站位置。搜索与筛选保留所选榜内名次。</p></article>
+<article><h3>专题样本</h3><p>工作流榜取 <a href="https://www.skills.sh/topic/agent-workflows">Agent workflows 专题</a> 20 项与这 600 条的交集，共 15 项。开发榜选取 13 项，覆盖 Microsoft Foundry 与 Entra、Google agents-cli、Cloudflare、Vercel AI SDK、MCP 和指令编写。办公榜选取 <a href="https://github.com/anthropics/skills">Anthropic</a> 的文档协作与四种常见文件技能。后两组为人工选样。三个专题都按样本内累计安装量排序。五榜合并去重后共 63 项。</p></article>
+<article><h3>数据的含义</h3><p><a href="https://www.skills.sh/docs/faq">站点 FAQ</a> 说明安装数据来自 Skills CLI 的匿名汇总，<a href="https://www.skills.sh/docs/api">字段文档</a> 将累计量定义为去重安装数。它反映该渠道的采用规模，无法衡量独立用户数、使用频率或任务完成率。<a href="https://www.skills.sh/docs/packs">技能包</a> 可一次安装多项，合计安装量可能包含同一用户的多次选择。未将仓库星标计入单项排名。</p></article>
+<article id="auditnote"><h3>审计如何读</h3><p>逐项读取 skills.sh 详情页上的 Gen Agent Trust Hub、Socket 和 Snyk 结果。任一 Fail 标为“未通过”，否则任一 Warn 标为“有警告”，其余标为“通过”。全部 63 项中，23 项通过、20 项有警告、20 项至少一项未通过。只看累计前 30，分别为 12、12、6 项。详情可打开每一份扫描报告。</p><p>自动扫描可能误报或漏报。未通过不足以认定恶意，通过也不保证安全。参考 <a href="https://www.skills.sh/docs">目录说明</a> 与 <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh">Vercel 安全公告</a>，安装前核对仓库所有者、脚本、权限及对外发送的数据。</p></article>
+<article><h3>源码与时效</h3><p>核对 13 个 GitHub 仓库的默认分支，62 项能对应到具名 SKILL.md，链接固定到查阅时的提交。另 1 项指向合并记录。推送日期来自 GitHub 仓库的 <code>pushed_at</code>，按 UTC 展示，仅表示仓库活动。扫描结果与源码可能对应不同版本。目录、安装量和审计状态均会变化。</p><p>本报告依据公开说明、源码与统计数据编写，未批量安装或运行这些技能。适用场景、试用提问和选用建议由本报告整理，未进行统一任务实测。报告本身可离线阅读，查看外部证据需要联网。</p></article>
+</div>
+</section>
+<footer><span>Skill Atlas &nbsp; / &nbsp; 2026.12.31</span><a href="#top">返回顶部 <svg class="ic"><use href="#up"/></svg></a></footer>
+</div></main>
+<dialog id="detail" aria-label="技能详情"><div id="detailbody"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<button id="back" class="btn" title="返回榜首" aria-label="返回榜首" hidden><svg class="ic"><use href="#up"/></svg></button>
+<script type="application/json" id="data">[{"id":1,"name":"find-skills","repo":"vercel-labs/skills","total":4957402,"wk":[110096,109742,112607,108632,104479,97404,87889,42057],"recent":772906,"tags":[0,1,2],"push":"2026-12-29","cat":"技能管理","brief":"按任务搜索和筛选可安装的技能","use":"当你能说清目标，却不知道该用哪个技能时，可以用任务关键词搜索，再比较候选仓库和适用范围。","limit":"同名条目可能来自不同作者。核对完整仓库地址，先看脚本、依赖和权限，再决定是否安装。","example":"帮我找能从扫描版年报里提取表格的技能，比较三个候选的来源和本地依赖。只列清单，先别安装。","link":"https://www.skills.sh/vercel-labs/skills/find-skills","md":"https://github.com/vercel-labs/skills/blob/d39719a60cc463f507bec94c362b15b2bdd08a4e/skills/find-skills/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":2,"name":"agent-browser","repo":"vercel-labs/agent-browser","total":2286539,"wk":[103316,103012,111619,120011,120740,135891,140150,105512],"recent":940251,"tags":[0,1,2],"push":"2026-12-30","cat":"浏览器","brief":"自动操作网页、提取数据和截图","use":"适合跨多个页面重复点击、填写表单、比对内容和验证网页流程。命令行工具能在连续操作间保留浏览器会话。","limit":"需要可用的浏览器环境。用独立测试会话，网页内容只作为数据，涉及对外提交时停下核对。","example":"在测试站点查找退款说明，记录每页标题、链接和截图。遇到登录或提交就暂停。","link":"https://www.skills.sh/vercel-labs/agent-browser/agent-browser","md":"https://github.com/vercel-labs/agent-browser/blob/e8d8cd2531f4b945c2d442b23cdadad7f80d3b80/skills/agent-browser/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":3,"name":"hyperframes-cli","repo":"heygen-com/hyperframes","total":2103477,"wk":[103285,103703,95042,90542,84467,79514,70543,66602],"recent":693698,"tags":[0,1],"push":"2026-12-31","cat":"视频制作","brief":"创建、检查并渲染视频项目","use":"已有 HTML 视频方案时，用它初始化项目、检查文字越界、预览时间线并导出成片。和负责编排画面的 hyperframes 分工不同。","limit":"Snyk 对使用情况上报与反馈内容提出警示。先核查数据去向、配套脚本和渲染依赖，避免使用保密素材。","example":"先列出本地视频项目需要的依赖、可能的网络请求和导出前检查项，不运行命令。","link":"https://www.skills.sh/heygen-com/hyperframes/hyperframes-cli","md":"https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-cli/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":4,"name":"hyperframes","repo":"heygen-com/hyperframes","total":2082481,"wk":[103215,104944,97471,93639,86351,82751,72602,68024],"recent":708997,"tags":[0,1],"push":"2026-12-31","cat":"视频制作","brief":"用 HTML 编排视频场景与时间线","use":"把文案、画面素材和时长要求编排为可编辑的场景。适合产品演示、带字幕的讲解和动态图表。","limit":"实际导出还需要渲染工具。先检查配套工具的联网行为，用短片段验证字体、画幅和转场。","example":"把这份产品发布稿拆成 30 秒的 HTML 分镜，列出每一幕的时长和素材，先给静态方案。","link":"https://www.skills.sh/heygen-com/hyperframes/hyperframes","md":"https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":5,"name":"media-use","repo":"heygen-com/hyperframes","total":1975325,"wk":[104156,103911,96441,91832,83918,79562,69057,65466],"recent":694343,"tags":[0,1],"push":"2026-12-31","cat":"视频制作","brief":"准备视频素材、配音与音轨","use":"需要补齐画面、生成字幕、准备旁白或混音时，按现有素材和服务条件选择处理方式。","limit":"区分本地处理和第三方生成。先确认素材使用权、上传范围、账号费用与反馈设置。","example":"盘点这段自有素材，列出缺失的画面和旁白，标明哪些步骤能在本地完成，暂不上传。","link":"https://www.skills.sh/heygen-com/hyperframes/media-use","md":"https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/media-use/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":6,"name":"grill-me","repo":"mattpocock/skills","total":1789761,"wk":[41260,38630,37978,39604,38332,38872,34949,27902],"recent":297527,"tags":[0],"push":"2026-12-28","cat":"需求设计","brief":"通过连续提问检验方案","use":"适合项目开工前梳理假设和决策。当前版本的入口会转交给同仓库的 grilling 处理。","limit":"单独复制入口文件可能不起作用。确认环境支持调用 grilling，且团队有时间回答关键问题。","example":"我们要为团队做共享收件箱。逐轮追问分配规则与异常场景，每轮先处理影响最大的分歧。","link":"https://www.skills.sh/mattpocock/skills/grill-me","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grill-me/SKILL.md","manual":true,"au":["Pass","Pass","Pass"],"level":0},{"id":7,"name":"hyperframes-registry","repo":"heygen-com/hyperframes","total":1835704,"wk":[98018,97534,93179,89429,81612,77213,67596,64049],"recent":668630,"tags":[0,1],"push":"2026-12-31","cat":"视频制作","brief":"查找并接入可编辑的视频组件","use":"在 HyperFrames 项目里复用标题、转场、图表和字幕组件，省去重复编写基础动效的工作。","limit":"引入的组件会成为项目源码。检查来源、外部资源和样式冲突，在副本中预览后再合并。","example":"为这个 16 比 9 的产品演示挑两种标题组件，列出适配成本和依赖，暂不下载。","link":"https://www.skills.sh/heygen-com/hyperframes/hyperframes-registry","md":"https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/hyperframes-registry/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":8,"name":"grill-with-docs","repo":"mattpocock/skills","total":1511014,"wk":[35476,30875,29603,31666,30173,29293,27936,20581],"recent":235603,"tags":[0],"push":"2026-12-28","cat":"需求设计","brief":"追问设计细节并记录架构决策","use":"既要对齐业务概念，又要留下讨论记录时使用。它把 grilling 的追问和 domain-modeling 的术语整理串在一起。","limit":"依赖两个同仓库技能。先核对现有术语表和架构决策记录的路径，防止出现多份版本。","example":"和我厘清订单与付款的关系，把已确认的定义写成术语表草案，列出还需拍板的决定。","link":"https://www.skills.sh/mattpocock/skills/grill-with-docs","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md","manual":true,"au":["Pass","Pass","Pass"],"level":0},{"id":9,"name":"improve-codebase-architecture","repo":"mattpocock/skills","total":1430832,"wk":[33691,28230,26504,27832,26920,26760,24200,18116],"recent":212253,"tags":[0],"push":"2026-12-28","cat":"软件工程","brief":"定位架构问题并生成重构报告","use":"扫描代码中职责分散、接口过于复杂的模块，用 HTML 报告对比可选的重构切入点。","limit":"以具体调用点和测试覆盖来判断收益。先评审建议，避免把探索结果直接变成大范围修改。","example":"只读分析订单模块，找出最难测试的两个接口，用调用实例解释改造前后的差异。","link":"https://www.skills.sh/mattpocock/skills/improve-codebase-architecture","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/improve-codebase-architecture/SKILL.md","manual":true,"au":["Pass","Pass","Warn"],"level":1},{"id":10,"name":"tdd","repo":"mattpocock/skills","total":1409994,"wk":[32876,28168,27037,28884,27625,27471,26329,19030],"recent":217420,"tags":[0],"push":"2026-12-28","cat":"质量验证","brief":"按用户行为逐项写测试、做实现","use":"一次选择一个能从外部观察的行为，先复现失败，再实现并重构。适合需求明确、测试环境可用的功能迭代。","limit":"优先验证公开接口。依赖数据库或外部服务时先准备隔离测试数据，避免把内部实现写死在测试里。","example":"给购物车增加满额免邮。先为刚好达到门槛的情况写一个失败测试，再做最小改动。","link":"https://www.skills.sh/mattpocock/skills/tdd","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":11,"name":"grilling","repo":"mattpocock/skills","total":1355882,"wk":[40707,37091,39258,42098,40707,40810,37176,28650],"recent":306497,"tags":[0],"push":"2026-12-28","cat":"需求设计","brief":"按决策依赖分轮澄清需求","use":"把未决问题整理成有前后依赖的决策树。前提明确后再追问下一层，适合找出互相冲突的需求。","limit":"高频提问会占用时间。事先约定轮数或停止条件，简单任务可直接给出假设。","example":"审视这份订阅方案，只问三轮。先确认付费对象，再厘清试用期和退款边界。","link":"https://www.skills.sh/mattpocock/skills/grilling","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":12,"name":"frontend-design","repo":"anthropics/skills","total":1316716,"wk":[30893,30153,31137,31845,31105,32279,29966,24269],"recent":241647,"tags":[0],"push":"2026-12-22","cat":"前端设计","brief":"设计并实现有辨识度的网页界面","use":"从内容和受众出发，选择版式、字体、色彩和交互动效。适合落地页、内部工具和交互报告。","limit":"已有设计系统时明确组件与品牌约束。上线前单独验证窄屏、键盘操作和对比度。","example":"给这份运营数据做单页报告。保留品牌色，首屏突出异常订单，并给出手机布局。","link":"https://www.skills.sh/anthropics/skills/frontend-design","md":"https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":13,"name":"setup-matt-pocock-skills","repo":"mattpocock/skills","total":1304028,"wk":[30479,26686,25799,26697,24974,24647,23194,17976],"recent":200452,"tags":[0],"push":"2026-12-28","cat":"软件工程","brief":"配置项目工单、标签和文档位置","use":"为 Matt Pocock 的工程技能明确问题跟踪工具、分诊标签和业务文档路径，适合首次接入一个项目。","limit":"只在准备采用这组工程流程时配置。先核对现有约定和将要修改的文件。","example":"只读检查本仓库的工单系统、标签和术语表，列出采用这套技能还缺哪些配置。","link":"https://www.skills.sh/mattpocock/skills/setup-matt-pocock-skills","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/setup-matt-pocock-skills/SKILL.md","manual":true,"au":["Pass","Pass","Warn"],"level":1},{"id":14,"name":"handoff","repo":"mattpocock/skills","total":1299835,"wk":[32356,27123,25991,27151,27060,26397,25246,18299],"recent":209623,"tags":[0],"push":"2026-12-28","cat":"协作交付","brief":"为下一次会话整理交接文档","use":"长任务要换人、换模型或另开会话时，提取目标、已做决定、证据和未完成事项。","limit":"当前说明默认把文件写入系统临时目录。交接前移除敏感字段，并确认下一位能读到这份文件。","example":"总结本次排障的复现步骤、已排除原因和待验证假设。只保留必要路径，删去用户数据。","link":"https://www.skills.sh/mattpocock/skills/handoff","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/handoff/SKILL.md","manual":true,"au":["Pass","Pass","Pass"],"level":0},{"id":15,"name":"prototype","repo":"mattpocock/skills","total":1239239,"wk":[30624,26713,25606,27248,26576,25864,24560,17712],"recent":204903,"tags":[0],"push":"2026-12-28","cat":"需求设计","brief":"制作小型原型验证一个设计问题","use":"用可丢弃的界面或命令行原型验证一条关键假设，让团队在正式开发前比较交互方式。","limit":"限定时间和待回答的问题。原型数据、错误处理与性能都需要另行验收。","example":"用虚构订单做一个本地原型，比较抽屉和独立页面这两种详情查看方式。","link":"https://www.skills.sh/mattpocock/skills/prototype","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":16,"name":"triage","repo":"mattpocock/skills","total":1218635,"wk":[28197,24497,23416,24524,23538,22838,21435,16101],"recent":184546,"tags":[0],"push":"2026-12-28","cat":"协作交付","brief":"分类工单并整理可执行的任务说明","use":"从问题描述或外部 PR 中提取复现步骤、分类、待补信息和下一位执行者需要的说明。","limit":"审计提示涉及运行外来代码。初筛时只读工单和差异，核验前不要执行外部 PR 的脚本或更改标签。","example":"只根据这批工单文本分组，标出缺少复现条件的记录。不要检出代码或写回工单系统。","link":"https://www.skills.sh/mattpocock/skills/triage","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/triage/SKILL.md","manual":true,"au":["Fail","Pass","Fail"],"level":2},{"id":17,"name":"remotion-best-practices","repo":"remotion-dev/skills","total":1206882,"wk":[47586,56019,59194,63110,64544,59660,54679,48756],"recent":453548,"tags":[0,1],"push":"2026-12-30","cat":"视频制作","brief":"为 Remotion 项目选择制作流程","use":"已有 React 视频项目时，按新建、改片、排障和导出任务查找相应的 Remotion 指南。","limit":"核对项目版本与素材路径。审计涉及示例中的服务密钥，切勿把真实密钥写进前端源码。","example":"检查这段 Remotion 代码的帧率和字幕时间，给出应该先读的规则和需要改动的位置。","link":"https://www.skills.sh/remotion-dev/skills/remotion-best-practices","md":"https://github.com/remotion-dev/skills/blob/82b4a2d87e24bab5384976b91a8aa2ed3da4162a/skills/remotion-best-practices/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":18,"name":"domain-modeling","repo":"mattpocock/skills","total":1168904,"wk":[33611,30217,30086,32854,31425,30530,28307,21050],"recent":238080,"tags":[0],"push":"2026-12-28","cat":"需求设计","brief":"统一业务术语并记录关键决策","use":"同一个词在产品、代码和客服话术里含义不同时，用边界案例校准定义，形成术语表和架构决策记录。","limit":"区分团队已经确定的定义和待确认的解释，避免直接覆盖有历史语境的术语。","example":"对照订单代码和客服说明，找出“已取消”和“已退款”混用的地方，草拟统一定义。","link":"https://www.skills.sh/mattpocock/skills/domain-modeling","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/domain-modeling/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":19,"name":"codebase-design","repo":"mattpocock/skills","total":1123475,"wk":[33857,28531,27612,29314,27150,27358,25761,18803],"recent":218386,"tags":[0],"push":"2026-12-28","cat":"软件工程","brief":"划分模块职责并简化接口","use":"将复杂行为放在清晰、精简的接口后面，帮助比较模块边界、测试方式与调用成本。","limit":"结合真实调用路径评估。若只是把复杂度转移给调用方，就需要重新考虑拆分方案。","example":"比较把运费规则放在订单模块内外的两种做法，列出调用方变化和可独立测试的边界。","link":"https://www.skills.sh/mattpocock/skills/codebase-design","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":20,"name":"teach","repo":"mattpocock/skills","total":1098057,"wk":[29536,25831,24380,25211,23386,23281,21809,16724],"recent":190158,"tags":[0],"push":"2026-12-28","cat":"学习支持","brief":"把长期学习任务拆成课程与练习","use":"围绕用户目标安排分阶段讲解、习题和复习记录，适合在多轮会话中持续学习。","limit":"会把当前目录作为教学工作区。使用专用目录，避免把课程资料混入业务仓库。","example":"围绕 SQL 窗口函数规划三节短课，每节安排一个能自查答案的练习，先给大纲。","link":"https://www.skills.sh/mattpocock/skills/teach","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/teach/SKILL.md","manual":true,"au":["Pass","Pass","Warn"],"level":1},{"id":21,"name":"diagnosing-bugs","repo":"mattpocock/skills","total":1092375,"wk":[31964,27312,26184,27618,25884,25976,24454,17594],"recent":206986,"tags":[0],"push":"2026-12-28","cat":"质量验证","brief":"复现复杂故障并排查性能回退","use":"从稳定的复现步骤开始，用可证伪的假设逐步缩小范围，再验证修复是否消除回归。","limit":"请求头、日志和跟踪文件可能包含凭据。先脱敏，再提供最小复现样本。","example":"最近搜索页变慢了。用脱敏日志提出三个可区分的假设，为每个假设指定一项观测。","link":"https://www.skills.sh/mattpocock/skills/diagnosing-bugs","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":22,"name":"code-review","repo":"mattpocock/skills","total":1060753,"wk":[33766,28371,27348,29019,27705,27392,25449,18374],"recent":217424,"tags":[0],"push":"2026-12-28","cat":"质量验证","brief":"对照需求与代码规范审查变更","use":"从指定分支或提交开始，分别检查变更是否符合仓库规范、是否完整实现需求，两份结果便于交叉复核。","limit":"需要明确对比基线和需求文本。并行审查依赖宿主支持，自动意见仍需对照代码确认。","example":"只读审查当前分支与主分支的差异，分开列出违反编码规范和遗漏需求的证据。","link":"https://www.skills.sh/mattpocock/skills/code-review","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/code-review/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":23,"name":"web-design-guidelines","repo":"vercel-labs/agent-skills","total":1037900,"wk":[26986,26859,27323,28415,28828,28006,26273,21569],"recent":214259,"tags":[0],"push":"2026-12-28","cat":"前端设计","brief":"检查网页可访问性与交互规范","use":"按 Web Interface Guidelines 检查界面代码，定位表单标签、焦点、交互反馈与排版等问题。","limit":"代码检查无法覆盖全部真实体验。仍需用键盘、读屏软件和窄屏设备实际走一遍关键路径。","example":"检查结算表单的焦点顺序、错误提示和按钮状态，逐项给出文件位置和修改建议。","link":"https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines","md":"https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":24,"name":"vercel-react-best-practices","repo":"vercel-labs/agent-skills","total":1030780,"wk":[20702,20633,21289,20421,21834,20604,19658,16317],"recent":161458,"tags":[0],"push":"2026-12-28","cat":"前端设计","brief":"优化 React 与 Next.js 性能","use":"从数据请求串行、首屏加载、包体积及多余渲染入手，为 React 项目挑选有影响的优化点。","limit":"先用性能记录确认瓶颈。框架版本、服务端渲染模式和构建方案会影响建议的适用性。","example":"只读分析商品页的数据请求，指出能并行的部分，并设计一次改前改后的性能对比。","link":"https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices","md":"https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":25,"name":"hyperframes-animation","repo":"heygen-com/hyperframes","total":1006299,"wk":[243,223,122,130,119,147,85,98],"recent":1167,"tags":[0],"push":"2026-12-31","cat":"视频制作","brief":"历史条目，动画指南已并入主技能","use":"该条目曾独立指导 HyperFrames 动画制作。维护者在 2026 年 10 月 21 日的变更中将它并入 hyperframes，当前目录未找到独立文件。","limit":"本报告保留其累计数据，方便还原榜单。新项目请先看 hyperframes 的现行说明，旧条目的扫描结果不适用于替代版本。","example":"核对现有项目里对 hyperframes-animation 的依赖，列出应改为查阅 hyperframes 的地方。","link":"https://www.skills.sh/heygen-com/hyperframes/hyperframes-animation","md":"https://github.com/heygen-com/hyperframes/commit/688229314fb219c4317351c25483ecc3c56a519b","au":["Pass","Pass","Pass"],"level":0},{"id":26,"name":"implement","repo":"mattpocock/skills","total":1018809,"wk":[30350,25860,24835,26466,24964,24568,23676,16834],"recent":197553,"tags":[0],"push":"2026-12-28","cat":"软件工程","brief":"依据规格或工单实现并审查代码","use":"读取任务、参考 tdd 修改行为，再进行类型检查、测试和代码审查，适合边界明确的工单。","limit":"说明中包含提交更改的步骤，并依赖 tdd 和 code-review。先确认分支与提交权限，避免改动混入其他工作。","example":"阅读这张工单，列出实施步骤、测试和提交边界。等我核对后再修改代码。","link":"https://www.skills.sh/mattpocock/skills/implement","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/implement/SKILL.md","manual":true,"au":["Pass","Pass","Warn"],"level":1},{"id":27,"name":"ask-matt","repo":"mattpocock/skills","total":989349,"wk":[27810,23861,22802,23899,22162,22013,20959,15567],"recent":179073,"tags":[0],"push":"2026-12-28","cat":"技能管理","brief":"在同一仓库内挑选合适的技能","use":"面对 Matt Pocock 的一组工程技能时，按当前状态判断应从问题澄清、需求整理还是实施开始。","limit":"选择范围限于这个仓库。若需要跨作者检索，先用 find-skills 查找更多候选。","example":"已有明确的功能规格，但还没有工单。请说明在这套技能里下一步用哪一个，并列出前置条件。","link":"https://www.skills.sh/mattpocock/skills/ask-matt","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md","manual":true,"au":["Pass","Pass","Warn"],"level":1},{"id":28,"name":"to-spec","repo":"mattpocock/skills","total":971159,"wk":[31231,27333,26274,27910,26235,25963,25052,18354],"recent":208352,"tags":[0],"push":"2026-12-28","cat":"需求设计","brief":"将已讨论的需求整理成规格说明","use":"根据会话和代码上下文梳理目标、范围与验收条件，适合讨论已经结束、准备进入执行的阶段。","limit":"该流程可能发布到工单系统，且默认不再追问。先检查未决项，必要时明确只生成草稿。","example":"根据这次讨论写离线导入的规格草稿，标明未知项和验收标准，暂不发布。","link":"https://www.skills.sh/mattpocock/skills/to-spec","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-spec/SKILL.md","manual":true,"au":["Pass","Pass","Pass"],"level":0},{"id":29,"name":"microsoft-foundry","repo":"microsoft/azure-skills","total":970430,"wk":[75545,56233,53598,22187,34457,67057,43016,18040],"recent":370133,"tags":[0,3],"push":"2026-12-28","cat":"平台集成","brief":"在 Microsoft Foundry 构建和评估 Agent","use":"覆盖模型与工具配置、测试、评估、部署和监控。适用于已经选定 Microsoft Foundry 的项目。","limit":"需要对应的订阅、权限与配额。检查凭据来源，先在测试资源组评估调用和部署成本。","example":"为客服 Agent 设计 Foundry 试点，列出模型、评测集、最低权限和预计产生费用的操作，不创建资源。","link":"https://www.skills.sh/microsoft/azure-skills/microsoft-foundry","md":"https://github.com/microsoft/azure-skills/blob/e64f40c83efc03501dd1d264bc6d8a5df3eff10f/skills/microsoft-foundry/SKILL.md","manual":false,"au":["Pass","Warn","Fail"],"level":2},{"id":30,"name":"to-tickets","repo":"mattpocock/skills","total":964655,"wk":[30992,26950,25781,27509,25975,25568,24698,17958],"recent":205431,"tags":[0],"push":"2026-12-28","cat":"协作交付","brief":"把方案拆成有先后依赖的工单","use":"把完整规格拆成可单独验收的小任务，说明阻塞关系和交付条件，便于多人安排迭代。","limit":"可能将任务发布到配置好的跟踪系统。先核对分工、依赖环和重复工单，再决定是否写入。","example":"把会员续费方案拆成五张能独立验收的工单，标明前置依赖，只返回草稿。","link":"https://www.skills.sh/mattpocock/skills/to-tickets","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-tickets/SKILL.md","manual":true,"au":["Pass","Pass","Warn"],"level":1},{"id":60,"name":"entra-agent-id","repo":"microsoft/azure-skills","total":726692,"wk":[75403,56171,53533,22146,34395,67000,42949,17999],"recent":369596,"tags":[3],"push":"2026-12-28","cat":"平台集成","brief":"为 Agent 分配独立的 Entra 身份","use":"在 Microsoft Entra 环境中，通过身份蓝图、实例身份和授权配置，让不同 Agent 拥有可区分的访问记录。","limit":"授权会影响真实资源。先让管理员审查权限范围和同意流程，避免直接照搬示例中的授权。","example":"为两个只读报表 Agent 画出身份和权限对应关系，说明哪些配置需要管理员参与，不修改租户。","link":"https://www.skills.sh/microsoft/azure-skills/entra-agent-id","md":"https://github.com/microsoft/azure-skills/blob/e64f40c83efc03501dd1d264bc6d8a5df3eff10f/skills/entra-agent-id/SKILL.md","manual":false,"au":["Pass","Warn","Fail"],"level":2},{"id":62,"name":"writing-for-agents","repo":"mattpocock/skills","total":714654,"wk":[30494,26222,25331,27147,25495,25226,23796,17511],"recent":201222,"tags":[3],"push":"2026-12-28","cat":"技能管理","brief":"编写 Agent 能稳定遵循的项目指引","use":"适合修订 SKILL.md、AGENTS.md 等说明文件。把容易产生分歧的要求变成触发条件、步骤和验收标准。","limit":"不要在指引里夹带密钥和个人信息。用典型任务和反例验证哪些说明确实会被遵循。","example":"检查这份 AGENTS.md，找出互相矛盾或无法验证的指令，给出三处修改及对应试用任务。","link":"https://www.skills.sh/mattpocock/skills/writing-for-agents","md":"https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/writing-for-agents/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":68,"name":"google-agents-cli-adk-code","repo":"google/agents-cli","total":672132,"wk":[24054,17139,14866,14158,14213,15657,17177,12749],"recent":130013,"tags":[3],"push":"2026-12-23","cat":"开发框架","brief":"用 Google ADK 接入工具和子 Agent","use":"已有 ADK 项目、要新增工具或调整状态与工作流时使用。可围绕现有代码选择语言和实现方式。","limit":"先确认 SDK 版本与运行环境。示例配置中的密钥应从安全的配置渠道读取，测试时用模拟工具。","example":"为现有 ADK 客服项目设计一个只读订单查询工具，写出输入输出类型和模拟测试。","link":"https://www.skills.sh/google/agents-cli/google-agents-cli-adk-code","md":"https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-adk-code/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":69,"name":"google-agents-cli-deploy","repo":"google/agents-cli","total":671061,"wk":[23972,17087,14830,14099,14141,15607,17165,12742],"recent":129643,"tags":[3],"push":"2026-12-23","cat":"部署运维","brief":"为 Agent 选择部署目标与回滚方式","use":"帮助比较 Agent Runtime、Cloud Run 和 GKE 等目标，准备部署配置、验证和回滚计划。","limit":"部署涉及云端写入、访问策略和费用。先只读核对项目、区域、服务身份与密钥处理。","example":"比较测试环境中两个部署目标的运维差异，给出上线检查表和回滚条件，暂不执行。","link":"https://www.skills.sh/google/agents-cli/google-agents-cli-deploy","md":"https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-deploy/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":70,"name":"google-agents-cli-publish","repo":"google/agents-cli","total":670881,"wk":[23985,17091,14839,14086,14141,15627,17176,12731],"recent":129676,"tags":[3],"push":"2026-12-23","cat":"部署运维","brief":"将已部署的 Agent 登记到企业目录","use":"服务已可调用后，再将其注册到 Gemini Enterprise 或 Agent Registry，便于组织成员发现和使用。","limit":"发布可能改变可见范围。先确定目标组织、身份、访问人群和测试版本，区分部署与目录登记。","example":"检查内部知识库助手发布到企业目录前还缺哪些元数据，草拟描述与可见范围，不提交。","link":"https://www.skills.sh/google/agents-cli/google-agents-cli-publish","md":"https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-publish/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":71,"name":"google-agents-cli-workflow","repo":"google/agents-cli","total":668684,"wk":[23794,16897,14637,13929,13970,15442,16993,12559],"recent":128221,"tags":[3],"push":"2026-12-23","cat":"开发框架","brief":"规划从创建到上线的 Agent 流程","use":"适合从零梳理 agents-cli 工程，串起框架选择、脚手架、工具接入、评测和部署。","limit":"更适合已选择 Google 工具链的团队。现有项目若只需修复代码，可直接看 adk-code。","example":"为内部文档问答项目拟一份最小试点路线，每一步列出可验收结果，先限定在本地。","link":"https://www.skills.sh/google/agents-cli/google-agents-cli-workflow","md":"https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-workflow/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":72,"name":"google-agents-cli-eval","repo":"google/agents-cli","total":668658,"wk":[23800,16903,14630,13918,13975,15434,16985,12562],"recent":128207,"tags":[3],"push":"2026-12-23","cat":"质量验证","brief":"用样例集评估 Agent 的任务表现","use":"用固定案例、评分规则和失败样例比较修改前后的回答、工具选择与行为，支持迭代修正。","limit":"评测结果取决于样本质量和评分方式。保留人工核验集，区分真实改善与针对样例调参。","example":"为客服分流设计十个评测样本，覆盖正常请求、含糊请求和需要升级人工的情况。","link":"https://www.skills.sh/google/agents-cli/google-agents-cli-eval","md":"https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-eval/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":73,"name":"google-agents-cli-scaffold","repo":"google/agents-cli","total":668501,"wk":[23794,16893,14627,13916,13966,15433,16985,12557],"recent":128171,"tags":[3],"push":"2026-12-23","cat":"开发框架","brief":"从模板创建或升级 Agent 项目","use":"当语言和框架基本选定时，用 agents-cli 模板建立目录、运行入口和后续部署配置。","limit":"生成或升级脚手架前确认目标目录和覆盖范围。先在空白目录试跑，保留现有配置。","example":"基于已选的 ADK 模板给出目录草图，标注测试、工具和环境变量示例分别放在哪里。","link":"https://www.skills.sh/google/agents-cli/google-agents-cli-scaffold","md":"https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-scaffold/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":74,"name":"google-agents-cli-observability","repo":"google/agents-cli","total":668464,"wk":[23796,16894,14624,13912,13968,15435,16983,12557],"recent":128169,"tags":[3],"push":"2026-12-23","cat":"部署运维","brief":"追踪 Agent 的调用、延迟和成本","use":"用 OpenTelemetry 等方式记录请求、工具调用和计量信息，把线上失败会话转换成后续评测案例。","limit":"链路记录可能保留用户输入和文档内容。先设计脱敏、访问控制和保存期限。","example":"设计订单助手的追踪字段，能定位慢工具和高成本调用，同时不要记录原始对话。","link":"https://www.skills.sh/google/agents-cli/google-agents-cli-observability","md":"https://github.com/google/agents-cli/blob/e03bee121cbfe5761964b3ddbdc1ac252f45b756/skills/google-agents-cli-observability/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":77,"name":"remotion-render","repo":"remotion-dev/skills","total":701487,"wk":[44156,51956,55282,59318,60686,55754,50348,45524],"recent":423024,"tags":[1],"push":"2026-12-30","cat":"视频制作","brief":"从 Remotion 项目导出视频或静帧","use":"合成已完成时，根据画面尺寸、帧率和导出目标选择渲染方式，也可先出静帧检查布局。","limit":"先核查浏览器依赖和许可配置。不要将真实许可密钥写进命令行历史或共享日志。","example":"根据现有合成配置列出三张关键帧的检查位置和导出参数，先不启动渲染。","link":"https://www.skills.sh/remotion-dev/skills/remotion-render","md":"https://github.com/remotion-dev/skills/blob/82b4a2d87e24bab5384976b91a8aa2ed3da4162a/skills/remotion-render/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":120,"name":"reverse-any-video","repo":"heygen-com/hyperframes","total":590863,"wk":[23291,88025,86359,81041,78761,73101,64154,60116],"recent":554848,"tags":[1],"push":"2026-12-31","cat":"视频制作","brief":"将已有视频整理成可编辑项目","use":"从用户自有成片中拆出镜头、时间点和可重用的图层结构，适合恢复缺失的工程或制作多语言版本。","limit":"仅处理有权使用的素材。先核对媒体上传、登录凭据与第三方服务范围，复杂镜头需人工校准。","example":"以我们自制的演示片为例，列出可编辑图层和需要补充的原始素材，先交付本地拆解方案。","link":"https://www.skills.sh/heygen-com/hyperframes/reverse-any-video","md":"https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/reverse-any-video/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":126,"name":"style-sampling","repo":"heygen-com/hyperframes","total":585165,"wk":[18563,87668,86372,80796,78946,73673,64015,60391],"recent":550424,"tags":[1],"push":"2026-12-31","cat":"视频制作","brief":"按既定视觉风格策划系列视频","use":"为系列内容延续相同的版式、镜头节奏和视觉语言，适合更新主题且需要保持栏目统一的团队。","limit":"先明确品牌规范与素材授权。用一小段样片校验风格，避免整批生成后返工。","example":"根据自有栏目风格手册，为下一期科普视频拟三个分镜，标明需要保持一致的版式要素。","link":"https://www.skills.sh/heygen-com/hyperframes/style-sampling","md":"https://github.com/heygen-com/hyperframes/blob/b091a57706427a78f4cd726f586db7e374536c82/skills/style-sampling/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":142,"name":"brainstorming","repo":"obra/superpowers","total":481518,"wk":[8169,8548,8571,8850,9075,9870,6833,5165],"recent":65081,"tags":[2],"push":"2026-12-31","cat":"需求设计","brief":"先讨论备选方案，再确认设计","use":"把模糊创意变成可审阅的设计，先确定目标和限制，再比较方案、形成文档并进入实现。","limit":"审计提到可视化辅助服务加载远程资源。纯文本讨论可先关闭可选预览，明确何时停止讨论。","example":"为团队知识库的过期提醒比较两种设计，先确认主要使用者和成本约束，暂不写代码。","link":"https://www.skills.sh/obra/superpowers/brainstorming","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":145,"name":"skill-creator","repo":"anthropics/skills","total":479175,"wk":[5974,6057,6428,6595,6893,7919,8222,6192],"recent":54280,"tags":[2],"push":"2026-12-22","cat":"技能管理","brief":"创建、评测并持续改进技能","use":"一个流程经常重复时，把输入、步骤和结果写入技能，再用正反例对照开启前后的结果与触发准确度。","limit":"配套评测脚本、浏览页面和子任务依赖具体环境。先看 Socket 提示，用脱敏案例做小样本验证。","example":"把周报整理流程写成技能草稿，给出三个应触发、两个不应触发的请求，并定义验收标准。","link":"https://www.skills.sh/anthropics/skills/skill-creator","md":"https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/SKILL.md","manual":false,"au":["Pass","Warn","Pass"],"level":1},{"id":173,"name":"systematic-debugging","repo":"obra/superpowers","total":395719,"wk":[8867,9724,9120,9838,10395,11178,8854,7395],"recent":75371,"tags":[2],"push":"2026-12-31","cat":"质量验证","brief":"从可复现的证据追查故障根因","use":"先建立稳定复现，查找正常与异常路径的差异，再通过单变量实验排除假设。适合反复修不好或环境相关的问题。","limit":"没有可靠观测时先补日志或最小复现。避免把多个猜测一次改进同一个补丁。","example":"同一测试只在 CI 失败。分析这份日志，区分环境差异与时间依赖，先提一个最小验证实验。","link":"https://www.skills.sh/obra/superpowers/systematic-debugging","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":188,"name":"writing-plans","repo":"obra/superpowers","total":351918,"wk":[6981,7594,7586,7967,8198,9005,6214,4896],"recent":58441,"tags":[2],"push":"2026-12-31","cat":"需求设计","brief":"把确定的规格拆成可测试步骤","use":"将已认可的需求转成实施顺序、涉及文件、测试方法和验收标准，便于交给新会话或同事执行。","limit":"计划要结合当前仓库。如果产品范围仍在变化，先解决最大的不确定性。","example":"为批量导入功能写实施计划，逐项列出文件、验证方式和完成条件，先不修改项目。","link":"https://www.skills.sh/obra/superpowers/writing-plans","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":193,"name":"verification-before-completion","repo":"obra/superpowers","total":332876,"wk":[8085,9053,8486,8983,9574,10455,7697,6545],"recent":68878,"tags":[2],"push":"2026-12-31","cat":"质量验证","brief":"在交付前用最新结果核实完成情况","use":"要求在宣告修复或通过前，获取能支持结论的最新验证结果。适合把模糊的完成声明改成可复查的记录。","limit":"命令成功只能证明覆盖到的部分。分别报告未运行、未通过以及仍需人工检查的项目。","example":"按验收标准检查这次修改，逐项写出证据、测试结果和未覆盖的边界，不能运行的检查单独列明。","link":"https://www.skills.sh/obra/superpowers/verification-before-completion","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":195,"name":"test-driven-development","repo":"obra/superpowers","total":328368,"wk":[6928,7712,7566,8002,8145,8997,6251,5002],"recent":58603,"tags":[2],"push":"2026-12-31","cat":"质量验证","brief":"用先失败后通过的测试约束修改","use":"每个行为从能暴露缺口的测试开始，确认失败原因正确，再实现足够的代码并重构。","limit":"需要快速、可信的测试反馈。先区分环境报错与预期失败，避免无效的通过结果。","example":"先用一个用例重现时区跨日错误，确认失败原因，修复后重跑相关测试并记录结果。","link":"https://www.skills.sh/obra/superpowers/test-driven-development","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":196,"name":"requesting-code-review","repo":"obra/superpowers","total":325192,"wk":[6472,7127,7005,7503,7591,8443,5630,4238],"recent":54009,"tags":[2],"push":"2026-12-31","cat":"质量验证","brief":"准备上下文并发起独立代码审查","use":"把需求、修改说明和差异范围交给独立审查者，在合并之前识别实现偏差和遗漏的测试。","limit":"需要支持独立审查的环境。限定审查者权限和上下文，复核自动生成的指令与结论。","example":"根据这份差异和需求写一份只读审查简报，标明基线、风险点和最应复查的测试。","link":"https://www.skills.sh/obra/superpowers/requesting-code-review","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":202,"name":"executing-plans","repo":"obra/superpowers","total":305894,"wk":[6292,6879,6872,7220,7413,8255,5675,4417],"recent":53023,"tags":[2],"push":"2026-12-31","cat":"软件工程","brief":"在当前会话中按计划逐项实现","use":"当工作必须依次推进、或不需要多个执行者时，由当前会话逐步实施计划，最后复核整个分支。","limit":"遇到计划与代码不符时需要重新评估。保留每一步的验证证据，避免把旧计划原样执行到底。","example":"复核这份迁移计划，找出前置条件。先完成第一项本地修改并报告测试结果，遇到阻塞就停。","link":"https://www.skills.sh/obra/superpowers/executing-plans","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":207,"name":"subagent-driven-development","repo":"obra/superpowers","total":298007,"wk":[6232,6794,6733,7055,7148,8060,5292,3948],"recent":51262,"tags":[2],"push":"2026-12-31","cat":"协作交付","brief":"分派实现任务并逐项检查交付物","use":"把可独立执行的实施步骤交给独立子 Agent，每项完成后按需求和代码质量复核，最后再检查整个分支。","limit":"需要多 Agent 能力和额外预算。隔离上下文，限定可写文件，并审查子任务继承的指令。","example":"为这份开发计划拟定子任务，逐条明确可写路径、验收规则和复核顺序。先只做分工设计。","link":"https://www.skills.sh/obra/superpowers/subagent-driven-development","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":211,"name":"pptx","repo":"anthropics/skills","total":288469,"wk":[4395,5006,5389,5382,5467,5673,4782,3666],"recent":39760,"tags":[4],"push":"2026-12-22","cat":"文档办公","brief":"制作、编辑和检查 PowerPoint 演示稿","use":"可以从素材起草新演示稿，也能复用已有模板、修改页面并检查渲染结果。适合有版式约束的汇报。","limit":"先检查格式转换辅助脚本与本机字体。用文档副本试跑，逐页核对换行、图片裁切和图表标签。","example":"把季度复盘整理为六页提纲，每页只保留一个结论，并指出适合使用的图表类型。","link":"https://www.skills.sh/anthropics/skills/pptx","md":"https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pptx/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":215,"name":"dispatching-parallel-agents","repo":"obra/superpowers","total":276362,"wk":[5865,6576,6529,6879,7016,7913,5161,3903],"recent":49842,"tags":[2],"push":"2026-12-31","cat":"协作交付","brief":"并行处理互不依赖的任务","use":"适合两个以上互不依赖的问题。分别给出必要上下文、范围和返回格式，再由主会话汇总。","limit":"共享可变状态或要修改同一文件时容易冲突。先划清读写边界，存在依赖时改为串行。","example":"判断这三组失败测试能否独立调查，画出共享依赖，给出只读分工和统一的回报格式。","link":"https://www.skills.sh/obra/superpowers/dispatching-parallel-agents","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":218,"name":"using-git-worktrees","repo":"obra/superpowers","total":275479,"wk":[5928,6560,6564,6858,7099,7952,5185,3953],"recent":50099,"tags":[2],"push":"2026-12-31","cat":"协作交付","brief":"用 Git 工作树隔离并行改动","use":"为不同分支准备分离的工作目录，便于并行开发或在保留现场的同时验证另一项修改。","limit":"审计涉及修改忽略规则和提交行为。先确认目录与未提交文件，创建或清理前核对影响。","example":"只读列出现有工作树，建议新功能合适的隔离路径，说明如何保留当前未提交内容。","link":"https://www.skills.sh/obra/superpowers/using-git-worktrees","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":219,"name":"finishing-a-development-branch","repo":"obra/superpowers","total":272715,"wk":[5899,6663,6454,6772,6970,7841,5279,4023],"recent":49901,"tags":[2],"push":"2026-12-31","cat":"协作交付","brief":"验证分支并选择合并或保留方案","use":"功能完成后先检查测试和当前工作状态，再比较本地合并、发起 PR 或暂时保留分支。","limit":"合并、推送、删除分支和清理目录都可能影响其他人。先核对目标分支与未跟踪文件。","example":"总结当前分支的验证证据，说明合并和保留分支各自的影响。不要推送、合并或清理。","link":"https://www.skills.sh/obra/superpowers/finishing-a-development-branch","md":"https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":222,"name":"pdf","repo":"anthropics/skills","total":260741,"wk":[4309,4834,5121,5126,5251,5153,4420,3689],"recent":37903,"tags":[4],"push":"2026-12-22","cat":"文档办公","brief":"提取、拆合或识别 PDF 内容","use":"适合合同拆页、报表提取或处理扫描件。先区分原生文字和图片页面，再选直接提取或 OCR。","limit":"扫描件需抽查数字、小数点和表格行列。处理加密文件时不要把密码写入命令或聊天记录。","example":"检查这份公开报告是文本还是扫描件，抽取第一个表格并保留页码，标记无法确认的数字。","link":"https://www.skills.sh/anthropics/skills/pdf","md":"https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/pdf/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":224,"name":"docx","repo":"anthropics/skills","total":248090,"wk":[3804,4370,4716,4712,4821,5103,4280,3411],"recent":35217,"tags":[4],"push":"2026-12-22","cat":"文档办公","brief":"按样式创建和编辑 Word 文件","use":"适合把内容套入现有模板，保留标题层级、表格与页眉页脚，或对已有稿件做结构化修订。","limit":"先检查转换脚本和本地依赖。对副本操作，最终用目标阅读软件核对分页和编号。","example":"按现有模板为这份手册统一标题级别和表格样式，列出会受影响的地方，保留原件。","link":"https://www.skills.sh/anthropics/skills/docx","md":"https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/docx/SKILL.md","manual":false,"au":["Pass","Warn","Fail"],"level":2},{"id":232,"name":"xlsx","repo":"anthropics/skills","total":227298,"wk":[3667,4262,4493,4617,4621,4845,4141,3315],"recent":33961,"tags":[4],"push":"2026-12-22","cat":"文档办公","brief":"分析电子表格并检查公式与格式","use":"适合清洗工作簿、制作可复算的汇总表，或核对公式引用与数据格式。","limit":"先明确日期、币种、缺失值和合计口径。保存后重新计算并抽查跨表引用，保留原文件。","example":"基于这份样表按月汇总净销售额，保留公式，列出退款和空值的处理规则，并与明细对账。","link":"https://www.skills.sh/anthropics/skills/xlsx","md":"https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/xlsx/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":284,"name":"mcp-builder","repo":"anthropics/skills","total":165105,"wk":[3452,3757,3665,3649,3666,3872,3243,2909],"recent":28213,"tags":[3],"push":"2026-12-22","cat":"平台集成","brief":"将外部服务封装为 MCP 工具","use":"需要让不同 Agent 复用同一服务时，用它设计工具边界、输入输出、错误处理和测试用例。","limit":"先用只读接口与模拟数据验证。检查评测脚本的凭据传递方式，控制对外发送的数据。","example":"把内部目录查询设计成一个只读 MCP 工具，给出参数、失败响应、权限边界和五个测试样例。","link":"https://www.skills.sh/anthropics/skills/mcp-builder","md":"https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/mcp-builder/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":292,"name":"agents-sdk","repo":"cloudflare/skills","total":168081,"wk":[5754,6064,6200,6647,6518,6525,7108,6806],"recent":51622,"tags":[3],"push":"2026-12-17","cat":"开发框架","brief":"在 Cloudflare 上开发有状态的 Agent","use":"适合基于 Workers 与 Agents SDK 开发需要跨请求保留状态、定时执行任务或维持会话的应用。","limit":"确认运行环境、存储生命周期和租户隔离。只需一次模型调用时，先评估是否值得引入状态管理。","example":"为定时汇总助手设计最小状态结构，说明重复触发时如何避免重复记录，先产出设计稿。","link":"https://www.skills.sh/cloudflare/skills/agents-sdk","md":"https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/agents-sdk/SKILL.md","manual":false,"au":["Pass","Pass","Warn"],"level":1},{"id":350,"name":"doc-coauthoring","repo":"anthropics/skills","total":119582,"wk":[2603,2869,2905,2764,2868,2772,2416,2164],"recent":21361,"tags":[4],"push":"2026-12-22","cat":"文档办公","brief":"协作起草并从读者角度检查文档","use":"通过补充背景、分段撰写和读者测试，找到提案或技术说明中只有作者本人理解的部分。","limit":"适合内容还需讨论的阶段。涉及内部资料时，先决定哪些内容可以交给独立读者查看。","example":"把项目说明改成给新同事看的入门指南，列出读者可能追问的五个问题，补齐缺失背景。","link":"https://www.skills.sh/anthropics/skills/doc-coauthoring","md":"https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/doc-coauthoring/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0},{"id":382,"name":"browser-use","repo":"browser-use/browser-use","total":102209,"wk":[531,485,412,365,365,317,502,404],"recent":3381,"tags":[2],"push":"2026-12-28","cat":"浏览器","brief":"通过 CDP 操作本地或云端浏览器","use":"适合已有 Chrome 调试协议工具链，或要在浏览器自动化代码中复用页面会话、截图和交互的项目。","limit":"审计提示涉及反馈上报。先检查外发内容和会话隔离，云端浏览器不要直接复用生产登录信息。","example":"比较本地浏览器与托管浏览器执行公开页面截图的条件，列出数据边界，暂不连接账号。","link":"https://www.skills.sh/browser-use/browser-use/browser-use","md":"https://github.com/browser-use/browser-use/blob/fb2d8d0d31b2ad1203c291c9f304a53e833d360f/skills/browser-use/SKILL.md","manual":false,"au":["Pass","Pass","Fail"],"level":2},{"id":483,"name":"ai-sdk","repo":"vercel/ai","total":74886,"wk":[1484,1073,1121,968,512,539,710,545],"recent":6952,"tags":[3],"push":"2026-12-31","cat":"开发框架","brief":"用 Vercel AI SDK 接入模型和工具","use":"为 TypeScript 应用增加文本生成、流式响应、工具调用和对话交互。适合已有 Web 应用逐步增加 AI 功能。","limit":"先核对当前依赖版本和服务端边界。保持提供商密钥只在服务端使用，并为失败与取消设计反馈。","example":"给现有 TypeScript 应用设计一个流式问答接口，说明工具调用失败和用户取消时的界面响应。","link":"https://www.skills.sh/vercel/ai/ai-sdk","md":"https://github.com/vercel/ai/blob/f86e2d714fbe346f845cd413a4f2bb346ee8bdbc/skills/ai-sdk/SKILL.md","manual":false,"au":["Pass","Pass","Pass"],"level":0}]</script>
+<script>'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], data=JSON.parse($('#data').textContent), get=id=>data.find(x=>x.id===Number(id));
+const fmt=n=>n.toLocaleString('en-US'), icon=id=>'<svg aria-hidden="true" class="ic"><use href="#'+id+'"/></svg>';
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const labels=['累计榜','近 8 期','Agent 工作流','Agent 开发','文档办公','全部'], counts=[30,10,15,13,5,63], note=[
+'','以首批 600 项的 8 个周安装量之和排名，末期可能不完整。','skills.sh 工作流专题与首批 600 项的交集，按累计安装量排序。','从首批 600 项中选取 13 个开发与运维技能，按累计安装量排序。','选取 Anthropic 的 5 个文档技能，按累计安装量排序。','合并五个榜单并去重，按这 63 项的累计安装量排序。'];
+const statuses=['通过','有警告','未通过'], audits=['Gen Agent Trust Hub','Socket','Snyk'], providers=['agent-trust-hub','socket','snyk'];
+const paths={
+ search:'<circle cx="10" cy="11" r="6.6"/><path d="m15 16 5.3 5.3M18 2v6m-3-3h6"/>',
+ screen:'<rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9h20M5 6.5h.2m2.8 0h.2M7 14h5m-2.5-2.5v5"/>',
+ web:'<circle cx="11" cy="11" r="9"/><path d="M2.5 11h12M11 2Q4 11 11 20M11 2q3.5 4 3.6 8M14 14l8 2-3.5 2-1.8 3.5Z" fill="none"/>',
+ term:'<rect x="2" y="3.5" width="20" height="17" rx="3"/><path d="m6 8 4 4-4 4m7 0h4.5"/>',
+ film:'<rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 8h20M7 4l3 4m3-4 3 4M10 12l4 2.5L10 17Z"/>',
+ photo:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.6"/><path d="m4 18 5-5 3 3 4.5-6 4.5 6"/>',
+ blocks:'<rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/><path d="M17.5 3v7M14 6.5h7"/>',
+ chat:'<path d="M4.5 4h15Q22 4 22 7v9q0 2-2.5 2H10l-5.5 3v-3Q2 18 2 15V7q0-3 2.5-3ZM7 9h10M7 13h6"/>',
+ flow:'<rect x="8" y="2" width="8" height="6" rx="1.6"/><rect x="2" y="16" width="7" height="6" rx="1.6"/><rect x="15" y="16" width="7" height="6" rx="1.6"/><path d="M12 8v4M5.5 16v-4h13v4"/>',
+ checks:'<path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7 12l3 3 7-7"/>',
+ code:'<path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/>',
+ doc:'<path d="M5 2h9l5 5v15H5zm9 0v6h5M9 12h6M9 16h5"/>',
+ send:'<path d="M3 6h16l-4-4m4 4-4 4M21 18H5l4-4m-4 4 4 4"/>',
+ bot:'<rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 7V3m-2 0h4M8 12v2m8-2v2m-6 3h4"/>',
+ table:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20m-20 5h20M9 9v11"/>',
+ cloud:'<path d="M6 19a4.5 4.5 0 0 1-.5-9c.5-8 12.5-8 13 0a4.5 4.5 0 0 1-.5 9Z"/>'
+};
+const shapes={1:'search0',2:'web1',3:'term2',4:'film4',5:'photo3',6:'chat1',7:'blocks0',8:'doc2',9:'flow0',10:'checks1',11:'chat3',12:'screen4',13:'blocks2',14:'send0',15:'screen1',16:'checks3',17:'film0',18:'flow1',19:'code2',20:'doc3',21:'search4',22:'code0',23:'checks2',24:'code1',25:'film5',26:'term0',27:'chat0',28:'doc1',29:'bot0',30:'flow2',60:'bot2',62:'doc1',68:'code0',69:'cloud1',70:'send2',71:'flow3',72:'checks0',73:'blocks1',74:'search2',77:'film3',120:'film1',126:'photo2',142:'chat4',145:'blocks3',173:'search1',188:'doc0',193:'checks1',195:'code3',196:'checks0',202:'flow2',207:'bot3',211:'screen3',215:'flow0',218:'code1',219:'send1',222:'doc4',224:'doc0',232:'table1',284:'blocks4',292:'bot3',350:'doc2',382:'web2',483:'code5'};
+const pairs=[['#eaf1ff','#315feb'],['#e2f7f4','#008c80'],['#f0ebff','#8054da'],['#fff1df','#d77513'],['#ffebf2','#d24e84'],['#ebf0f8','#526582']];
+function emblem(x){
+ const k=shapes[x.id], [bg,c]=pairs[+k.slice(-1)];
+ return '<span class="emblem" style="background:'+bg+';color:'+c+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">'+paths[k.slice(0,-1)]+'</svg></span>'
+}
+function medal(n){
+ if(n>3)return '<span class="position">'+n+'</span>';
+ let [b,c,t]=[['#ffcb5a','#da9613','#895100'],['#d4dfed','#97a9c3','#435978'],['#f5c4a0','#d69362','#874b25']][n-1];
+ return '<svg viewBox="0 0 38 36" class="medal" role="img" aria-label="第 '+n+' 名"><path d="M10 19h18l3 14-12-5-12 5z" fill="'+c+'"/><circle cx="19" cy="15" r="13.5" fill="'+c+'"/><circle cx="19" cy="14.2" r="13" fill="'+b+'"/><circle cx="19" cy="14.2" r="10.2" stroke="white" stroke-opacity=".7" fill="none"/><text x="19" y="19.4" text-anchor="middle" font-size="15" font-weight="800" fill="'+t+'">'+n+'</text></svg>'
+}
+function spark(x){
+ const a=x.wk, hi=Math.max(...a),lo=Math.min(...a),span=Math.max(hi-lo,hi*.18,1);
+ const points=a.map((v,i)=>[2+i*15,5+26*(hi-v)/span]), d='M'+points.map(([i,j])=>i+' '+j.toFixed(1)).join(' L'), gid='g'+x.id;
+ const desc='周安装量依次为 '+a.map(fmt).join('、');
+ return '<svg role="img" aria-label="'+desc+'" viewBox="0 0 110 38" class="spark"><title>'+desc+'</title><defs><linearGradient id="'+gid+'" x2="0" y2="1"><stop stop-color="#6090ff" stop-opacity=".23"/><stop offset="1" stop-color="#b4ccff" stop-opacity=".04"/></linearGradient></defs><path d="'+d+' V37H2Z" fill="url(#'+gid+')"/><path d="'+d+'" stroke="#4a78f4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="107" cy="'+points[7][1]+'" r="2.6" fill="#416df3"/></svg>'
+}
+const badge=x=>'<span class="badge l'+x.level+'">'+statuses[x.level]+'</span>';
+let tab=0,shown=[],prevTab=null;
+const q=$('#q'),type=$('#type'),repo=$('#repo'),audit=$('#audit'),filters=$('#filters'),filterBtn=$('#filterbtn');
+for(const [el,field,label] of [[type,'cat','全部分类'],[repo,'repo','全部仓库']]){
+ el.add(new Option(label,''));[...new Set(data.map(x=>x[field]))].sort((a,b)=>a.localeCompare(b,'zh')).forEach(t=>el.add(new Option(t,t)))
+}
+const tabs=$('#tabs');
+tabs.innerHTML=labels.map((l,i)=>'<button data-tab="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+l+'，共 '+counts[i]+' 项">'+l+'<small>'+counts[i]+'</small></button>').join('');
+function render(){
+ const recent=tab===1, field=recent?'recent':'total',term=q.value.trim().toLowerCase();
+ $$('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===tab));
+ const items=data.filter(x=>tab===5||x.tags.includes(tab)).sort((a,b)=>b[field]-a[field]||a.id-b.id);
+ const filterCount=[type,repo,audit].filter(e=>e.value!=='').length;
+ filterBtn.classList.toggle('set',filterCount>0);
+ const all=items.map((x,j)=>({...x,rank:j+1}));
+ shown=all.filter(x=>(!type.value||type.value===x.cat)&&(!repo.value||repo.value===x.repo)&&(!audit.value||Number(audit.value)===x.level)&&term.split(/\s+/).every(w=>[x.name,x.repo,x.cat,x.brief,x.use].join(' ').toLowerCase().includes(w)));
+ const metric=recent?'8 期安装量':'累计安装量';$('#metric').textContent=metric;
+ const status=[term?'搜索“'+q.value.trim()+'”':'',type.value,repo.value,audit.value?audit.selectedOptions[0].text:''].filter(Boolean).join(' / ');
+ const c=$('#context');c.hidden=!(note[tab]||status);
+ c.innerHTML=status?'<span>'+esc(status)+'，匹配 '+shown.length+' 项，保留榜内名次。</span><button class="reset clear">重置筛选</button>':icon('info')+'<span>'+note[tab]+'</span>';
+ const title=labels[tab]+'　'+metric+'降序 · '+shown.length+' 项';$('.p-title').textContent=title;
+ $('#tbody').innerHTML=shown.map(x=>'<tr data-id="'+x.id+'"><td>'+medal(x.rank)+'</td><td><div class="line">'+emblem(x)+'<div class="names"><button class="skill '+(x.name.length>=23?'long':'')+'" aria-label="查看 '+x.name+' 详情">'+x.name+'</button><span class="repository">'+x.repo+'</span></div></div></td><td class="brief">'+x.brief+'</td><td class="num"><span class="vol">'+fmt(x[field])+'</span><span class="gauge"><i style="width:'+(100*x[field]/items[0][field]).toFixed(2)+'%"></i></span></td><td class="trend">'+spark(x)+'</td><td class="safety">'+badge(x)+'</td><td>'+icon('chevron').replace('class="ic"','class="ic go"')+'</td></tr>').join('');
+ $('#count').textContent='显示 '+shown.length+' / '+items.length+' 项';$('#empty').hidden=!!shown.length;$('#export').disabled=!shown.length;
+}
+function resetFilters(){type.value=repo.value=audit.value=q.value='';prevTab=null}
+function choose(i,reset=false){
+ tab=i;if(reset)resetFilters();render();
+ const b=tabs.children[i];
+ if(b.offsetLeft-b.parentElement.offsetLeft<tabs.scrollLeft||b.getBoundingClientRect().right>tabs.getBoundingClientRect().right||b.getBoundingClientRect().left<tabs.getBoundingClientRect().left) tabs.scrollLeft=Math.max(0,b.getBoundingClientRect().left-tabs.getBoundingClientRect().left+tabs.scrollLeft-14)
+}
+tabs.addEventListener('click',e=>{let b=e.target.closest('button');if(b){choose(+b.dataset.tab,true)}});
+q.addEventListener('input',()=>{
+ if(q.value.trim()&&prevTab===null){prevTab=tab;choose(5)}
+ else if(!q.value.trim()&&prevTab!==null){let t=prevTab;prevTab=null;choose(t)}
+ else render();
+});
+filterBtn.onclick=()=>{filters.hidden=!filters.hidden;filterBtn.setAttribute('aria-expanded',!filters.hidden)};
+[type,repo,audit].forEach(el=>el.onchange=render);
+function comparison(){
+ const y=n=>156-132*n/150000, xp=i=>47+i*60;
+ let svg='<svg viewBox="0 0 493 188" role="img" aria-label="8 期中 agent-browser 在后 5 个数据点高于 find-skills">';
+ [0,50000,100000,150000].forEach(n=>{let v=y(n);svg+='<path d="M47 '+v+'H467" stroke="#dfe6f1" stroke-dasharray="3 3"/><text x="35" y="'+(v+4)+'" text-anchor="end" font-size="12" fill="#647793">'+(n===0?'0':n/10000+'万')+'</text>'});
+ for(let i=0;i<8;i++)svg+='<text x="'+xp(i)+'" y="177" text-anchor="middle" font-size="11" fill="#677890">第 '+(i+1)+' 期</text>';
+ [1,2].forEach(id=>{
+ let x=get(id),c=id===1?'#416bf1':'#039e87';svg+='<polyline points="'+x.wk.map((n,i)=>xp(i)+','+y(n)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.7" stroke-linejoin="round"/>';
+ svg+=x.wk.map((n,i)=>'<circle cx="'+xp(i)+'" cy="'+y(n)+'" r="4" stroke="white" stroke-width="1.3" fill="'+c+'"><title>'+x.name+' · 第 '+(i+1)+' 期 '+fmt(n)+'</title></circle>').join('');
+ });$('#duel').innerHTML=svg+'</svg>';
+}
+const chip=id=>'<button class="chip" data-id="'+id+'">'+get(id).name+'</button>';
+const routes=[
+ ['找到或创建技能',[1,145,62],'先检索同类技能。需求反复出现且现成工具不合适时，再把流程写成技能，拿正反例检查是否在正确场景触发。'],
+ ['规划并完成任务',[188,202,193],'把需求拆成可验收步骤，按顺序实现。交付前逐项补上新证据，明确哪些检查还没有做。'],
+ ['协调多个 Agent',[215,207,14],'相互独立的调查可并行。需要逐项审查的实现工作可分派给子 Agent。换会话时交接决定、证据和剩余任务。'],
+ ['处理网页和报告',[2,222,232],'网页先提取来源与截图，扫描件先验证 OCR，表格保留公式并对账。审计有提示时，先用公开样本试跑。'],
+ ['搭建 Agent 服务',[71,29,292,483],'按现有技术栈择一。Google 项目看 agents-cli，Azure 看 Foundry，Cloudflare 适合持久状态，TypeScript 应用可看 AI SDK。']
+];
+$('#routes').innerHTML=routes.map(([name,ids,desc])=>'<div class="route"><b>'+name+'</b><div>'+ids.map(chip).join('')+'</div><p>'+desc+'</p></div>').join('');
+const detail=$('#detail'),db=$('#detailbody');
+let activeId=0,lastFocus,historyIds=[];
+function link(url,title,cls='btn'){return '<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+icon('external')+'</a>'}
+function openDetail(id,back=false){
+ let x=get(id);
+ if(!detail.open){lastFocus=document.activeElement;historyIds=[]}
+ else if(!back)historyIds.push(activeId);
+ activeId=x.id;let au=x.au.map((st,j)=>link(x.link+'/security/'+providers[j],audits[j]+' · '+st,'auditrow l'+['Pass','Warn','Fail'].indexOf(st))).join('');
+ const bars=x.wk.map((n,i)=>'<span><small>'+fmt(n)+'</small><i style="height:'+Math.max(1,n*54/Math.max(1,...x.wk))+'px"></i>第 '+(i+1)+' 期</span>').join('');
+ const refs={1:[145],2:[382],3:[4,5],4:[3,7],5:[4],6:[11],8:[11,18],25:[4],26:[10,22],28:[30],29:[60],71:[68,72],145:[62],188:[202,193],193:[188],202:[207],207:[215],215:[207],222:[232],284:[483]};
+ const related=refs[x.id]||[];
+ db.innerHTML='<div class="dtop">'+(historyIds.length?'<button class="textlink" id="previous">返回上一项</button>':'<span>技能详情</span>')+'<button class="btn" id="dismiss" aria-label="关闭详情" autofocus>'+icon('close')+'</button></div><div class="inside">'+
+ '<div class="detailname">'+emblem(x)+'<div><h2 id="detailTitle">'+x.name+'</h2>'+link('https://github.com/'+x.repo,x.repo,'')+'</div></div>'+
+ '<div class="stats"><div><small>累计安装量</small><b>'+fmt(x.total)+'</b></div><div><small>8 期安装量合计</small><b>'+fmt(x.recent)+'</b></div></div>'+
+ '<div class="week">'+bars+'</div><p class="muted">原站累计榜第 '+x.id+' 位。周数据沿用原站顺序，末期可能不完整。</p>'+
+ '<div class="dsection"><h3>'+x.cat+' · 适用场景</h3><p>'+x.use+'</p>'+(x.manual?'<p class="muted">源文件标有 disable-model-invocation，支持该配置的客户端需由用户主动调用。</p>':'')+(related.length?'<div>'+related.map(chip).join(' ')+'</div>':'')+'</div>'+
+ '<div class="dsection"><h3>使用前要确认的事 '+badge(x)+'</h3><p>'+x.limit+'</p><div class="au-set">'+au+'</div><p class="muted">点击查看原始扫描结果。自动审计可能误报或漏报，使用前应核对版本和权限。</p></div>'+
+ '<div class="dsection example"><h3>试用提问<button id="copyPrompt">'+icon('copy')+'复制</button></h3><p id="prompttext">'+x.example+'</p></div>'+
+ '<div class="dsection"><h3>来源与维护</h3><p>仓库最近推送于 '+x.push+'（UTC），该时间适用于整个仓库。</p><div class="sourceactions">'+link(x.link,'skills.sh 详情')+link(x.md,x.id===25?'查看合并记录':'查阅 SKILL.md')+link('https://api.github.com/repos/'+x.repo,'仓库元数据')+'</div></div></div>';
+ detail.setAttribute('aria-labelledby','detailTitle');
+ if(!detail.open)detail.showModal();detail.scrollTop=0;$('#dismiss').focus({preventScroll:true});
+ $('#dismiss').onclick=()=>detail.close();
+ if($('#previous'))$('#previous').onclick=()=>openDetail(historyIds.pop(),true);
+ $('#copyPrompt').onclick=async e=>{
+  let b=e.currentTarget;
+  try{await navigator.clipboard.writeText(x.example);b.textContent='已复制'}
+  catch{let r=document.createRange();r.selectNodeContents($('#prompttext'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'已复制':'已选中，请手动复制'}
+ };
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-id]');
+ if(b){if(b.tagName==='TR'&&!detail.open)b.querySelector('button').focus({preventScroll:true});openDetail(+b.dataset.id);return}
+ if(e.target.closest('.clear')){let t=prevTab===null?tab:prevTab;choose(t,true)}
+});
+detail.addEventListener('click',e=>{if(e.target===detail&&e.clientX<detail.getBoundingClientRect().left)detail.close()});
+detail.addEventListener('close',()=>lastFocus?.focus({preventScroll:true}));
+$$('a[href^="https"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+function setNav(){
+ const selected=$('#method').getBoundingClientRect().top<=130||innerHeight+scrollY>=document.documentElement.scrollHeight-4?2:$('#guide').getBoundingClientRect().top<=130?1:0;
+ $$('nav a').forEach((a,i)=>a.classList.toggle('active',i===selected));$('#back').hidden=scrollY<600;
+}
+window.addEventListener('scroll',setNav,{passive:true});
+$('#back').onclick=()=>$('#rank').scrollIntoView();
+let timer;
+$('#export').onclick=()=>{
+ const cols=['快照日期','榜单','榜内排名','原站位置','技能','仓库','分类','核心用途','累计安装量','8期合计',...Array.from({length:8},(_,i)=>'周数据'+(i+1)),...audits,'审计汇总','适用场景','注意事项','仓库最近推送 UTC','skills.sh','源码或变更记录'];
+ const rows=shown.map(x=>['2026-12-31',labels[tab],x.rank,x.id,x.name,x.repo,x.cat,x.brief,x.total,x.recent,...x.wk,...x.au,statuses[x.level],x.use,x.limit,x.push,x.link,x.md]);
+ const csv=[cols,...rows].map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Agent-Skills-'+labels[tab]+'-20261231.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ $('#toast').textContent='已生成 CSV，共 '+rows.length+' 项';$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,2000);
+};
+render();comparison();setNav();
+</script>
+</body></html>
+
+

@@ -57,6 +57,24 @@
   overflow-wrap: anywhere;
 }
 
+.ranking {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: clamp(1.1rem, 2.4vw, 2rem);
+  background: linear-gradient(110deg, var(--surface) 35%, var(--wash));
+}
+
+.ranking time { margin-bottom: .5rem; }
+.ranking img { width: 42%; height: auto; }
+.ranking .primary-action::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.ranking a[download] { position: relative; }
+
+@media (max-width: 710px) {
+  .ranking img { position: absolute; top: .6rem; right: 0; width: min(34%, 10rem); pointer-events: none; }
+  .ranking h2 { max-width: 85%; }
+}
+
 .skill-cover {
   display: block;
   width: 100%;
@@ -131,8 +149,8 @@
 }
 
 .card-actions .primary-action:hover { background: var(--ink); color: var(--paper); }
-.card-actions .primary-action:not([download]) { background: var(--wash); color: var(--blue); }
-.card-actions .primary-action:not([download]):hover { background: var(--wash-hover); }
+#catalog .primary-action:not([download]) { background: var(--wash); color: var(--blue); }
+#catalog .primary-action:not([download]):hover { background: var(--wash-hover); }
 
 #skill-status { color: var(--muted); }
 

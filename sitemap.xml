@@ -12,6 +12,7 @@ layout: null
   <url>
     <loc>https://galok.cn/skills/</loc>
   </url>
+  <url><loc>https://galok.cn/skills/ranking/</loc></url>
   <url><loc>https://galok.cn/articles/</loc></url>
   <url><loc>https://galok.cn/open-source/</loc></url>
   {% for post in site.posts %}<url>

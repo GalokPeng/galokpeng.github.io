@@ -8,6 +8,7 @@ layout: index-shell
     <a href="/skills/referenced/" data-site-link {% if page.skill_collection == 'referenced' %}aria-current="page"{% endif %} data-en="Referenced skills">引用 Skill</a>
   </nav>
 </header>
+{{ content }}
 <section id="catalog" aria-label="{{ page.title | escape }}" data-en-label="{{ page.title_en | escape }}">
   <p id="skill-status" role="status">正在读取技能目录…</p>
   <ul class="catalog-grid" hidden></ul>
