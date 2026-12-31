@@ -1,0 +1,5 @@
+---
+layout: null
+# Serve the same report without the analytics script inserted into HTML responses.
+---
+{% include_relative index.html -%}
