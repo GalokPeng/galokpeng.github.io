@@ -2,6 +2,10 @@ url: https://galok.cn
 timezone: Asia/Shanghai
 permalink: /articles/:title/
 markdown: kramdown
+collections:
+  redirects:
+    output: true
+    permalink: /:path/
 kramdown:
   input: GFM
 defaults:
