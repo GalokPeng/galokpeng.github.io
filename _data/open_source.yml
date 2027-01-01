@@ -13,6 +13,22 @@
     label: 下载 Windows 版
     label_en: Windows releases
 
+- name: Inkflow
+  name_en: Inkflow
+  category: 微信公众号写作与发布
+  category_en: WeChat Official Account publishing
+  description: 用 Markdown 写公众号文章，边写边预览手机上的排版。定稿后可一键复制到微信，也可以连接公众号，直接推送到草稿箱。
+  description_en: Write in Markdown and preview how your article will look on a phone. Copy the formatted post into WeChat or connect your Official Account to send it straight to drafts.
+  repository: https://github.com/GalokPeng/Inkflow
+  preview: inkflow.webp
+  preview_en: inkflow-en.webp
+  stack: [Next.js, TypeScript, CodeMirror]
+  action:
+    url: https://github.com/GalokPeng/Inkflow#快速开始
+    url_en: https://github.com/GalokPeng/Inkflow/blob/main/README.en.md#quick-start
+    label: 快速开始
+    label_en: Quick start
+
 - name: 断层回声
   name_en: Fault Line Echoes
   category: 第一人称冒险

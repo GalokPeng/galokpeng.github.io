@@ -1,5 +1,10 @@
 Project previews
 
+inkflow.webp and inkflow-en.webp — Chinese and English editor screenshots
+(docs/editor-zh-CN.png and docs/editor-en-US.png), converted to WebP.
+https://github.com/GalokPeng/Inkflow/tree/ff26f09adb0dcfb4eee550285ad75dd9c23a0fcb/docs
+Copyright (c) 2027 GalokPeng
+
 fault-line-echoes.webp — White-stone city view (public/atlas/capital.webp).
 https://github.com/GalokPeng/Fault-Line-Echoes/blob/main/public/atlas/capital.webp
 Copyright (c) 2026 Fault Line Echoes contributors

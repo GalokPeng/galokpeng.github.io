@@ -6,6 +6,12 @@ for (const node of document.querySelectorAll('[data-en], [data-en-label]')) {
     node.tagName === 'META' ? 'content' : 'textContent';
   translations.push({node, property, zh: node[property], en: node.dataset.enLabel ?? node.dataset.en});
 }
+for (const property of ['src', 'href']) {
+  const attribute = 'data-en-' + property;
+  for (const node of document.querySelectorAll('[' + attribute + ']')) {
+    translations.push({node, property, zh: node.getAttribute(property), en: node.getAttribute(attribute)});
+  }
+}
 
 function supported(value) {
   return value === 'zh' || value === 'en';
