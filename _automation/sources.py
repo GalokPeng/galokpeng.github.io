@@ -1,4 +1,4 @@
-"""Select dated reporting from publishers' own AI desks. No web search or model-supplied URLs."""
+"""Select dated AI reporting from publishers' own feeds. No web search or model-supplied URLs."""
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
@@ -29,6 +29,17 @@ FEEDS = {
     "CNBC": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
     "TechSpot": "https://www.techspot.com/backend.xml",
     "TechRepublic": "https://www.techrepublic.com/rssfeeds/topic/artificial-intelligence/",
+    "Fortune": "https://fortune.com/feed/fortune-feeds/?id=3230629",
+    "The Next Web": "https://thenextweb.com/feed",
+    "The Hindu": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+    "The Japan Times": "https://www.japantimes.co.jp/feed/",
+    "Semafor": "https://www.semafor.com/rss.xml",
+    "ZDNET": "https://www.zdnet.com/rss/news/",
+    "CNET": "https://www.cnet.com/rss/news/",
+    "Mashable": "https://mashable.com/feeds/rss/tech",
+    "404 Media": "https://www.404media.co/rss/",
+    "Silicon Republic": "https://www.siliconrepublic.com/feed/",
+    "New Scientist": "https://www.newscientist.com/subject/technology/feed/",
 }
 AI = re.compile(r"\b(ai|artificial intelligence|machine learning|deep learning|llms?|"
                 r"chatgpt|openai|deepmind|gemini|claude|anthropic|deepseek|grok|"

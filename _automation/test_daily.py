@@ -176,6 +176,8 @@ class ReportTests(unittest.TestCase):
         self.assertFalse(compose(note={**NOTE, "note_en": "Speculation spread on social media."})[0])
         self.assertFalse(compose(note={**NOTE, "note_zh": "网传更多消息。"})[0])
         self.assertFalse(compose(note={**NOTE, "evidence": DRAFT["evidence"]})[0])
+        self.assertFalse(compose(note={**NOTE, "note_en": "A new dataset for AI research."})[0])
+        self.assertFalse(compose(note={**NOTE, "note_zh": DRAFT["summary_zh"]})[0])
         self.assertFalse(compose(draft={**DRAFT, "evidence": "this claim was never in the original"})[0])
         self.assertFalse(compose(supported=False)[0])
 
@@ -200,6 +202,20 @@ class ReportTests(unittest.TestCase):
         for text in ["<script>bad()</script>", "{{ site.data }}", "see https://example.org", "line\nbreak"]:
             self.assertFalse(compose(draft={**DRAFT, "en": text})[0])
         self.assertNotIn("[go]", daily.literal("[go](javascript:alert(1))"))
+
+    @patch.dict(os.environ, {"AGNES_API_KEY": "dummy-agnes"})
+    @patch("daily.verify_article", side_effect=lambda s: s)
+    @patch("daily.compose", side_effect=accept)
+    @patch("daily.candidates", side_effect=lambda *args: sample_pool())
+    def test_new_complete_edition(self, feeds, compose_mock, verify):
+        with tempfile.TemporaryDirectory() as path:
+            folder = Path(path)
+            daily.generate(NOW, folder)
+            text = (folder / "2026-02-02.md").read_text(encoding="utf-8")
+            stories = daily.read_index(text)
+            self.assertEqual(len(stories), 8)
+            self.assertEqual(len({s["outlet"] for s in stories}), 8)
+            self.assertEqual(text.count("Context · Agnes AI"), 8)
 
     def test_no_empty_or_overwritten_edition(self):
         with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {
