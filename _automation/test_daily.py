@@ -34,6 +34,13 @@ def compose(draft=DRAFT, note=NOTE, supported=True):
 
 
 class ReportTests(unittest.TestCase):
+    def test_retry_after(self):
+        self.assertEqual(daily.retry_delay("75"), 75)
+        self.assertEqual(daily.retry_delay("invalid"), 0)
+        self.assertEqual(daily.retry_delay(None), 0)
+        with patch("daily.time.time", return_value=0):
+            self.assertEqual(daily.retry_delay("Thu, 01 Jan 1970 00:01:00 GMT"), 60)
+
     @patch.dict(os.environ, {"FREEAI_API_KEY": "dummy"})
     @patch("daily.time.sleep")
     def test_backup_uses_the_same_source_and_provider(self, sleep):
