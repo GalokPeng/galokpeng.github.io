@@ -18,6 +18,10 @@
   align-items: start;
 }
 .edition, .issue-index, .bulletin { padding-top: clamp(1.6rem, 3vw, 2.5rem); }
+.edition { padding-bottom: 2rem; }
+.daily-excerpt { display: block; color: var(--muted); margin-top: .75rem; line-height: 1.7; }
+.single-story { display: block; }
+.single-story .dispatch { margin-inline: auto; }
 .eyebrow, .brief-meta, .daily-stories small, .context-label {
   font-size: .8rem; font-weight: 700; letter-spacing: .07em; color: var(--accent);
 }

@@ -34,7 +34,9 @@ description_en: A daily selection of AI reporting, with context and a link to ea
       {% for story in latest.stories %}
       <li><a data-site-link href="{{ latest.url }}#story-{{ forloop.index }}">
         <span class="ordinal" aria-hidden="true">0{{ forloop.index }}</span>
-        <span><small>{{ story.outlet | escape }}</small><strong data-en="{{ story.en | escape }}">{{ story.zh | escape }}</strong></span>
+        <span><small>{{ story.outlet | escape }}</small><strong data-en="{{ story.en | escape }}">{{ story.zh | escape }}</strong>
+          {% if latest.stories.size == 1 %}<span class="daily-excerpt" data-en="{{ latest.description_en | escape }}">{{ latest.description | escape }}</span>{% endif %}
+        </span>
         <span class="story-arrow" aria-hidden="true">↗</span>
       </a></li>
       {% endfor %}

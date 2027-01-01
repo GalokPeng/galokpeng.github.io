@@ -92,6 +92,8 @@ class ReportTests(unittest.TestCase):
             self.assertIn(text, md)
         self.assertNotIn(NOTE["evidence"], md)
         self.assertFalse(compose(note={})[0])
+        self.assertFalse(compose(note={**NOTE, "note_en": "Speculation spread on social media."})[0])
+        self.assertFalse(compose(note={**NOTE, "note_zh": "网传更多消息。"})[0])
         self.assertFalse(compose(note={**NOTE, "evidence": DRAFT["evidence"]})[0])
         self.assertFalse(compose(draft={**DRAFT, "evidence": "this claim was never in the original"})[0])
         self.assertFalse(compose(supported=False)[0])
