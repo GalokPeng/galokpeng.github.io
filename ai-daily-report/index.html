@@ -10,18 +10,8 @@ description_en: A daily selection of AI reporting, with context and a link to ea
 {% assign latest = issues.first %}
 <div class="daily">
   <header class="daily-head">
-    <div>
-      <h1 data-en="AI Daily Report">AI 日报</h1>
-      <p data-en="{{ page.description_en }}">{{ page.description }}</p>
-    </div>
-    <svg aria-hidden="true" class="dawn" viewBox="0 0 280 116" fill="none" stroke="currentColor">
-      <defs><clipPath id="horizon"><rect width="280" height="93"/></clipPath></defs>
-      <g clip-path="url(#horizon)">
-        <circle cx="152" cy="90" r="39" fill="currentColor" stroke="none"/>
-        {% for n in (0..40) %}<path d="M152 43V5" transform="rotate({{ n | times: 4.5 | minus: 90 }} 152 90)"/>{% endfor %}
-      </g>
-      <path d="M0 93H280M49 99H256M95 105H209M123 111H181"/>
-    </svg>
+    <h1 data-en="AI Daily Report">AI 日报</h1>
+    <p data-en="{{ page.description_en }}">{{ page.description }}</p>
   </header>
   {% if latest %}
   <section class="daily-latest">
@@ -32,16 +22,12 @@ description_en: A daily selection of AI reporting, with context and a link to ea
     </div>
     <ol class="daily-stories">
       {% for story in latest.stories %}
-      <li><a data-site-link href="{{ latest.url }}#story-{{ forloop.index }}"{% if story.image %} class="has-art"{% endif %}>
+      <li><a data-site-link href="{{ latest.url }}#story-{{ forloop.index }}">
         <span class="ordinal" aria-hidden="true">0{{ forloop.index }}</span>
         <span><small>{{ story.outlet | escape }}</small><strong data-en="{{ story.en | escape }}">{{ story.zh | escape }}</strong>
           {% if latest.stories.size == 1 %}<span class="daily-excerpt" data-en="{{ latest.description_en | escape }}">{{ latest.description | escape }}</span>{% endif %}
         </span>
-        {% if story.image %}
-          <img class="story-preview" src="{{ story.image | escape }}" width="1152" height="648" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
-        {% else %}
-          <span class="story-arrow" aria-hidden="true">↗</span>
-        {% endif %}
+        <span class="story-arrow" aria-hidden="true">↗</span>
       </a></li>
       {% endfor %}
     </ol>

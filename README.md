@@ -39,7 +39,7 @@ Galok's Index 是 Galok 的个人主页。这里收录我做的网站、写下�
 - [生成脚本](_automation/daily.py) 优先调用 Agnes AI 撰写中英文摘要、补充背景并复核两种语言的内容。程序核对原文片段，并检查每条报道的原文链接。自动核对可能遗漏错误，读者可从媒体链接查看原文。
 - 撰写和复核请求失败时可使用 FreeAI 备用线路，先用 `auto/coding:free`，再用 `auto/chat:free`。补充内容始终由 Agnes AI 生成。未通过核对的内容不会交给备用模型重新判定。
 - 每天最多发布一期，保存在 `_daily/YYYY-MM-DD.md`。有稿件未通过核对时继续从候选报道中补选。最终不足 5 家媒体或接口出错时保留原页面，等待下次重试。重跑只补充当天不足 5 条的日报，保留已有正文和编号，完整日报不会重复生成。需要更正时直接修改对应的 Markdown，标题也要同步更新文件头的 `stories`。
-- [配图脚本](_automation/illustrate.py) 用 Agnes Image 2.5 Flash 为每条新闻生成一张无字插画。中文和英文、目录和正文共用同一张图。ImageMagick 导出 1152 × 648 的 WebP，Tesseract 检查中英文和数字。检测到疑似文字时用另一种尺寸复查。两次都识别出相同字符时重新生成，否则交给 Agnes 视觉模型复核。每轮最多尝试三次，缺图时保留报道，下次运行只补缺图。自动检查可能漏掉细小或变形的字符。
+- [配图脚本](_automation/illustrate.py) 用 Agnes Image 2.5 Flash 为每条新闻生成一张无字插画。配图只在单期日报正文显示，适配桌面和手机，中英文共用同一张图。日报列表只显示文字。ImageMagick 导出 1152 × 648 的 WebP，Tesseract 检查中英文和数字。检测到疑似文字时用另一种尺寸复查。两次都识别出相同字符时重新生成，否则交给 Agnes 视觉模型复核。每轮最多尝试三次，缺图时保留报道，下次运行只补缺图。自动检查可能漏掉细小或变形的字符。
 - GitHub Pages 从 `main` 分支构建。工作流将当期 Markdown 与 `ai-daily-report/images/YYYY-MM-DD/` 下的配图一起提交，主动请求构建并检查新页面。更新本地分支前可运行 `git pull --ff-only` 接收自动提交。
 
 在仓库根目录运行 `python3 -m unittest discover -s _automation` 即可离线测试选稿与生成规则，无需 API 密钥。
