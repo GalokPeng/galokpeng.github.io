@@ -1,8 +1,10 @@
 """Select dated reporting from publishers' own AI desks. No web search or model-supplied URLs."""
-from dataclasses import dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
+from http.client import HTTPException
 import re
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -16,6 +18,17 @@ FEEDS = {
     "The Guardian": "https://www.theguardian.com/technology/artificialintelligenceai/rss",
     "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/",
     "WIRED": "https://www.wired.com/feed/tag/ai/latest/rss",
+    "Ars Technica": "https://arstechnica.com/ai/feed/",
+    "Engadget": "https://www.engadget.com/rss.xml",
+    "The Decoder": "https://the-decoder.com/feed/",
+    "SiliconANGLE": "https://siliconangle.com/category/ai/feed/",
+    "9to5Google": "https://9to5google.com/feed/",
+    "TechRadar": "https://www.techradar.com/feeds/tag/artificial-intelligence",
+    "Tech Xplore": "https://techxplore.com/rss-feed/machine-learning-ai-news/",
+    "Tom's Hardware": "https://www.tomshardware.com/feeds/tag/artificial-intelligence",
+    "CNBC": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+    "TechSpot": "https://www.techspot.com/backend.xml",
+    "TechRepublic": "https://www.techrepublic.com/rssfeeds/topic/artificial-intelligence/",
 }
 AI = re.compile(r"\b(ai|artificial intelligence|machine learning|deep learning|llms?|"
                 r"chatgpt|openai|deepmind|gemini|claude|anthropic|deepseek|grok|"
@@ -62,17 +75,66 @@ def fetch(url, limit, *, headers=None, data=None, timeout=20):
         return raw
 
 
-def article_available(story):
-    """Verify a direct HTML article without following redirects or storing a copy."""
+class ArticleText(HTMLParser):
+    """Read public paragraphs in article containers, ignoring menus and scripts."""
+    container = re.compile(r"article-?body|entry-content|single-post-content|article-contents", re.I)
+    ignore = {"script", "style", "iframe", "noscript", "svg", "nav", "aside", "footer", "form"}
+    void = set("area base br col embed hr img input link meta param source track wbr".split())
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.paragraph = []
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.void:
+            return
+        active, hidden = self.stack[-1][1:] if self.stack else (False, False)
+        props = dict(attrs)
+        active = active or tag == "article" or self.container.search(props.get("class") or "")
+        hidden = hidden or tag in self.ignore or "hidden" in props or props.get("aria-hidden") == "true"
+        self.stack.append((tag, bool(active), hidden))
+        if tag == "p":
+            self.paragraph = []
+
+    def handle_data(self, data):
+        if self.stack and self.stack[-1][1:] == (True, False) and any(t == "p" for t, *_ in self.stack):
+            self.paragraph.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "p":
+            line = " ".join("".join(self.paragraph).split())
+            if len(line) >= 60 and not re.search(r"subscribe|newsletter|affiliate links|sign up for", line, re.I):
+                self.parts.append(line)
+            self.paragraph = []
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+
+
+def verify_article(story):
+    """Short RSS teasers need more evidence from the same publisher before drafting."""
     if not allowed(story.url, FEEDS[story.outlet]):
-        return False
+        return None
     try:
         request = Request(story.url, headers={"User-Agent": USER_AGENT})
         with build_opener(Direct).open(request, timeout=12) as response:
-            return (response.status == 200 and response.headers.get_content_type() == "text/html"
-                    and bool(response.read(512).strip()))
-    except (OSError, ValueError):
-        return False
+            if response.status != 200 or response.headers.get_content_type() != "text/html":
+                return None
+            raw = response.read(1_500_000 if len(story.body) < 1000 else 512)
+            if not raw.strip():
+                return None
+            if len(story.body) < 1000:
+                parser = ArticleText()
+                parser.feed(raw.decode("utf-8", "replace"))
+                article = " ".join(parser.parts)[:3000]
+                if len(article) > len(story.body) and AI.search(story.title + " " + article[:850]):
+                    story = replace(story, body=article)
+            return story if len(story.body) >= 240 else None
+    except (OSError, HTTPException, ValueError):
+        return None
 
 
 class Extractor(HTMLParser):
@@ -128,37 +190,34 @@ def parse_feed(outlet, raw, now):
         body = max((plain(item.findtext("{*}" + tag) or "")
                     for tag in ("encoded", "content", "description", "summary")), key=len)
         body = re.split(r"Read (?:the )?(?:full|rest of the) (?:article|story)|Continue reading", body, flags=re.I)[0].strip()
-        if len(body) < 240 or EXCLUDE.search(title + " " + body[:90]):
+        if len(body) < 50 or EXCLUDE.search(title + " " + body[:90]):
             continue
         if AI.search(title + " " + body[:850]):
             yield Story(outlet, url, date, title[:250], body[:4000])
 
 
-def candidates(now, previous):
-    pool = []
-    available = 0
-    for outlet, feed in FEEDS.items():
+def candidates(now, previous, exclude=()):
+    def read(outlet):
         try:
-            items = list(parse_feed(outlet, fetch(feed, 4_000_000), now))
-            available += 1
-            pool.extend(items)
+            items = list(parse_feed(outlet, fetch(FEEDS[outlet], 4_000_000), now))
             print(f"{outlet} — {len(items)} recent candidates", flush=True)
-        except (OSError, ET.ParseError, ValueError) as exc:
+            return items
+        except (OSError, HTTPException, ET.ParseError, ValueError) as exc:
             print(f"{outlet} unavailable ({type(exc).__name__})", flush=True)
-    if not available:
-        raise RuntimeError("No publisher feeds available")
+            return []
+
+    with ThreadPoolExecutor(max_workers=6) as workers:
+        results = workers.map(read, [name for name in FEEDS if name not in exclude])
+        pool = [entry for items in results for entry in items]
     pool.sort(key=lambda s: s.published, reverse=True)
-    chosen, used = [], set()
-    seen = set(previous)
-    # Prefer publication diversity. Keep a small reserve for editorial rejections.
-    for cap in (1, 2):
-        for item in pool:
-            key = re.sub(r"\W", "", item.title.lower())
-            if item.url in seen or key in used or sum(s.outlet == item.outlet for s in chosen) >= cap:
-                continue
-            seen.add(item.url)
-            used.add(key)
-            chosen.append(item)
-            if len(chosen) == 5:
-                return chosen
+    chosen, seen, titles = [], set(previous), set()
+    counts = {}
+    for item in pool:
+        key = re.sub(r"\W", "", item.title.casefold())
+        if item.url in seen or key in titles or counts.get(item.outlet, 0) >= 3:
+            continue
+        seen.add(item.url)
+        titles.add(key)
+        counts[item.outlet] = counts.get(item.outlet, 0) + 1
+        chosen.append(item)
     return chosen

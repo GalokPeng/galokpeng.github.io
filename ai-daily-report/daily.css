@@ -52,7 +52,7 @@
 .archive-link { color: var(--accent); display: inline-block; padding-bottom: 1.3rem; font-weight: 600; }
 .daily-heading h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.5rem; }
 .daily-heading time { font-size: .5em; font-weight: 500; letter-spacing: -.035em; }
-.issue-index { position: sticky; top: 0; font-size: .94rem; }
+.issue-index { position: sticky; top: 0; max-height: calc(100vh - 2rem); overflow: auto; font-size: .94rem; }
 .issue-index ol { padding-left: 1.5rem; list-style-type: decimal-leading-zero; margin: 1rem 0; }
 .issue-index li { padding: .65rem 0 .65rem .4rem; line-height: 1.55; }
 .issue-index li::marker { color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -73,7 +73,7 @@ html[lang="en"] .daily .zh, html:not([lang="en"]) .daily .en { display: none; }
   .daily-head p { font-size: .95rem; }
   .dawn { position: absolute; top: 2rem; right: 0; width: 5.75rem; }
   html[lang="en"] .daily-head h1 { font-size: min(7.6vw, 2.6rem); }
-  .issue-index { position: static; padding-top: 1rem; border-bottom: var(--line); }
+  .issue-index { position: static; max-height: none; overflow: visible; padding-top: 1rem; border-bottom: var(--line); }
   .issue-index ol { margin-block: .35rem .8rem; }
   .issue-index li { padding-block: .45rem; }
   .bulletin aside { padding: .75rem 1rem; }

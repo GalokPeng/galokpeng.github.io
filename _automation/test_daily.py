@@ -1,5 +1,6 @@
 import os
 import json
+from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
 import tempfile
@@ -7,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import daily
-from sources import SHANGHAI, Story, parse_feed, allowed, FEEDS
+from sources import SHANGHAI, Story, parse_feed, allowed, FEEDS, verify_article
 
 
 NOW = datetime(2026, 2, 2, 0, 10, tzinfo=SHANGHAI)
@@ -33,7 +34,87 @@ def compose(draft=DRAFT, note=NOTE, supported=True):
     return result, calls
 
 
+def sample_pool():
+    return [replace(ITEM, outlet=name, url=feed.rsplit("/", 1)[0] + f"/story/{i}",
+                    title=f"AI research project {i}") for i, (name, feed) in enumerate(FEEDS.items())]
+
+
+def accept(batch, *, covered=()):
+    return [(s, dict(DRAFT, en=s.title, zh="项目 " + s.title), NOTE) for s in batch]
+
+
 class ReportTests(unittest.TestCase):
+    @patch("sources.build_opener")
+    def test_short_feeds_need_public_article_text(self, opener):
+        response = opener.return_value.open.return_value.__enter__.return_value
+        response.status = 200
+        response.headers.get_content_type.return_value = "text/html"
+        teaser = replace(ITEM, body=BODY[:90])
+        unrelated = f"<aside><p>{BODY}</p></aside><script>{BODY}</script><p hidden>{BODY}</p>"
+        response.read.return_value = f"<nav><p>{BODY}</p></nav><article>{unrelated}</article>".encode()
+        self.assertIsNone(verify_article(teaser))
+        response.read.return_value = f'<div class="entry-content"><p>{BODY}</p>{unrelated}</div>'.encode()
+        self.assertEqual(verify_article(teaser).body, BODY.strip())
+        response.status = 403
+        self.assertIsNone(verify_article(ITEM))
+        self.assertIsNone(verify_article(replace(ITEM, url="https://other.test/item")))
+
+    def test_no_four_story_limit(self):
+        def respond(provider, task, data):
+            value = {daily.WRITE: DRAFT, daily.CONTEXT: NOTE, daily.REVIEW: {"supported": True}}[task]
+            return {s["id"]: value for s in data["candidates"]}
+        self.assertEqual(len(daily.compose(sample_pool()[:6], respond)), 6)
+
+    @patch("daily.verify_article", side_effect=lambda s: s)
+    def test_refill_rejected_stories_without_repeat_outlets(self, verify):
+        pool = sample_pool()[:5]
+        pool += [replace(s, url=s.url + "/reserve", title=s.title + " follow up") for s in pool]
+        def partial(batch, *, covered):
+            if not covered:
+                return accept(batch[1:])
+            self.assertEqual(len(covered), 4)
+            self.assertEqual(batch, [pool[5]])
+            return accept(batch)
+        with patch.object(daily, "compose", side_effect=partial):
+            selected = daily.select_stories(pool, [])
+        self.assertEqual(len(selected), 5)
+        self.assertEqual(len({row[0].outlet for row in selected}), 5)
+        self.assertEqual(verify.call_count, 6)
+
+    @patch("daily.verify_article", side_effect=lambda s: s)
+    @patch("daily.compose", side_effect=accept)
+    def test_duplicate_headlines_and_publishers_cannot_make_five(self, compose_mock, verify):
+        pool = sample_pool()[:5]
+        for duplicate in [dict(title=pool[0].title.upper()), dict(outlet=pool[0].outlet), dict(url=pool[0].url)]:
+            with self.subTest(duplicate=duplicate), self.assertRaises(RuntimeError):
+                daily.select_stories(pool[:4] + [replace(pool[4], **duplicate)], [])
+
+    @patch.dict(os.environ, {"AGNES_API_KEY": "dummy-agnes"})
+    @patch("daily.verify_article", side_effect=lambda s: s)
+    @patch("daily.compose", side_effect=accept)
+    @patch("daily.candidates")
+    def test_extend_existing_edition_once_and_preserve_edits(self, feeds, compose_mock, verify):
+        with tempfile.TemporaryDirectory() as path:
+            folder = Path(path)
+            target = folder / "2026-02-02.md"
+            original = daily.markdown(target.stem, [(ITEM, DRAFT, NOTE)]).replace(NOTE["note_en"], "Edited note.")
+            target.write_text(original, encoding="utf-8")
+            feeds.return_value = sample_pool()[:4]
+            with self.assertRaises(RuntimeError):
+                daily.generate(NOW, folder)
+            self.assertEqual(target.read_text(encoding="utf-8"), original)
+            feeds.return_value = sample_pool()[:5]
+            daily.generate(NOW, folder)
+            result = target.read_text(encoding="utf-8")
+            self.assertIn(original.split("\n---\n")[1], result)
+            self.assertIn('id="story-5"', result)
+            self.assertEqual(len(daily.read_index(result)), 5)
+            self.assertEqual(compose_mock.call_args.kwargs["covered"], [DRAFT["en"]])
+            feeds.reset_mock()
+            daily.generate(NOW, folder)
+            feeds.assert_not_called()
+            self.assertEqual(target.read_text(encoding="utf-8"), result)
+
     def test_retry_after(self):
         self.assertEqual(daily.retry_delay("75"), 75)
         self.assertEqual(daily.retry_delay("invalid"), 0)
@@ -126,19 +207,21 @@ class ReportTests(unittest.TestCase):
         }), patch.object(daily, "candidates") as feeds:
             folder = Path(directory)
             feeds.return_value = []
-            daily.generate(NOW, folder)
-            self.assertFalse(list(folder.iterdir()))
-            feeds.return_value = [ITEM]
-            with patch.object(daily, "compose", return_value=[]), self.assertRaises(RuntimeError):
+            with self.assertRaises(RuntimeError):
                 daily.generate(NOW, folder)
-            with patch.object(daily, "compose", return_value=[(ITEM, DRAFT, NOTE)]), \
-                    patch.object(daily, "article_available", return_value=False), self.assertRaises(RuntimeError):
+            self.assertFalse(list(folder.iterdir()))
+            feeds.return_value = sample_pool()[:5]
+            with patch.object(daily, "verify_article", side_effect=lambda s: s), \
+                    patch.object(daily, "compose", return_value=[]), self.assertRaises(RuntimeError):
+                daily.generate(NOW, folder)
+            with patch.object(daily, "verify_article", return_value=None), self.assertRaises(RuntimeError):
                 daily.generate(NOW, folder)
             self.assertFalse(list(folder.iterdir()))
             target = folder / "2026-02-02.md"
             target.write_text("previous edition", encoding="utf-8")
             feeds.reset_mock()
-            daily.generate(NOW, folder)
+            with self.assertRaises(RuntimeError):
+                daily.generate(NOW, folder)
             feeds.assert_not_called()
             self.assertEqual(target.read_text(encoding="utf-8"), "previous edition")
 

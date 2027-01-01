@@ -1,4 +1,5 @@
 """Generate a bilingual, source-linked Markdown edition, or leave the site unchanged."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 from html import escape
@@ -10,10 +11,12 @@ import sys
 import time
 from urllib.error import HTTPError
 
-from sources import SHANGHAI, article_available, candidates, fetch
+from sources import SHANGHAI, candidates, fetch, verify_article
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "_daily"
+MIN_STORIES = 5
+BATCH_SIZE = 8
 APIS = {
     "FREEAI": ("https://www.freeai.com/api/v1/chat/completions", "auto/coding:free"),
     "AGNES": ("https://apihub.agnes-ai.com/v1/chat/completions", "agnes-3.0-flash"),
@@ -25,11 +28,13 @@ No outside knowledge, speculation, predictions, unsupported implications or inve
 Respect attribution and uncertainty even in headlines. Exclude rumors, unverified social media
 claims and speculation even when the publisher reports them. Skip advertising, opinion, roundups, and news not primarily
 about artificial intelligence. Never include links or markup. Output one JSON object, no commentary.
-Return {"items":[]} if nothing qualifies. Keep exactly the supplied integer ids. Do not combine stories."""
-WRITE = """Pick up to four distinct news stories. For each write an original short headline and one
+Return {"items":[]} if nothing qualifies. Keep exactly the supplied integer ids. Do not combine stories.
+Exclude events in already_covered and keep only one account of each new event, even across outlets."""
+WRITE = """Include every qualifying distinct news story from candidates. For each write an original short headline and one
 factual paragraph in Simplified Chinese and idiomatic English. Keep the same facts in both.
 Paraphrase. No generic lead-ins. Use 1-2 sentences, 24-65 English words, 35-135 Chinese characters.
 Give one verbatim supporting excerpt of 5-18 consecutive words copied from the body for internal checking.
+Leave at least one concrete additional fact from the same article for the context note.
 Shape: {"items":[{"id":1,"zh":"headline","en":"headline","summary_zh":"...","summary_en":"...","evidence":"..."}]}"""
 CONTEXT = """Check each draft headline and paragraph against its source, discarding unsupported items.
 For each retained paragraph write ONE useful, different supporting detail explicitly stated in the same
@@ -201,19 +206,22 @@ def grounded(item, story, fields):
     return True
 
 
-def compose(news, call=ask):
+def compose(news, call=ask, *, covered=()):
     sources = {i: {"id": i, "outlet": s.outlet, "title": s.title, "body": s.body}
                for i, s in enumerate(news, 1)}
     print(f"Drafting from {len(sources)} publisher items", flush=True)
-    drafts = editorial(WRITE, list(sources.values()), call)
+    def review_batch(task, rows):
+        return editorial(task, {"already_covered": covered, "candidates": rows}, call)
+
+    drafts = review_batch(WRITE, list(sources.values()))
     main_fields = ("zh", "en", "summary_zh", "summary_en")
-    chosen = [i for i in sources if grounded(drafts.get(i), news[i-1], main_fields)][:4]
+    chosen = [i for i in sources if grounded(drafts.get(i), news[i-1], main_fields)]
     print(f"{len(chosen)} of {len(drafts)} drafts matched source text", flush=True)
     if not chosen:
         return []
     items = [{**sources[i], "draft": {k: drafts[i][k] for k in (*main_fields, "evidence")}} for i in chosen]
     print("Agnes AI checking drafts and writing context", flush=True)
-    notes = editorial(CONTEXT, items, call)
+    notes = review_batch(CONTEXT, items)
     checked = []
     for item in items:
         i = item["id"]
@@ -227,7 +235,7 @@ def compose(news, call=ask):
     if not checked:
         return []
     print("Reviewing bilingual summaries and notes", flush=True)
-    approvals = editorial(REVIEW, checked, call)
+    approvals = review_batch(REVIEW, checked)
     return [(news[i-1], drafts[i], notes[i]) for i in (row["id"] for row in checked)
             if approvals.get(i, {}).get("supported") is True]
 
@@ -237,21 +245,43 @@ def literal(text):
     return re.sub(r"([\\\x60*_#|\[\]~!$])", lambda m: f"&#{ord(m[1])};", escape(text.strip(), quote=False))
 
 
-def markdown(day, stories):
-    info = [{"zh": draft["zh"], "en": draft["en"], "outlet": story.outlet, "url": story.url}
-            for story, draft, note in stories]
-    metadata = {
-        "issue": day,
-        "permalink": f"/ai-daily-report/{day}/",
-        "title": f"AI 日报 · {day}",
-        "title_en": f"AI Daily Report · {day}",
-        "description": stories[0][1]["summary_zh"],
-        "description_en": stories[0][1]["summary_en"],
-        "stories": info,
-    }
-    parts = ["---"] + [f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in metadata.items()]
-    parts += ["---", ""]
-    for index, (story, draft, note) in enumerate(stories, 1):
+def story_info(story, draft, note):
+    return {"zh": draft["zh"], "en": draft["en"], "outlet": story.outlet, "url": story.url}
+
+
+def read_index(text):
+    if not text:
+        return []
+    match = re.search(r"^stories: (.+)$", text.split("\n---\n", 1)[0], re.M)
+    if match:
+        info = json.loads(match[1])
+        links = re.findall(r'<a href="([^"]+)" rel="external"', text)
+        if (info and [escape(s["url"]) for s in info] == links and len(set(links)) == len(info)
+                and len(info) == len({s["outlet"] for s in info}) == text.count('<section class="bulletin"')):
+            return info
+    raise RuntimeError("Unexpected existing edition format. Leaving the file unchanged.")
+
+
+def markdown(day, stories, original=""):
+    existing = read_index(original)
+    info = existing + [story_info(*row) for row in stories]
+    if original:
+        # Keep any human edits and the existing story anchors when filling a short edition.
+        header = "stories: " + json.dumps(info, ensure_ascii=False)
+        parts = [re.sub(r"^stories: .+$", lambda _: header, original, count=1, flags=re.M).rstrip("\n"), ""]
+    else:
+        metadata = {
+            "issue": day,
+            "permalink": f"/ai-daily-report/{day}/",
+            "title": f"AI 日报 · {day}",
+            "title_en": f"AI Daily Report · {day}",
+            "description": stories[0][1]["summary_zh"],
+            "description_en": stories[0][1]["summary_en"],
+            "stories": info,
+        }
+        parts = ["---"] + [f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in metadata.items()]
+        parts += ["---", ""]
+    for index, (story, draft, note) in enumerate(stories, len(existing) + 1):
         published = story.published.astimezone(SHANGHAI).date().isoformat()
         parts += [
             f'<section class="bulletin" id="story-{index}" markdown="1">',
@@ -271,10 +301,54 @@ def markdown(day, stories):
     return "\n".join(parts)
 
 
+def headline_key(title):
+    return re.sub(r"\W", "", title.casefold())
+
+
+def select_stories(pool, existing):
+    """Try another article from a publisher only if its earlier candidate was rejected."""
+    accepted = list(existing)
+    used = {entry["outlet"] for entry in accepted}
+    visited = {entry["url"] for entry in accepted}
+    stories = []
+    with ThreadPoolExecutor(max_workers=5) as workers:
+        while len(accepted) < MIN_STORIES:
+            batch = {}
+            for story in pool:
+                if story.outlet not in used and story.url not in visited:
+                    batch.setdefault(story.outlet, story)
+            if len(used) + len(batch) < MIN_STORIES:
+                break
+            batch = list(batch.values())[:BATCH_SIZE]
+            visited.update(story.url for story in batch)
+            ready = [item for item in workers.map(verify_article, batch) if item]
+            if not ready:
+                continue
+            covered = [entry["en"] for entry in accepted]
+            for row in compose(ready, covered=covered):
+                entry = story_info(*row)
+                if entry["outlet"] in used or any(s["url"] == entry["url"] for s in accepted) or any(
+                    headline_key(entry[lang]) == headline_key(old[lang])
+                    for old in accepted for lang in ("zh", "en")
+                ):
+                    continue
+                used.add(entry["outlet"])
+                accepted.append(entry)
+                stories.append(row)
+                if len(accepted) == BATCH_SIZE:
+                    break
+            print(f"Verified {len(accepted)} distinct publishers so far", flush=True)
+    if len(accepted) < MIN_STORIES:
+        raise RuntimeError(f"Need {MIN_STORIES} verified stories from different publishers. No edition written.")
+    return stories
+
+
 def generate(now, directory=REPORTS):
     day = now.astimezone(SHANGHAI).date().isoformat()
     target = directory / (day + ".md")
-    if target.exists():
+    original = target.read_text(encoding="utf-8") if target.exists() else ""
+    existing = read_index(original)
+    if len(existing) >= MIN_STORIES:
         print(f"Existing edition {day} left untouched")
         return
     if not os.environ.get("AGNES_API_KEY"):
@@ -282,20 +356,25 @@ def generate(now, directory=REPORTS):
     previous = set()
     for report in sorted(directory.glob("????-??-??.md"))[-7:]:
         previous.update(re.findall(r'<a href="([^"]+)" rel="external"', report.read_text(encoding="utf-8")))
-    news = candidates(now, previous)
-    if not news:
-        print("No new eligible stories. No edition written.")
-        return
-    stories = [row for row in compose(news) if article_available(row[0])]
-    if not stories:
-        raise RuntimeError("No drafts passed both source checks. No edition written.")
-    body = markdown(day, stories)
+    news = candidates(now, previous, {entry["outlet"] for entry in existing})
+    stories = select_stories(news, existing)
+    body = markdown(day, stories, original)
+    if len(read_index(body)) < MIN_STORIES:
+        raise RuntimeError("Incomplete edition. No edition written.")
     if any(key and key in body for key in (os.getenv(name + "_API_KEY") for name in APIS)):
         raise RuntimeError("Refusing to publish sensitive content")
     directory.mkdir(exist_ok=True)
-    with target.open("x", encoding="utf-8", newline="\n") as output:
-        output.write(body)
-    print(f"Prepared {day} with {len(stories)} items", flush=True)
+    if original:
+        if target.read_text(encoding="utf-8") != original:
+            raise RuntimeError("Edition changed during generation")
+        temporary = target.with_suffix(".tmp")
+        with temporary.open("x", encoding="utf-8", newline="\n") as output:
+            output.write(body)
+        temporary.replace(target)
+    else:
+        with target.open("x", encoding="utf-8", newline="\n") as output:
+            output.write(body)
+    print(f"Prepared {day} with {len(existing) + len(stories)} items", flush=True)
 
 
 if __name__ == "__main__":

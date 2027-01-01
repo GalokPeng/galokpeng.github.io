@@ -1,7 +1,7 @@
 name: AI Daily Report
 on:
   schedule:
-    - cron: '17 0 * * *' # 08:17 in Shanghai
+    - cron: '17 0,4,10 * * *' # 08:17 Shanghai, retry at 12:17 and 18:17 if incomplete
   workflow_dispatch:
 
 concurrency:
@@ -16,7 +16,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' && github.repository == 'GalokPeng/galokpeng.github.io'
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 35
     env:
       TZ: Asia/Shanghai
     steps:
@@ -39,17 +39,22 @@ jobs:
           day=$(date +%F)
           file="_daily/$day.md"
           url="https://galok.cn/ai-daily-report/$day/"
-          if [[ ! -s "$file" ]]; then
-            echo "No new eligible reporting for $day." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
+          expected=$(grep -c '^<section class="bulletin"' "$file")
+          [[ "$expected" -ge 5 ]]
           live() {
-            curl -fsS --connect-timeout 5 --max-time 12 "$url" | grep -F "rel=\"canonical\" href=\"$url\"" > /dev/null
+            local page
+            page=$(curl -fsS --connect-timeout 5 --max-time 12 "$url") || return 1
+            grep -Fq "rel=\"canonical\" href=\"$url\"" <<< "$page" &&
+              [[ $(grep -c '<section class="bulletin"' <<< "$page") -eq "$expected" ]]
           }
-          if ! git ls-files --error-unmatch "$file" >/dev/null 2>&1; then
+          if [[ -n "$(git status --porcelain -- "$file")" ]]; then
+            update=()
+            if git ls-files --error-unmatch "$file" >/dev/null 2>&1; then
+              update=(-f "sha=$(git rev-parse "HEAD:$file")")
+            fi
             gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" \
               -f branch=main -f "message=Publish AI Daily Report for $day" \
-              -f "content=$(base64 -w0 "$file")" --silent
+              -f "content=$(base64 -w0 "$file")" "${update[@]}" --silent
           elif live; then
             echo "The edition is already live."
             exit 0

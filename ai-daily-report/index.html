@@ -26,7 +26,7 @@ description_en: A daily selection of AI reporting, with context and a link to ea
   {% if latest %}
   <section class="daily-latest">
     <div class="edition">
-      <h2 class="eyebrow" data-en="Latest edition">最新一期</h2>
+      <h2 class="eyebrow" data-en="Latest edition · {{ latest.stories.size }} {% if latest.stories.size == 1 %}story{% else %}stories{% endif %}">最新一期 · {{ latest.stories.size }} 条新闻</h2>
       <time datetime="{{ latest.issue }}">{{ latest.issue | date: '%Y.%m.%d' }}</time>
       <a class="read-issue" href="{{ latest.url }}" data-site-link><span data-en="Read report">阅读本期</span> <span aria-hidden="true">→</span></a>
     </div>
@@ -57,7 +57,7 @@ description_en: A daily selection of AI reporting, with context and a link to ea
   </section>
   {% endif %}
   {% else %}
-  <p class="empty" data-en="The first report will appear here when a story passes the source checks.">首期日报将在报道通过来源核对后发布。</p>
+  <p class="empty" data-en="The first report will appear here once stories from five publishers pass review.">五家媒体的报道通过核对后，首期日报将在这里发布。</p>
   {% endif %}
   {% include daily-method.html %}
 </div>
