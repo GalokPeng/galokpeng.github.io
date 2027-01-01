@@ -36,7 +36,8 @@ Galok's Index 是 Galok 的个人主页。这里收录我做的网站、写下�
 [AI Daily Report](.github/workflows/ai-daily-report.yml) 每天北京时间 08:17 计划执行，也可以在 GitHub Actions 手动运行。仓库的 Actions Secrets 使用 `FREEAI_API_KEY` 和 `AGNES_API_KEY`。更新密钥时只需修改对应的 Secret。
 
 - [选稿脚本](_automation/sources.py) 只从指定媒体的 AI 频道读取近 48 小时的报道，排除最近七期已收录的链接。
-- [生成脚本](_automation/daily.py) 调用 FreeAI 撰写中英文摘要，再由 Agnes AI 从同一篇报道补充细节。程序核对原文片段，并再次调用 FreeAI 核对两种语言的内容。自动核对可能遗漏错误，读者可从媒体链接查看原文。
+- [生成脚本](_automation/daily.py) 优先调用 Agnes AI 撰写中英文摘要、补充背景并复核两种语言的内容。程序核对原文片段，并检查每条报道的原文链接。自动核对可能遗漏错误，读者可从媒体链接查看原文。
+- 撰写和复核请求失败时可使用 FreeAI 备用线路，先用 `auto/coding:free`，再用 `auto/chat:free`。补充内容始终由 Agnes AI 生成。未通过核对的内容不会交给备用模型重新判定。
 - 每天最多发布一期，保存在 `_daily/YYYY-MM-DD.md`。没有合适的报道时跳过，接口出错或没有稿件通过核对时停止。重跑会保留当天已有的文件。需要更正时直接修改对应的 Markdown，标题也要同步更新文件头的 `stories`。
 - GitHub Pages 从 `main` 分支构建。工作流写入 Markdown 后会主动请求构建并检查新页面。更新本地分支前可运行 `git pull --ff-only` 接收自动提交。
 

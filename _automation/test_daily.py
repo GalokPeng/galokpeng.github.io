@@ -1,4 +1,5 @@
 import os
+import json
 from datetime import datetime, timedelta
 from pathlib import Path
 import tempfile
@@ -33,6 +34,19 @@ def compose(draft=DRAFT, note=NOTE, supported=True):
 
 
 class ReportTests(unittest.TestCase):
+    @patch.dict(os.environ, {"FREEAI_API_KEY": "dummy"})
+    @patch("daily.time.sleep")
+    def test_backup_uses_the_same_source_and_provider(self, sleep):
+        replies = [b'data: {"error":{"code":"upstream_timeout"}}\n',
+                   b'{"choices":[{"message":{"content":"{\\"items\\":[]}"}}]}']
+        with patch("daily.fetch", side_effect=replies) as fetch:
+            self.assertEqual(daily.ask("FREEAI", daily.WRITE, [{"id": 1}]), {})
+        first, retry = [json.loads(c.kwargs["data"]) for c in fetch.call_args_list]
+        self.assertEqual(first.pop("model"), "auto/coding:free")
+        self.assertEqual(retry.pop("model"), "auto/chat:free")
+        self.assertEqual(first, retry)
+        self.assertEqual(fetch.call_args_list[0].args[0], fetch.call_args_list[1].args[0])
+
     def test_streams_must_complete_and_contain_no_error(self):
         events = (b': ping\n\ndata: {"choices":[{"delta":{"content":"hello"}}]}\n'
                   b'data: {"choices":[{"delta":{"content":" world"},"finish_reason":"stop"}]}\n'
@@ -65,7 +79,7 @@ class ReportTests(unittest.TestCase):
 
     def test_requires_agnes_and_both_sources_of_evidence(self):
         rows, calls = compose()
-        self.assertEqual(calls, ["FREEAI", "AGNES", "FREEAI"])
+        self.assertEqual(calls, ["AGNES", "AGNES", "AGNES"])
         md = daily.markdown("2026-02-02", rows)
         for text in [URL, "Agnes AI", DRAFT["summary_zh"], NOTE["note_en"]]:
             self.assertIn(text, md)
@@ -74,6 +88,23 @@ class ReportTests(unittest.TestCase):
         self.assertFalse(compose(note={**NOTE, "evidence": DRAFT["evidence"]})[0])
         self.assertFalse(compose(draft={**DRAFT, "evidence": "this claim was never in the original"})[0])
         self.assertFalse(compose(supported=False)[0])
+
+    @patch.dict(os.environ, {"FREEAI_API_KEY": "dummy"})
+    def test_only_drafts_and_reviews_can_use_the_backup(self):
+        calls = []
+        def fail_agnes(provider, task, inputs):
+            calls.append(provider)
+            if provider == "AGNES":
+                raise RuntimeError("API unavailable")
+            return {1: {"supported": True}}
+        for task in [daily.WRITE, daily.REVIEW]:
+            calls.clear()
+            daily.editorial(task, [], fail_agnes)
+            self.assertEqual(calls, ["AGNES", "FREEAI"])
+        calls.clear()
+        with self.assertRaises(RuntimeError):
+            daily.editorial(daily.CONTEXT, [], fail_agnes)
+        self.assertEqual(calls, ["AGNES"])
 
     def test_markup_and_urls_are_not_model_controlled(self):
         for text in ["<script>bad()</script>", "{{ site.data }}", "see https://example.org", "line\nbreak"]:

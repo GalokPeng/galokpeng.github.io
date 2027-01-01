@@ -41,12 +41,19 @@ speculative or if the note just repeats the summary. Reject duplicate events and
 Return ONLY the ids of fully supported items in this shape: {"items":[{"id":1,"supported":true}]}"""
 
 
+class ReplyError(ValueError):
+    """Only safe local labels and known API error codes belong in Actions logs."""
+
+
 def completion(raw):
     """Accept only complete OpenAI-compatible JSON replies or completed event streams."""
     if raw.lstrip().startswith(b"{"):
-        choice = json.loads(raw)["choices"][0]
+        result = json.loads(raw)
+        if "error" in result:
+            raise ReplyError("provider error")
+        choice = result["choices"][0]
         if choice.get("finish_reason") not in (None, "stop"):
-            raise ValueError("Truncated completion")
+            raise ReplyError("truncated completion")
         return choice["message"]["content"]
     parts = []
     for line in raw.splitlines():
@@ -59,27 +66,43 @@ def completion(raw):
             continue
         event = json.loads(payload)
         if "error" in event:
-            raise ValueError("Provider stream error")
+            error = event["error"]
+            code = error.get("code") if isinstance(error, dict) else None
+            known = ("no_free_candidates", "upstream_error", "time_limit", "upstream_timeout",
+                     "server_error", "invalid_token", "task_limit", "unsupported_parameter", "rate_limit")
+            raise ReplyError(code if code in known else "stream error")
         if not event.get("choices"):
             continue
         choice = event["choices"][0]
         if choice.get("finish_reason") not in (None, "stop"):
-            raise ValueError("Truncated stream")
+            raise ReplyError("truncated stream")
         parts.append(choice.get("delta", {}).get("content") or "")
-    raise ValueError("Incomplete stream")
+    raise ReplyError("incomplete stream")
+
+
+_next_agnes = 0
 
 
 def ask(provider, instruction, inputs):
+    global _next_agnes
     url, model = APIS[provider]
     key = os.environ[provider + "_API_KEY"]
     options = {"stream": False}
     if provider == "FREEAI":
         options = {"stream": True, "max_tokens": 4096 if instruction == WRITE else 2048}
-    request = json.dumps({"model": model, **options, "messages": [
+    messages = [
         {"role": "system", "content": COMMON},
         {"role": "user", "content": instruction + "\nDATA\n" + json.dumps(inputs, ensure_ascii=False)}
-    ]}, ensure_ascii=False).encode()
-    for attempt in range(3):
+    ]
+    attempts = 3 if instruction == CONTEXT else 2
+    for attempt in range(attempts):
+        if provider == "AGNES":
+            # Space requests for accounts with two calls per minute.
+            time.sleep(max(0, _next_agnes - time.monotonic()))
+            _next_agnes = time.monotonic() + 31
+        route = "auto/chat:free" if provider == "FREEAI" and attempt else model
+        request = json.dumps({"model": route, **options, "messages": messages}, ensure_ascii=False).encode()
+        print(f"Requesting {provider} {route}", flush=True)
         try:
             raw = fetch(url, 4_000_000, data=request, timeout=180, headers={
                 "Authorization": "Bearer " + key, "Content-Type": "application/json",
@@ -102,12 +125,25 @@ def ask(provider, instruction, inputs):
             if exc.code not in (408, 429, 500, 502, 503, 504):
                 raise RuntimeError(f"{provider} HTTP {exc.code}") from None
             reason = f"HTTP {exc.code}"
-        except (OSError, KeyError, IndexError, ValueError, TypeError) as exc:
+        except ReplyError as exc:
+            reason = str(exc)
+        except (OSError, KeyError, IndexError, ValueError, TypeError, AttributeError) as exc:
             reason = type(exc).__name__
         print(f"{provider} attempt {attempt + 1} failed ({reason})", flush=True)
-        if attempt < 2:
-            time.sleep(35 * (attempt + 1))
-    raise RuntimeError(f"{provider} failed after three attempts")
+        if attempt + 1 < attempts:
+            delay = 35 if provider == "AGNES" or reason in ("HTTP 429", "rate_limit", "task_limit") else 5
+            time.sleep(delay * (attempt + 1))
+    raise RuntimeError(f"{provider} failed after {attempts} attempts")
+
+
+def editorial(task, data, call):
+    try:
+        return call("AGNES", task, data)
+    except RuntimeError as exc:
+        if task == CONTEXT or not os.environ.get("FREEAI_API_KEY"):
+            raise
+        print(f"{exc}. Trying FreeAI for this step.", flush=True)
+        return call("FREEAI", task, data)
 
 
 def grounded(item, story, fields):
@@ -135,8 +171,8 @@ def grounded(item, story, fields):
 def compose(news, call=ask):
     sources = {i: {"id": i, "outlet": s.outlet, "title": s.title, "body": s.body}
                for i, s in enumerate(news, 1)}
-    print(f"FreeAI drafting from {len(sources)} publisher items", flush=True)
-    drafts = call("FREEAI", WRITE, list(sources.values()))
+    print(f"Drafting from {len(sources)} publisher items", flush=True)
+    drafts = editorial(WRITE, list(sources.values()), call)
     main_fields = ("zh", "en", "summary_zh", "summary_en")
     chosen = [i for i in sources if grounded(drafts.get(i), news[i-1], main_fields)][:4]
     print(f"{len(chosen)} of {len(drafts)} drafts matched source text", flush=True)
@@ -144,7 +180,7 @@ def compose(news, call=ask):
         return []
     items = [{**sources[i], "draft": {k: drafts[i][k] for k in (*main_fields, "evidence")}} for i in chosen]
     print("Agnes AI checking drafts and writing context", flush=True)
-    notes = call("AGNES", CONTEXT, items)
+    notes = editorial(CONTEXT, items, call)
     checked = []
     for item in items:
         i = item["id"]
@@ -157,8 +193,8 @@ def compose(news, call=ask):
     print(f"{len(checked)} of {len(notes)} notes matched source text", flush=True)
     if not checked:
         return []
-    print("FreeAI reviewing bilingual summaries and notes", flush=True)
-    approvals = call("FREEAI", REVIEW, checked)
+    print("Reviewing bilingual summaries and notes", flush=True)
+    approvals = editorial(REVIEW, checked, call)
     return [(news[i-1], drafts[i], notes[i]) for i in (row["id"] for row in checked)
             if approvals.get(i, {}).get("supported") is True]
 
@@ -208,9 +244,8 @@ def generate(now, directory=REPORTS):
     if target.exists():
         print(f"Existing edition {day} left untouched")
         return
-    for key in APIS:
-        if not os.environ.get(key + "_API_KEY"):
-            raise RuntimeError("Missing " + key + "_API_KEY")
+    if not os.environ.get("AGNES_API_KEY"):
+        raise RuntimeError("Missing AGNES_API_KEY")
     previous = set()
     for report in sorted(directory.glob("????-??-??.md"))[-7:]:
         previous.update(re.findall(r'<a href="([^"]+)" rel="external"', report.read_text(encoding="utf-8")))
@@ -222,7 +257,7 @@ def generate(now, directory=REPORTS):
     if not stories:
         raise RuntimeError("No drafts passed both source checks. No edition written.")
     body = markdown(day, stories)
-    if any(os.environ[name + "_API_KEY"] in body for name in APIS):
+    if any(key and key in body for key in (os.getenv(name + "_API_KEY") for name in APIS)):
         raise RuntimeError("Refusing to publish sensitive content")
     directory.mkdir(exist_ok=True)
     with target.open("x", encoding="utf-8", newline="\n") as output:
