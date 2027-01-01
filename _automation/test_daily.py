@@ -75,10 +75,31 @@ class IllustrationTests(unittest.TestCase):
     def test_detects_writing_and_rejects_invalid_files(self):
         header = "level\tconf\ttext\n"
         for word in ("A", "字", "2027", "Agnes", "数字"):
-            self.assertTrue(illustrate.contains_text(header + f"5\t90\t{word}\n"))
-        self.assertFalse(illustrate.contains_text(header + "1\t-1\t\n"))
+            self.assertEqual(illustrate.detected_marks(header + f"5\t90\t{word}\n"), {word.casefold()})
+        self.assertFalse(illustrate.detected_marks(header + "1\t-1\t\n"))
         with self.assertRaises(ValueError):
             illustrate.prepare(b"<svg onload='bad()'>")
+
+    @patch("illustrate.run_tool", return_value=b"bitmap")
+    @patch("illustrate.read_marks")
+    @patch("illustrate.vision_clear")
+    def test_require_visual_review_for_inconsistent_marks(self, vision, read_marks, run):
+        read_marks.side_effect = [{"Q"}, {"Q"}, set(), {"Q"}, set(), {"W"}, {"V"}]
+        self.assertFalse(illustrate.no_lettering(b"marked"))
+        self.assertTrue(illustrate.no_lettering(b"unmarked"))
+        vision.assert_not_called()
+        vision.side_effect = [False, True]
+        self.assertFalse(illustrate.no_lettering(b"uncertain"))
+        self.assertTrue(illustrate.no_lettering(b"unmarked"))
+
+    @patch.dict(os.environ, {"AGNES_API_KEY": "dummy"})
+    @patch("illustrate.run_tool", return_value=b"bitmap")
+    @patch("illustrate.fetch")
+    def test_require_unambiguous_vision_answer(self, fetch, run):
+        for answer in ("CLEAR", "REJECT", "not CLEAR", "UNSURE"):
+            fetch.return_value = json.dumps({"choices": [{"message": {"content": answer}}]}).encode()
+            self.assertEqual(illustrate.vision_clear(b"image"), answer == "CLEAR")
+        self.assertEqual(fetch.call_args.args[0], daily.APIS["AGNES"][0])
 
     @patch("illustrate.time.sleep")
     @patch("illustrate.request_art", return_value=b"raw")
