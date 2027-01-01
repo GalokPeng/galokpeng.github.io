@@ -3,12 +3,21 @@ timezone: Asia/Shanghai
 permalink: /articles/:title/
 markdown: kramdown
 collections:
+  daily:
+    output: true
+    permalink: /ai-daily-report/:name/
   redirects:
     output: true
     permalink: /:path/
 kramdown:
   input: GFM
 defaults:
+  - scope:
+      path: ""
+      type: daily
+    values:
+      layout: daily
+      section: daily
   - scope:
       path: ""
       type: posts

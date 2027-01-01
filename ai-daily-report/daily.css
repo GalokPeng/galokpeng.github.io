@@ -1,0 +1,81 @@
+.daily {
+  --line: 1px solid var(--rule);
+  --accent: var(--blue);
+  overflow-wrap: anywhere;
+}
+.daily-head, .daily-heading {
+  padding: clamp(2rem, 5vw, 4.25rem) 0 clamp(1.6rem, 3.5vw, 2.75rem);
+  border-bottom: 2px solid var(--ink);
+}
+.daily-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.daily h1 { font-size: clamp(2.35rem, 5.1vw, 4.5rem); line-height: 1.08; letter-spacing: -.055em; }
+.daily-head p { color: var(--muted); max-width: 54ch; margin-top: 1rem; font-size: 1.05rem; }
+.dawn { color: var(--accent); width: min(28%, 18rem); flex: none; }
+.daily-latest, .daily-reading {
+  display: grid;
+  grid-template-columns: minmax(14rem, 27%) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.edition, .issue-index, .bulletin { padding-top: clamp(1.6rem, 3vw, 2.5rem); }
+.eyebrow, .brief-meta, .daily-stories small, .context-label {
+  font-size: .8rem; font-weight: 700; letter-spacing: .07em; color: var(--accent);
+}
+.eyebrow, .daily-stories small { text-transform: uppercase; }
+.edition time { display: block; font-size: clamp(1.68rem, 3vw, 2.6rem); letter-spacing: -.04em; color: var(--ink); font-weight: 550; }
+.read-issue {
+  display: inline-flex; align-items: center; gap: 1.65rem; min-height: 46px;
+  padding: .6rem 1rem; margin-top: 1.15rem; color: var(--on-blue);
+  background: var(--accent); border-radius: .4rem; font-weight: 650;
+}
+.read-issue:hover { background: var(--ink); }
+.daily-stories { margin: 0; list-style: none; padding: 0; }
+.daily-stories li + li, .bulletin + .bulletin, .daily-method { border-top: var(--line); }
+.daily-stories a { display: grid; align-items: baseline; grid-template-columns: auto 1fr auto; gap: clamp(.8rem, 2vw, 2rem); padding-block: clamp(1.3rem, 3vw, 2.25rem); }
+.daily-stories strong { display: block; font-size: clamp(1.32rem, 2.15vw, 1.95rem); letter-spacing: -.025em; line-height: 1.34; margin-top: .35rem; text-wrap: pretty; }
+.ordinal { font: italic 400 clamp(1.6rem, 3vw, 2.5rem)/1 "Instrument Serif", Georgia, serif; color: var(--muted); }
+.story-arrow { color: var(--accent); font-size: 1.25rem; }
+.daily-stories a:hover strong, .past a:hover strong, .archive-link:hover, .issue-index a:hover, .brief-meta a:hover {
+  color: var(--accent); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px;
+}
+.past { border-top: 2px solid var(--ink); padding-top: 1.35rem; }
+.past .article-list li:last-child { border-bottom: 0; }
+.past strong { font-size: 1.12rem; font-weight: 620; }
+.empty { padding-block: 3rem; }
+.daily-method { color: var(--muted); padding-top: 1rem; font-size: .92rem; }
+.daily-method summary { cursor: pointer; padding-block: .55rem; width: fit-content; font-weight: 620; }
+.daily-method p { max-width: 72ch; line-height: 1.8; }
+.archive-link { color: var(--accent); display: inline-block; padding-bottom: 1.3rem; font-weight: 600; }
+.daily-heading h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.5rem; }
+.daily-heading time { font-size: .5em; font-weight: 500; letter-spacing: -.035em; }
+.issue-index { position: sticky; top: 0; font-size: .94rem; }
+.issue-index ol { padding-left: 1.5rem; list-style-type: decimal-leading-zero; margin: 1rem 0; }
+.issue-index li { padding: .65rem 0 .65rem .4rem; line-height: 1.55; }
+.issue-index li::marker { color: var(--accent); font-variant-numeric: tabular-nums; }
+.dispatch { max-width: 48rem; }
+.bulletin { padding-bottom: clamp(2rem, 4vw, 3.75rem); }
+.brief-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; }
+.brief-meta time { margin-left: auto; font-weight: 480; }
+.bulletin h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); margin-block: .9rem 1rem; letter-spacing: -.032em; line-height: 1.3; text-wrap: pretty; }
+.bulletin p { line-height: 1.88; font-size: clamp(1.04rem, 1.32vw, 1.17rem); }
+.bulletin aside { border-inline-start: 3px solid var(--accent); padding: .85rem 1.25rem; margin-top: 1.35rem; background: var(--wash); border-radius: 0 .5rem .5rem 0; }
+.bulletin aside p { margin-top: .36rem; color: var(--muted); font-size: 1rem; line-height: 1.75; }
+html[lang="en"] .daily .zh, html:not([lang="en"]) .daily .en { display: none; }
+@media (max-width: 760px) {
+  .daily-latest, .daily-reading { display: block; }
+  .edition { display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: var(--line); padding-block: 1.3rem; }
+  .edition .read-issue { grid-area: 1/2/3/3; margin-top: 0; gap: .7rem; font-size: .92rem; }
+  .daily-head { position: relative; }
+  .daily-head p { font-size: .95rem; }
+  .dawn { position: absolute; top: 2rem; right: 0; width: 5.75rem; }
+  html[lang="en"] .daily-head h1 { font-size: min(7.6vw, 2.6rem); }
+  .issue-index { position: static; padding-top: 1rem; border-bottom: var(--line); }
+  .issue-index ol { margin-block: .35rem .8rem; }
+  .issue-index li { padding-block: .45rem; }
+  .bulletin aside { padding: .75rem 1rem; }
+}
+@media (max-width: 400px) {
+  .dawn { width: 21%; }
+  .brief-meta { gap: .45rem; }
+}
+@media print { .issue-index, .daily-method, .archive-link { display: none; } .daily-reading { display: block; } }

@@ -2,3 +2,6 @@
 /.jekyll-cache/
 /.jekyll-metadata
 .wrangler/
+__pycache__/
+.env
+.env.*

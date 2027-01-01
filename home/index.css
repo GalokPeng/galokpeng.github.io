@@ -93,7 +93,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .headline .wordmark { grid-area: brand; }
 .headline .utilities { grid-area: tools; }
-.headline nav { grid-area: nav; gap: 1.7rem; }
+.headline nav { grid-area: nav; flex-wrap: wrap; }
 #site-theme { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer; }
 #site-theme:hover { background: var(--wash); }
 #site-theme svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -238,7 +238,8 @@ time { color: var(--muted); font-size: .89rem; font-variant-numeric: tabular-num
 @media (max-width: 540px) {
   .headline { gap: 0 .4rem; }
   .utilities { gap: .6rem; }
-  .headline nav { gap: 1.4rem; }
+  .headline nav { gap: 0 clamp(.55rem, 3.4vw, 1.4rem); }
+  html[lang="en"] .headline nav { font-size: clamp(.73rem, 3.45vw, 1rem); gap: 0 1.9vw; justify-content: space-between; }
   .headline nav a { padding-inline: 0; }
   .headline nav a[aria-current]::after { inset: auto 0 0; }
   .site-card.featured { grid-column: 1 / -1; }
@@ -252,6 +253,9 @@ time { color: var(--muted); font-size: .89rem; font-variant-numeric: tabular-num
 }
 
 @media (max-width: 370px) { .utilities { gap: .35rem; font-size: .78rem; } }
+@media (max-width: 350px) {
+  html[lang="en"] .headline nav { gap: 0 2vw; font-size: .73rem; }
+}
 @media (max-width: 400px) {
   .page-heading h1 { font-size: min(11vw, 2.6rem); }
   .headline nav { flex-wrap: wrap; gap: 0 clamp(.65rem, 3vw, 1rem); }

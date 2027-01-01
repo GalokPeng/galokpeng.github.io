@@ -1,0 +1,67 @@
+name: AI Daily Report
+on:
+  schedule:
+    - cron: '17 0 * * *' # 08:17 in Shanghai
+  workflow_dispatch:
+
+concurrency:
+  group: ai-daily-report
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'GalokPeng/galokpeng.github.io'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Test source and publication rules
+        run: python3 -m unittest discover -s _automation
+      - name: Write and verify the edition
+        env:
+          FREEAI_API_KEY: ${{ secrets.FREEAI_API_KEY }}
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: python3 -u _automation/daily.py
+      - name: Publish just today's Markdown and check Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          day=$(date +%F)
+          file="_daily/$day.md"
+          url="https://galok.cn/ai-daily-report/$day/"
+          if [[ ! -s "$file" ]]; then
+            echo "No new eligible reporting for $day." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          live() {
+            curl -fsS --connect-timeout 5 --max-time 12 "$url" | grep -F "rel=\"canonical\" href=\"$url\"" > /dev/null
+          }
+          if ! git ls-files --error-unmatch "$file" >/dev/null 2>&1; then
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" \
+              -f branch=main -f "message=Publish AI Daily Report for $day" \
+              -f "content=$(base64 -w0 "$file")" --silent
+          elif live; then
+            echo "The edition is already live."
+            exit 0
+          fi
+          # A commit via GITHUB_TOKEN does not start a branch-based Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for attempt in {1..24}; do
+            sleep 10
+            if live; then
+              echo "[Read the $day edition]($url)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "::error::Markdown is committed, but the live page could not be verified. Rerun to retry deployment."
+          exit 1

@@ -14,6 +14,11 @@ layout: null
   </url>
   <url><loc>https://galok.cn/skills/ranking/</loc></url>
   <url><loc>https://galok.cn/articles/</loc></url>
+  <url><loc>{{ '/ai-daily-report/' | absolute_url }}</loc></url>
+  {% for report in site.daily %}<url>
+    <loc>{{ report.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ report.issue }}</lastmod>
+  </url>{% endfor %}
   <url><loc>https://galok.cn/open-source/</loc></url>
   {% for post in site.posts %}<url>
     <loc>{{ post.url | absolute_url | xml_escape }}</loc>

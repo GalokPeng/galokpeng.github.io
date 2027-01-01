@@ -1,0 +1,19 @@
+---
+layout: index-shell
+---
+<div class="daily">
+  <header class="daily-heading">
+    <a class="archive-link" href="/ai-daily-report/" data-site-link><span aria-hidden="true">←</span> <span data-en="All editions">全部日报</span></a>
+    <h1><span data-en="AI Daily Report">AI 日报</span> <time datetime="{{ page.issue }}">{{ page.issue | date: '%Y.%m.%d' }}</time></h1>
+  </header>
+  <div class="daily-reading">
+    <nav class="issue-index" aria-label="本期目录" data-en-label="In this edition">
+      <h2 class="eyebrow" data-en="In this edition">本期目录</h2>
+      <ol>{% for story in page.stories %}
+        <li><a href="#story-{{ forloop.index }}" data-en="{{ story.en | escape }}">{{ story.zh | escape }}</a></li>
+      {% endfor %}</ol>
+    </nav>
+    <article class="dispatch">{{ content }}</article>
+  </div>
+  {% include daily-method.html %}
+</div>
