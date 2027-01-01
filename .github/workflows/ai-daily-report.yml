@@ -16,7 +16,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' && github.repository == 'GalokPeng/galokpeng.github.io'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 50
     env:
       TZ: Asia/Shanghai
     steps:
@@ -30,7 +30,24 @@ jobs:
           FREEAI_API_KEY: ${{ secrets.FREEAI_API_KEY }}
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
         run: python3 -u _automation/daily.py
-      - name: Publish just today's Markdown and check Pages
+      - name: Prepare image processing and text detection
+        id: artwork
+        shell: bash
+        run: |
+          file="_daily/$(date +%F).md"
+          stories=$(grep -c '^<section class="bulletin"' "$file")
+          images=$(grep -c '^<img class="story-art"' "$file" || true)
+          if (( images < stories )); then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends imagemagick tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim
+            echo 'needed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Illustrate approved stories with Agnes AI
+        if: steps.artwork.outputs.needed == 'true'
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: python3 -u _automation/illustrate.py
+      - name: Publish today's report and images together and check Pages
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -40,21 +57,32 @@ jobs:
           file="_daily/$day.md"
           url="https://galok.cn/ai-daily-report/$day/"
           expected=$(grep -c '^<section class="bulletin"' "$file")
+          images=$(grep -c '^<img class="story-art"' "$file" || true)
           [[ "$expected" -ge 5 ]]
+          if (( images < expected )); then
+            echo "::warning::Only $images of $expected illustrations passed. Missing illustrations will be retried."
+          fi
+          files=("$file")
+          for ((n=1; n<=expected; n++)); do
+            printf -v image 'ai-daily-report/images/%s/%02d.webp' "$day" "$n"
+            if grep -Fq "src=\"/$image\"" "$file"; then
+              [[ -s "$image" && ! -L "$image" ]]
+              files+=("$image")
+            fi
+          done
+          [[ ${#files[@]} -eq $((images + 1)) ]]
           live() {
             local page
             page=$(curl -fsS --connect-timeout 5 --max-time 12 "$url") || return 1
             grep -Fq "rel=\"canonical\" href=\"$url\"" <<< "$page" &&
-              [[ $(grep -c '<section class="bulletin"' <<< "$page") -eq "$expected" ]]
+              [[ $(grep -c '<section class="bulletin"' <<< "$page") -eq "$expected" ]] &&
+              [[ $(grep -c 'class="story-art"' <<< "$page") -eq "$images" ]]
           }
-          if [[ -n "$(git status --porcelain -- "$file")" ]]; then
-            update=()
-            if git ls-files --error-unmatch "$file" >/dev/null 2>&1; then
-              update=(-f "sha=$(git rev-parse "HEAD:$file")")
-            fi
-            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" \
-              -f branch=main -f "message=Publish AI Daily Report for $day" \
-              -f "content=$(base64 -w0 "$file")" "${update[@]}" --silent
+          if [[ -n "$(git status --porcelain -- "${files[@]}")" ]]; then
+            git add -- "${files[@]}"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Publish AI Daily Report for $day with $images illustrations" -- "${files[@]}"
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
           elif live; then
             echo "The edition is already live."
             exit 0
@@ -68,5 +96,5 @@ jobs:
               exit 0
             fi
           done
-          echo "::error::Markdown is committed, but the live page could not be verified. Rerun to retry deployment."
+          echo "::error::Report committed, but the live page could not be verified. Rerun to retry deployment."
           exit 1

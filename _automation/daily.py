@@ -45,7 +45,10 @@ one short sentence each. Provide a different exact 5-18 word excerpt from the bo
 Prefer a concrete fact, source limitation or useful definition. Never relay rumors or social media claims.
 The note must add a fact absent from BOTH versions of the draft. Restating even one clause
 in different words is not an extra detail. Omit the item if there is no extra detail.
-Shape: {"items":[{"id":1,"note_zh":"...","note_en":"...","evidence":"..."}]}"""
+Also give a short visual scene in English for a wordless editorial illustration of each story.
+Use two or three recognizable physical objects in one setting. Describe only what is visible.
+No people, names, brands, numbers, text, symbols, interfaces, screens or signs.
+Shape: {"items":[{"id":1,"note_zh":"...","note_en":"...","evidence":"...","scene":"..."}]}"""
 REVIEW = """Strictly fact-check each bilingual headline, summary AND note against its own source.
 Reject if any material claim, number, attribution or detail is unsupported, wrong, mistranslated,
 speculative or if the note repeats a fact already in the summary without adding a new fact.
@@ -261,7 +264,11 @@ def literal(text):
 
 
 def story_info(story, draft, note):
-    return {"zh": draft["zh"], "en": draft["en"], "outlet": story.outlet, "url": story.url}
+    info = {"zh": draft["zh"], "en": draft["en"], "outlet": story.outlet, "url": story.url}
+    scene = note.get("scene")
+    if isinstance(scene, str) and re.fullmatch(r"[a-zA-Z ,.'-]{15,320}", scene):
+        info["scene"] = scene
+    return info
 
 
 def read_index(text):

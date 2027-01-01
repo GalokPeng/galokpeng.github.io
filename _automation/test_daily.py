@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import daily
+import illustrate
 from sources import SHANGHAI, Story, parse_feed, allowed, FEEDS, verify_article
 
 
@@ -41,6 +42,74 @@ def sample_pool():
 
 def accept(batch, *, covered=()):
     return [(s, dict(DRAFT, en=s.title, zh="项目 " + s.title), NOTE) for s in batch]
+
+
+class IllustrationTests(unittest.TestCase):
+    @patch.dict(os.environ, {"AGNES_API_KEY": "dummy"})
+    @patch("illustrate.fetch")
+    def test_agnes_prompt_does_not_send_headline_as_copy(self, fetch):
+        fetch.return_value = b'{"data":[{"b64_json":"YWJj"}]}'
+        scene = "An open lock beside a plain glass chip."
+        entry = daily.story_info(ITEM, DRAFT, dict(NOTE, scene=scene))
+        self.assertEqual(illustrate.request_art(entry), b"abc")
+        payload = json.loads(fetch.call_args.kwargs["data"])
+        self.assertEqual(payload["model"], "agnes-image-2.5-flash")
+        self.assertEqual(payload["extra_body"]["response_format"], "b64_json")
+        self.assertIn(scene, payload["prompt"])
+        self.assertNotIn(DRAFT["en"], payload["prompt"])
+        self.assertIn("No words", payload["prompt"])
+        self.assertNotIn("scene", daily.story_info(ITEM, DRAFT, dict(NOTE, scene="{{site}}")))
+
+    @patch.dict(os.environ, {"AGNES_API_KEY": "dummy"})
+    @patch("illustrate.fetch")
+    def test_never_send_key_to_image_storage(self, fetch):
+        storage = "https://storage.googleapis.com/agnes-aigc/example.png"
+        fetch.side_effect = [json.dumps({"data": [{"url": storage}]}).encode(), b"image"]
+        self.assertEqual(illustrate.request_art(DRAFT), b"image")
+        self.assertNotIn("headers", fetch.call_args.kwargs)
+        fetch.side_effect = [b'{"data":[{"url":"https://storage.googleapis.com.example.com/agnes-aigc/a"}]}']
+        with self.assertRaises(RuntimeError):
+            illustrate.request_art(DRAFT)
+        self.assertEqual(fetch.call_count, 3)
+
+    def test_detects_writing_and_rejects_invalid_files(self):
+        header = "level\tconf\ttext\n"
+        for word in ("A", "字", "2027", "Agnes", "数字"):
+            self.assertTrue(illustrate.contains_text(header + f"5\t90\t{word}\n"))
+        self.assertFalse(illustrate.contains_text(header + "1\t-1\t\n"))
+        with self.assertRaises(ValueError):
+            illustrate.prepare(b"<svg onload='bad()'>")
+
+    @patch("illustrate.time.sleep")
+    @patch("illustrate.request_art", return_value=b"raw")
+    @patch("illustrate.prepare", side_effect=[None, b"previous", b"new"])
+    def test_retries_lettering_and_duplicates(self, prepare, request, sleep):
+        self.assertEqual(illustrate.generate_image(DRAFT, {b"previous"}), b"new")
+        self.assertEqual(request.call_count, 3)
+        self.assertTrue(request.call_args.kwargs["retry"])
+
+    @patch("illustrate.time.sleep")
+    @patch("illustrate.generate_image", side_effect=[b"first", None, b"second"])
+    def test_only_fill_missing_images_and_preserve_bilingual_copy(self, generate, sleep):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "_daily" / "2026-02-02.md"
+            target.parent.mkdir()
+            original = daily.markdown(target.stem, accept(sample_pool()[:2]))
+            target.write_text(original, encoding="utf-8")
+            illustrate.illustrate(target.stem, root)
+            self.assertEqual(target.read_text(encoding="utf-8").count('class="story-art"'), 1)
+            illustrate.illustrate(target.stem, root)
+            result = target.read_text(encoding="utf-8")
+            self.assertEqual(result.count('class="story-art"'), 2)
+            self.assertEqual(result.count(DRAFT["summary_zh"]), original.count(DRAFT["summary_zh"]))
+            self.assertEqual(result.count(NOTE["note_en"]), 2)
+            for i, row in enumerate(daily.read_index(result), 1):
+                self.assertEqual(row["image"], f"/ai-daily-report/images/2026-02-02/{i:02d}.webp")
+                self.assertTrue((root / row["image"].lstrip("/")).is_file())
+            illustrate.illustrate(target.stem, root)
+            self.assertEqual(generate.call_count, 3)
+            self.assertEqual(target.read_text(encoding="utf-8"), result)
 
 
 class ReportTests(unittest.TestCase):
