@@ -9,7 +9,7 @@ import sys
 import time
 from urllib.error import HTTPError
 
-from sources import SHANGHAI, candidates, fetch
+from sources import SHANGHAI, article_available, candidates, fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "_daily"
@@ -41,19 +41,50 @@ speculative or if the note just repeats the summary. Reject duplicate events and
 Return ONLY the ids of fully supported items in this shape: {"items":[{"id":1,"supported":true}]}"""
 
 
+def completion(raw):
+    """Accept only complete OpenAI-compatible JSON replies or completed event streams."""
+    if raw.lstrip().startswith(b"{"):
+        choice = json.loads(raw)["choices"][0]
+        if choice.get("finish_reason") not in (None, "stop"):
+            raise ValueError("Truncated completion")
+        return choice["message"]["content"]
+    parts = []
+    for line in raw.splitlines():
+        if not line.startswith(b"data:"):
+            continue
+        payload = line[5:].strip()
+        if payload == b"[DONE]":
+            return "".join(parts)
+        if not payload:
+            continue
+        event = json.loads(payload)
+        if "error" in event:
+            raise ValueError("Provider stream error")
+        if not event.get("choices"):
+            continue
+        choice = event["choices"][0]
+        if choice.get("finish_reason") not in (None, "stop"):
+            raise ValueError("Truncated stream")
+        parts.append(choice.get("delta", {}).get("content") or "")
+    raise ValueError("Incomplete stream")
+
+
 def ask(provider, instruction, inputs):
     url, model = APIS[provider]
     key = os.environ[provider + "_API_KEY"]
-    request = json.dumps({"model": model, "stream": False, "messages": [
+    options = {"stream": False}
+    if provider == "FREEAI":
+        options = {"stream": True, "max_tokens": 4096 if instruction == WRITE else 2048}
+    request = json.dumps({"model": model, **options, "messages": [
         {"role": "system", "content": COMMON},
         {"role": "user", "content": instruction + "\nDATA\n" + json.dumps(inputs, ensure_ascii=False)}
     ]}, ensure_ascii=False).encode()
     for attempt in range(3):
         try:
-            raw = fetch(url, 2_000_000, data=request, timeout=130, headers={
+            raw = fetch(url, 4_000_000, data=request, timeout=180, headers={
                 "Authorization": "Bearer " + key, "Content-Type": "application/json",
             })
-            text = json.loads(raw)["choices"][0]["message"]["content"]
+            text = completion(raw)
             if not isinstance(text, str):
                 raise ValueError
             text = re.sub(r"^<think>.*?</think>", "", text.strip(), flags=re.S).strip()
@@ -104,12 +135,15 @@ def grounded(item, story, fields):
 def compose(news, call=ask):
     sources = {i: {"id": i, "outlet": s.outlet, "title": s.title, "body": s.body}
                for i, s in enumerate(news, 1)}
+    print(f"FreeAI drafting from {len(sources)} publisher items", flush=True)
     drafts = call("FREEAI", WRITE, list(sources.values()))
     main_fields = ("zh", "en", "summary_zh", "summary_en")
-    chosen = [i for i, source in sources.items() if grounded(drafts.get(i), news[i-1], main_fields)][:4]
+    chosen = [i for i in sources if grounded(drafts.get(i), news[i-1], main_fields)][:4]
+    print(f"{len(chosen)} of {len(drafts)} drafts matched source text", flush=True)
     if not chosen:
         return []
     items = [{**sources[i], "draft": {k: drafts[i][k] for k in (*main_fields, "evidence")}} for i in chosen]
+    print("Agnes AI checking drafts and writing context", flush=True)
     notes = call("AGNES", CONTEXT, items)
     checked = []
     for item in items:
@@ -120,8 +154,10 @@ def compose(news, call=ask):
             continue
         item["context"] = {k: notes[i][k] for k in ("note_zh", "note_en", "evidence")}
         checked.append(item)
+    print(f"{len(checked)} of {len(notes)} notes matched source text", flush=True)
     if not checked:
         return []
+    print("FreeAI reviewing bilingual summaries and notes", flush=True)
     approvals = call("FREEAI", REVIEW, checked)
     return [(news[i-1], drafts[i], notes[i]) for i in (row["id"] for row in checked)
             if approvals.get(i, {}).get("supported") is True]
@@ -182,7 +218,7 @@ def generate(now, directory=REPORTS):
     if not news:
         print("No new eligible stories. No edition written.")
         return
-    stories = compose(news)
+    stories = [row for row in compose(news) if article_available(row[0])]
     if not stories:
         raise RuntimeError("No drafts passed both source checks. No edition written.")
     body = markdown(day, stories)

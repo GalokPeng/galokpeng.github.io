@@ -22,6 +22,7 @@ AI = re.compile(r"\b(ai|artificial intelligence|machine learning|deep learning|l
                 r"generative (models?|tools?)|language models?|chatbots?|neural networks?)\b", re.I)
 EXCLUDE = re.compile(r"\b(sponsored|partner content|advertorial|coupon|deals?|quiz|roundup)\b", re.I)
 SHANGHAI = timezone(timedelta(hours=8))
+USER_AGENT = "GalokDaily/1.0 (+https://galok.cn/ai-daily-report/)"
 
 
 @dataclass(frozen=True)
@@ -52,13 +53,26 @@ class Direct(HTTPRedirectHandler):
 
 def fetch(url, limit, *, headers=None, data=None, timeout=20):
     request = Request(url, data=data, headers={
-        "User-Agent": "GalokDaily/1.0 (+https://galok.cn/ai-daily-report/)", **(headers or {})
+        "User-Agent": USER_AGENT, **(headers or {})
     })
     with build_opener(Direct).open(request, timeout=timeout) as response:
         raw = response.read(limit + 1)
         if response.status != 200 or len(raw) > limit:
             raise ValueError("Unexpected publisher or API response")
         return raw
+
+
+def article_available(story):
+    """Verify a direct HTML article without following redirects or storing a copy."""
+    if not allowed(story.url, FEEDS[story.outlet]):
+        return False
+    try:
+        request = Request(story.url, headers={"User-Agent": USER_AGENT})
+        with build_opener(Direct).open(request, timeout=12) as response:
+            return (response.status == 200 and response.headers.get_content_type() == "text/html"
+                    and bool(response.read(512).strip()))
+    except (OSError, ValueError):
+        return False
 
 
 class Extractor(HTMLParser):

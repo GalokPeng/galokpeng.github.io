@@ -25,10 +25,22 @@ Galok's Index 是 Galok 的个人主页。这里收录我做的网站、写下�
 | [Galok's World](https://galok.cn/world/) | 以第一人称走进海景房，推窗看海，也可以出门驾船环岛。 |
 | [Galok's Sea](https://galok.cn/sea/) | 在海上浮岛之间探索，看海水、昼夜、雷雨与星河变化。 |
 | [文章](https://galok.cn/articles/) | 按日期阅读技术笔记。长文带章节目录，交互指南可在正文里查看图表、调整参数和下载案例数据。 |
+| [AI 日报](https://galok.cn/ai-daily-report/) | 阅读中英文 AI 新闻、Agnes AI 补充的背景和每条新闻的原文。 |
 | [Skills](https://galok.cn/skills/) | 在个人库下载可复用的 Skill 及配套文件，点「使用说明」查看用法。引用库另列收录工具及其来源。 |
 | [开源](https://galok.cn/open-source/) | 从实景预览认识断层回声、LoveShare 和轻块桌面，进入源码仓库、部署指南、试玩或下载。 |
 
 首页、文章、Skills 和开源项目共用中英文导航与深浅主题，支持手机、平板和桌面阅读。文章正文保留原稿语言。
+
+## AI 日报
+
+[AI Daily Report](.github/workflows/ai-daily-report.yml) 每天北京时间 08:17 计划执行，也可以在 GitHub Actions 手动运行。仓库的 Actions Secrets 使用 `FREEAI_API_KEY` 和 `AGNES_API_KEY`。更新密钥时只需修改对应的 Secret。
+
+- [选稿脚本](_automation/sources.py) 只从指定媒体的 AI 频道读取近 48 小时的报道，排除最近七期已收录的链接。
+- [生成脚本](_automation/daily.py) 调用 FreeAI 撰写中英文摘要，再由 Agnes AI 从同一篇报道补充细节。程序核对原文片段，并再次调用 FreeAI 核对两种语言的内容。自动核对可能遗漏错误，读者可从媒体链接查看原文。
+- 每天最多发布一期，保存在 `_daily/YYYY-MM-DD.md`。没有合适的报道时跳过，接口出错或没有稿件通过核对时停止。重跑会保留当天已有的文件。需要更正时直接修改对应的 Markdown，标题也要同步更新文件头的 `stories`。
+- GitHub Pages 从 `main` 分支构建。工作流写入 Markdown 后会主动请求构建并检查新页面。更新本地分支前可运行 `git pull --ff-only` 接收自动提交。
+
+在仓库根目录运行 `python3 -m unittest discover -s _automation` 即可离线测试选稿与生成规则，无需 API 密钥。
 
 | [Ladder 实验指南](https://galok.cn/articles/ladder-experiments/) | [HTML 报告仪表盘](https://galok.cn/skills/html-report-dashboard.zip) |
 | --- | --- |

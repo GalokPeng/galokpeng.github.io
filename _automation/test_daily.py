@@ -33,6 +33,17 @@ def compose(draft=DRAFT, note=NOTE, supported=True):
 
 
 class ReportTests(unittest.TestCase):
+    def test_streams_must_complete_and_contain_no_error(self):
+        events = (b': ping\n\ndata: {"choices":[{"delta":{"content":"hello"}}]}\n'
+                  b'data: {"choices":[{"delta":{"content":" world"},"finish_reason":"stop"}]}\n'
+                  b'data: {"choices":[],"usage":{}}\n')
+        self.assertEqual(daily.completion(events + b'data: [DONE]\n'), "hello world")
+        for raw in [events, events + b'data: {"error":{}}\ndata: [DONE]\n',
+                    events.replace(b'"stop"', b'"length"') + b'data: [DONE]\n']:
+            with self.assertRaises(ValueError):
+                daily.completion(raw)
+        self.assertEqual(daily.completion(b'{"choices":[{"message":{"content":"json"}}]}'), "json")
+
     def test_links_are_owned_by_the_publisher(self):
         for url in ["http://www.theverge.com/a", "https://www.theverge.com.example.org/x",
                     "https://www.theverge.com@evil.test/x", "https://www.theverge.com/{%include%}",
@@ -79,6 +90,9 @@ class ReportTests(unittest.TestCase):
             self.assertFalse(list(folder.iterdir()))
             feeds.return_value = [ITEM]
             with patch.object(daily, "compose", return_value=[]), self.assertRaises(RuntimeError):
+                daily.generate(NOW, folder)
+            with patch.object(daily, "compose", return_value=[(ITEM, DRAFT, NOTE)]), \
+                    patch.object(daily, "article_available", return_value=False), self.assertRaises(RuntimeError):
                 daily.generate(NOW, folder)
             self.assertFalse(list(folder.iterdir()))
             target = folder / "2026-02-02.md"
