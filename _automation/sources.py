@@ -40,11 +40,24 @@ FEEDS = {
     "404 Media": "https://www.404media.co/rss/",
     "Silicon Republic": "https://www.siliconrepublic.com/feed/",
     "New Scientist": "https://www.newscientist.com/subject/technology/feed/",
+    "BBC News": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "PBS News": "https://www.pbs.org/newshour/feeds/rss/science",
+    "ABC News": "https://abcnews.com/abcnews/technologyheadlines",
+    "Los Angeles Times": "https://www.latimes.com/business/technology/rss2.0.xml",
+    "South China Morning Post": "https://www.scmp.com/rss/36/feed/",
+    "The Indian Express": "https://indianexpress.com/section/technology/feed/",
+    "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml",
+    "MIT News": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+    "UC Berkeley News": "https://news.berkeley.edu/feed/",
+    "Harvard Gazette": "https://news.harvard.edu/gazette/feed/",
 }
+# BBC publishes its feed and reporting on different, explicitly named hosts.
+ARTICLE_HOSTS = {"feeds.bbci.co.uk": ("www.bbc.co.uk", "www.bbc.com")}
 AI = re.compile(r"\b(ai|artificial intelligence|machine learning|deep learning|llms?|"
                 r"chatgpt|openai|deepmind|gemini|claude|anthropic|deepseek|grok|"
                 r"generative (models?|tools?)|language models?|chatbots?|neural networks?)\b", re.I)
-EXCLUDE = re.compile(r"\b(sponsored|partner content|advertorial|coupon|deals?|quiz|roundup)\b", re.I)
+EXCLUDE = re.compile(r"\b(sponsored|partner content|advertorial|coupon|deals|quiz|roundup|"
+                     r"opinion|podcast|editorial|letters to the editor)\b", re.I)
 SHANGHAI = timezone(timedelta(hours=8))
 USER_AGENT = "GalokDaily/1.0 (+https://galok.cn/ai-daily-report/)"
 
@@ -61,7 +74,8 @@ class Story:
 def allowed(url, feed):
     try:
         u = urlsplit(url)
-        return (u.scheme == "https" and u.netloc == urlsplit(feed).netloc
+        host = urlsplit(feed).netloc
+        return (u.scheme == "https" and u.netloc in ARTICLE_HOSTS.get(host, (host,))
                 and u.path not in ("", "/") and not u.query and not u.fragment
                 and not re.search(r'[\s<>"{}\\\x00-\x1f]', url)
                 and not re.search(r'/(opinion|commentisfree|sponsored|advertisement|deals|live)/', u.path))
@@ -201,7 +215,8 @@ def parse_feed(outlet, raw, now):
         body = max((plain(item.findtext("{*}" + tag) or "")
                     for tag in ("encoded", "content", "description", "summary")), key=len)
         body = re.split(r"Read (?:the )?(?:full|rest of the) (?:article|story)|Continue reading", body, flags=re.I)[0].strip()
-        if len(body) < 50 or EXCLUDE.search(title + " " + body[:90]):
+        # A brief or empty teaser still needs a full, accessible article in verify_article().
+        if EXCLUDE.search(title + " " + body[:90]):
             continue
         if AI.search(title + " " + body[:850]):
             yield Story(outlet, url, date, title[:250], body[:4000])
@@ -221,14 +236,17 @@ def candidates(now, previous, exclude=()):
         results = workers.map(read, [name for name in FEEDS if name not in exclude])
         pool = [entry for items in results for entry in items]
     pool.sort(key=lambda s: s.published, reverse=True)
-    chosen, seen, titles = [], set(previous), set()
+    rounds = [[], [], []]
+    seen, titles = set(previous), set()
     counts = {}
     for item in pool:
         key = re.sub(r"\W", "", item.title.casefold())
-        if item.url in seen or key in titles or counts.get(item.outlet, 0) >= 3:
+        slot = counts.get(item.outlet, 0)
+        if item.url in seen or key in titles or slot >= len(rounds):
             continue
         seen.add(item.url)
         titles.add(key)
-        counts[item.outlet] = counts.get(item.outlet, 0) + 1
-        chosen.append(item)
-    return chosen
+        counts[item.outlet] = slot + 1
+        rounds[slot].append(item)
+    # Give every publisher a chance before considering its second and third choices.
+    return [story for group in rounds for story in group]

@@ -2,7 +2,9 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from email.utils import parsedate_to_datetime
+from functools import partial
 from html import escape
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
@@ -15,8 +17,9 @@ from sources import SHANGHAI, candidates, fetch, verify_article
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "_daily"
-MIN_STORIES = 5
-BATCH_SIZE = 8
+TARGET_STORIES = 5
+BATCH_SIZE = 4
+REVIEW_SECONDS = 18 * 60  # Leave time for illustrations and deployment within the job.
 APIS = {
     "FREEAI": ("https://www.freeai.com/api/v1/chat/completions", "auto/coding:free"),
     "AGNES": ("https://apihub.agnes-ai.com/v1/chat/completions", "agnes-3.0-flash"),
@@ -30,7 +33,10 @@ reported balances, and who made each claim. Exclude rumors, unverified social me
 claims and speculation even when the publisher reports them. Skip advertising, opinion, roundups, and news not primarily
 about artificial intelligence. Never include links or markup. Output one JSON object, no commentary.
 Return {"items":[]} if nothing qualifies. Keep exactly the supplied integer ids. Do not combine stories.
-Exclude events in already_covered and keep only one account of each new event, even across outlets."""
+Exclude events in already_covered and keep only one account of each new event, even across outlets.
+Cover a follow-up only for a specific, new development. State that development in the headline.
+Keep qualifications and conditions in both languages. Attribute research or company claims to their source.
+Evaluate each candidate independently. Never fill a quota or invent a story."""
 WRITE = """Include every qualifying distinct news story from candidates. For each write an original short headline and one
 factual paragraph in Simplified Chinese and idiomatic English. Keep the same facts in both.
 Paraphrase. No generic lead-ins. Use sentence case for English headlines. Leave spaces around
@@ -122,8 +128,13 @@ def http_reason(exc):
     return f"HTTP {exc.code}"
 
 
-def ask(provider, instruction, inputs):
+def ask(provider, instruction, inputs, *, deadline=None):
     global _next_agnes
+    def pause(seconds):
+        if deadline is not None and time.monotonic() + seconds >= deadline:
+            raise RuntimeError("Editorial review window ended")
+        time.sleep(seconds)
+
     url, model = APIS[provider]
     key = os.environ[provider + "_API_KEY"]
     options = {"stream": False}
@@ -138,13 +149,16 @@ def ask(provider, instruction, inputs):
         wait = 0
         if provider == "AGNES":
             # Space requests for accounts with two calls per minute.
-            time.sleep(max(0, _next_agnes - time.monotonic()))
+            pause(max(0, _next_agnes - time.monotonic()))
             _next_agnes = time.monotonic() + 31
         route = "auto/chat:free" if provider == "FREEAI" and attempt else model
         request = json.dumps({"model": route, **options, "messages": messages}, ensure_ascii=False).encode()
+        timeout = 180 if deadline is None else min(180, deadline - time.monotonic())
+        if timeout <= 0:
+            raise RuntimeError("Editorial review window ended")
         print(f"Requesting {provider} {route}", flush=True)
         try:
-            raw = fetch(url, 4_000_000, data=request, timeout=180, headers={
+            raw = fetch(url, 4_000_000, data=request, timeout=timeout, headers={
                 "Authorization": "Bearer " + key, "Content-Type": "application/json",
             })
             text = completion(raw)
@@ -170,12 +184,12 @@ def ask(provider, instruction, inputs):
                 _next_agnes = max(_next_agnes, time.monotonic() + wait)
         except ReplyError as exc:
             reason = str(exc)
-        except (OSError, KeyError, IndexError, ValueError, TypeError, AttributeError) as exc:
+        except (OSError, HTTPException, KeyError, IndexError, ValueError, TypeError, AttributeError) as exc:
             reason = type(exc).__name__
         print(f"{provider} attempt {attempt + 1} failed ({reason})", flush=True)
         if attempt + 1 < attempts:
             delay = 65 if reason.startswith("HTTP 429") or reason in ("rate_limit", "task_limit") else 5
-            time.sleep(max(wait, delay * (attempt + 1)))
+            pause(max(wait, delay * (attempt + 1)))
     raise RuntimeError(f"{provider} failed after {attempts} attempts")
 
 
@@ -323,28 +337,45 @@ def markdown(day, stories, original=""):
     return "\n".join(parts)
 
 
-def select_stories(pool, existing):
+def select_stories(pool, existing, recent_headlines=()):
     """Try another article from a publisher only if its earlier candidate was rejected."""
     accepted = list(existing)
     used = {entry["outlet"] for entry in accepted}
     visited = {entry["url"] for entry in accepted}
     stories = []
+    deadline = time.monotonic() + REVIEW_SECONDS
+    request = partial(ask, deadline=deadline)
+    recent = {normalized(title) for title in recent_headlines}
     with ThreadPoolExecutor(max_workers=5) as workers:
-        while len(accepted) < MIN_STORIES:
+        while len(accepted) < TARGET_STORIES:
+            if time.monotonic() >= deadline:
+                print("Review window ended. Remaining candidates can be checked on the next run.", flush=True)
+                break
             batch = {}
             for story in pool:
                 if story.outlet not in used and story.url not in visited:
                     batch.setdefault(story.outlet, story)
-            if len(used) + len(batch) < MIN_STORIES:
+                if len(batch) == BATCH_SIZE:
+                    break
+            if not batch:
                 break
-            batch = list(batch.values())[:BATCH_SIZE]
+            batch = list(batch.values())
             visited.update(story.url for story in batch)
             ready = [item for item in workers.map(verify_article, batch) if item]
             if not ready:
                 continue
-            covered = [entry["en"] for entry in accepted]
-            for row in compose(ready, covered=covered):
+            covered = [*recent_headlines, *(entry["en"] for entry in accepted)]
+            try:
+                reviewed = compose(ready, request, covered=covered)
+            except RuntimeError:
+                if not accepted:
+                    raise
+                print("::warning::Review interrupted. Keeping previously approved stories.", flush=True)
+                break
+            for row in reviewed:
                 entry = story_info(*row)
+                if normalized(entry["en"]) in recent:
+                    continue
                 if entry["outlet"] in used or any(s["url"] == entry["url"] for s in accepted) or any(
                     normalized(entry[lang]) == normalized(old[lang])
                     for old in accepted for lang in ("zh", "en")
@@ -353,11 +384,7 @@ def select_stories(pool, existing):
                 used.add(entry["outlet"])
                 accepted.append(entry)
                 stories.append(row)
-                if len(accepted) == BATCH_SIZE:
-                    break
             print(f"Verified publisher count so far is {len(accepted)}", flush=True)
-    if len(accepted) < MIN_STORIES:
-        raise RuntimeError(f"Need {MIN_STORIES} verified stories from different publishers. No edition written.")
     return stories
 
 
@@ -366,19 +393,31 @@ def generate(now, directory=REPORTS):
     target = directory / (day + ".md")
     original = target.read_text(encoding="utf-8") if target.exists() else ""
     existing = read_index(original)
-    if len(existing) >= MIN_STORIES:
+    if len(existing) >= TARGET_STORIES:
         print(f"Existing edition {day} left untouched")
         return
     if not os.environ.get("AGNES_API_KEY"):
         raise RuntimeError("Missing AGNES_API_KEY")
-    previous = set()
-    for report in sorted(directory.glob("????-??-??.md"))[-7:]:
-        previous.update(re.findall(r'<a href="([^"]+)" rel="external"', report.read_text(encoding="utf-8")))
+    previous = {entry["url"] for entry in existing}
+    headlines = []
+    past = sorted(p for p in directory.glob("????-??-??.md") if p.stem < day)[-7:]
+    for report in past:
+        entries = read_index(report.read_text(encoding="utf-8"))
+        previous.update(entry["url"] for entry in entries)
+        if report in past[-2:]:
+            headlines.extend(entry["en"] for entry in entries)
     news = candidates(now, previous, {entry["outlet"] for entry in existing})
-    stories = select_stories(news, existing)
+    print(f"Found {len(news)} fresh candidates from {len({s.outlet for s in news})} publishers", flush=True)
+    stories = select_stories(news, existing, headlines)
+    if not stories:
+        if existing:
+            print("No additional stories passed. Existing edition unchanged.", flush=True)
+            return
+        raise RuntimeError("No verified reporting available. No edition written.")
     body = markdown(day, stories, original)
-    if len(read_index(body)) < MIN_STORIES:
-        raise RuntimeError("Incomplete edition. No edition written.")
+    count = len(read_index(body))
+    if count < TARGET_STORIES:
+        print(f"Publishing {count} verified stories. Later checks will look for more.", flush=True)
     if any(key and key in body for key in (os.getenv(name + "_API_KEY") for name in APIS)):
         raise RuntimeError("Refusing to publish sensitive content")
     directory.mkdir(exist_ok=True)

@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import daily
 import illustrate
+import sources
 from sources import SHANGHAI, Story, parse_feed, allowed, FEEDS, verify_article
 
 
@@ -40,7 +41,7 @@ def sample_pool():
                     title=f"AI research project {i}") for i, (name, feed) in enumerate(FEEDS.items())]
 
 
-def accept(batch, *, covered=()):
+def accept(batch, call=None, *, covered=()):
     return [(s, dict(DRAFT, en=s.title, zh="项目 " + s.title), NOTE) for s in batch]
 
 
@@ -110,6 +111,23 @@ class IllustrationTests(unittest.TestCase):
         self.assertTrue(request.call_args.kwargs["retry"])
 
     @patch("illustrate.time.sleep")
+    @patch("illustrate.generate_image", side_effect=[b"first", RuntimeError("offline"), b"second"])
+    def test_illustration_interruption_preserves_finished_art(self, generate, sleep):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "_daily" / "2026-02-02.md"
+            target.parent.mkdir()
+            target.write_text(daily.markdown(target.stem, accept(sample_pool()[:2])), encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "offline"):
+                illustrate.illustrate(target.stem, root)
+            first, second = daily.read_index(target.read_text(encoding="utf-8"))
+            self.assertEqual((root / first["image"].lstrip("/")).read_bytes(), b"first")
+            self.assertNotIn("image", second)
+            illustrate.illustrate(target.stem, root)
+            self.assertEqual(generate.call_count, 3)
+            self.assertEqual(target.read_text(encoding="utf-8").count('class="story-art"'), 2)
+
+    @patch("illustrate.time.sleep")
     @patch("illustrate.generate_image", side_effect=[b"first", None, b"second"])
     def test_only_fill_missing_images_and_preserve_bilingual_copy(self, generate, sleep):
         with tempfile.TemporaryDirectory() as directory:
@@ -159,11 +177,11 @@ class ReportTests(unittest.TestCase):
     def test_refill_rejected_stories_without_repeat_outlets(self, verify):
         pool = sample_pool()[:5]
         pool += [replace(s, url=s.url + "/reserve", title=s.title + " follow up") for s in pool]
-        def partial(batch, *, covered):
+        def partial(batch, call, *, covered):
             if not covered:
                 return accept(batch[1:])
-            self.assertEqual(len(covered), 4)
-            self.assertEqual(batch, [pool[5]])
+            self.assertEqual(len(covered), 3)
+            self.assertEqual(batch, [pool[4], pool[5]])
             return accept(batch)
         with patch.object(daily, "compose", side_effect=partial):
             selected = daily.select_stories(pool, [])
@@ -176,8 +194,46 @@ class ReportTests(unittest.TestCase):
     def test_duplicate_headlines_and_publishers_cannot_make_five(self, compose_mock, verify):
         pool = sample_pool()[:5]
         for duplicate in [dict(title=pool[0].title.upper()), dict(outlet=pool[0].outlet), dict(url=pool[0].url)]:
-            with self.subTest(duplicate=duplicate), self.assertRaises(RuntimeError):
-                daily.select_stories(pool[:4] + [replace(pool[4], **duplicate)], [])
+            with self.subTest(duplicate=duplicate):
+                selected = daily.select_stories(pool[:4] + [replace(pool[4], **duplicate)], [])
+                self.assertEqual([row[0] for row in selected], pool[:4])
+
+    @patch("daily.verify_article", side_effect=lambda s: s)
+    def test_keep_approved_batch_when_next_review_fails(self, verify):
+        pool = sample_pool()[:7]
+        with patch.object(daily, "compose", side_effect=[accept(pool[:2]), RuntimeError("offline")]):
+            self.assertEqual(daily.select_stories(pool, []), accept(pool[:2]))
+        self.assertEqual(verify.call_count, 7)
+        with patch.object(daily, "compose", side_effect=RuntimeError("offline")), self.assertRaises(RuntimeError):
+            daily.select_stories(pool, [])
+
+    @patch("daily.verify_article", side_effect=lambda s: s)
+    @patch("daily.compose", side_effect=accept)
+    def test_avoid_repeat_news_across_publishers_and_editions(self, compose_mock, verify):
+        pool = sample_pool()[:3]
+        recent = [pool[0].title.upper()]
+        self.assertEqual(daily.select_stories(pool, [], recent), accept(pool[1:]))
+        self.assertEqual(compose_mock.call_args.kwargs["covered"], recent)
+
+    @patch.dict(os.environ, {"AGNES_API_KEY": "dummy-agnes"})
+    @patch("daily.verify_article", side_effect=lambda s: s)
+    @patch("daily.compose", side_effect=accept)
+    @patch("daily.candidates")
+    def test_publish_short_edition_only_after_checking_available_candidates(self, feeds, compose_mock, verify):
+        with tempfile.TemporaryDirectory() as path:
+            folder = Path(path)
+            target = folder / "2026-02-02.md"
+            pool = sample_pool()[:7]
+            feeds.return_value = pool
+            compose_mock.side_effect = [[], accept(pool[-1:])]
+            daily.generate(NOW, folder)
+            self.assertEqual(verify.call_count, 7)
+            original = target.read_text(encoding="utf-8")
+            self.assertEqual([s["url"] for s in daily.read_index(original)], [pool[-1].url])
+            feeds.return_value = []
+            daily.generate(NOW, folder)
+            self.assertEqual(target.read_text(encoding="utf-8"), original)
+            self.assertEqual(feeds.call_args.args[1:], ({pool[-1].url}, {pool[-1].outlet}))
 
     @patch.dict(os.environ, {"AGNES_API_KEY": "dummy-agnes"})
     @patch("daily.verify_article", side_effect=lambda s: s)
@@ -190,16 +246,18 @@ class ReportTests(unittest.TestCase):
             original = daily.markdown(target.stem, [(ITEM, DRAFT, NOTE)]).replace(NOTE["note_en"], "Edited note.")
             target.write_text(original, encoding="utf-8")
             feeds.return_value = sample_pool()[:4]
-            with self.assertRaises(RuntimeError):
-                daily.generate(NOW, folder)
-            self.assertEqual(target.read_text(encoding="utf-8"), original)
+            daily.generate(NOW, folder)
+            partial = target.read_text(encoding="utf-8")
+            self.assertEqual(len(daily.read_index(partial)), 4)
+            self.assertIn(original.split("\n---\n")[1], partial)
             feeds.return_value = sample_pool()[:5]
             daily.generate(NOW, folder)
             result = target.read_text(encoding="utf-8")
-            self.assertIn(original.split("\n---\n")[1], result)
+            self.assertIn(partial.split("\n---\n")[1], result)
             self.assertIn('id="story-5"', result)
             self.assertEqual(len(daily.read_index(result)), 5)
-            self.assertEqual(compose_mock.call_args.kwargs["covered"], [DRAFT["en"]])
+            self.assertEqual(compose_mock.call_args_list[0].kwargs["covered"], [DRAFT["en"]])
+            self.assertEqual(len(compose_mock.call_args.kwargs["covered"]), 4)
             feeds.reset_mock()
             daily.generate(NOW, folder)
             feeds.assert_not_called()
@@ -211,6 +269,16 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(daily.retry_delay(None), 0)
         with patch("daily.time.time", return_value=0):
             self.assertEqual(daily.retry_delay("Thu, 01 Jan 1970 00:01:00 GMT"), 60)
+
+    @patch.dict(os.environ, {"FREEAI_API_KEY": "dummy"})
+    @patch("daily.time.monotonic", return_value=100)
+    @patch("daily.time.sleep")
+    @patch("daily.fetch", side_effect=TimeoutError)
+    def test_provider_retry_cannot_consume_publication_window(self, fetch, sleep, clock):
+        with self.assertRaisesRegex(RuntimeError, "window ended"):
+            daily.ask("FREEAI", daily.WRITE, [], deadline=103)
+        self.assertEqual(fetch.call_args.kwargs["timeout"], 3)
+        sleep.assert_not_called()
 
     @patch.dict(os.environ, {"FREEAI_API_KEY": "dummy"})
     @patch("daily.time.sleep")
@@ -241,6 +309,20 @@ class ReportTests(unittest.TestCase):
                     "https://www.theverge.com@evil.test/x", "https://www.theverge.com/{%include%}",
                     "https://www.theverge.com/opinion/123", "//www.theverge.com/x"]:
             self.assertFalse(allowed(url, FEEDS[ITEM.outlet]))
+        self.assertTrue(allowed("https://www.bbc.com/news/articles/test", FEEDS["BBC News"]))
+        self.assertFalse(allowed("https://www.bbc.com.fake.test/news/articles/test", FEEDS["BBC News"]))
+        self.assertFalse(allowed("https://www.bbc.com/news/articles/test", FEEDS[ITEM.outlet]))
+
+    def test_publisher_variety_before_reserve_candidates(self):
+        first, second = sample_pool()[:2]
+        other = replace(first, url=URL + "/other", title="New AI dataset", published=NOW - timedelta(hours=1))
+        older = replace(second, published=NOW - timedelta(hours=2))
+        feeds = {s.outlet: FEEDS[s.outlet] for s in (first, second)}
+        def parsed(outlet, raw, now):
+            return [first, other] if outlet == first.outlet else [older]
+        with patch.object(sources, "FEEDS", feeds), patch("sources.fetch"), patch("sources.parse_feed", parsed):
+            self.assertEqual(sources.candidates(NOW, set()), [first, older, other])
+            self.assertEqual(sources.candidates(NOW, {first.url}, {second.outlet}), [other])
 
     def test_dated_ai_feeds_only(self):
         for tag, link, body in (("entry", f'<link href="{URL}"/>', 'content'),
@@ -303,6 +385,7 @@ class ReportTests(unittest.TestCase):
             daily.generate(NOW, folder)
             text = (folder / "2026-02-02.md").read_text(encoding="utf-8")
             stories = daily.read_index(text)
+            self.assertEqual([len(c.args[0]) for c in compose_mock.call_args_list], [4, 4])
             self.assertEqual(len(stories), 8)
             self.assertEqual(len({s["outlet"] for s in stories}), 8)
             self.assertEqual(text.count("Context · Agnes AI"), 8)

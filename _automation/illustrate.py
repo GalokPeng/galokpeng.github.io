@@ -163,7 +163,7 @@ def illustrate(day, root=ROOT):
     entries = read_index(original)
     sections = original.split('<section class="bulletin"')
     seen = set()
-    requested = False
+    missing = []
     for i, entry in enumerate(entries, 1):
         public = f"/ai-daily-report/images/{day}/{i:02d}.webp"
         path = root / public.lstrip("/")
@@ -175,9 +175,12 @@ def illustrate(day, root=ROOT):
             continue
         if entry.get("image") or 'class="story-art"' in section or path.exists():
             raise RuntimeError("Inconsistent illustration references")
-        if requested:
+        missing.append((i, entry, public, path))
+
+    for index, (i, entry, public, path) in enumerate(missing):
+        section = sections[i]
+        if index:
             time.sleep(31)
-        requested = True
         print(f"Requesting Agnes illustration {i} of {len(entries)} using {MODEL}", flush=True)
         image = generate_image(entry, seen)
         if image is None:
@@ -196,14 +199,17 @@ def illustrate(day, root=ROOT):
             output.write(image)
         entry["image"] = public
         seen.add(image)
-        print(f"Illustration {i} passed OCR ({len(image)} bytes)", flush=True)
-    if requested:
+        # A timeout on a later image must leave the earlier, checked images publishable.
         header = "stories: " + json.dumps(entries, ensure_ascii=False)
         sections[0] = re.sub(r"^stories: .+$", lambda _: header, sections[0], count=1, flags=re.M)
         result = '<section class="bulletin"'.join(sections)
         if read_index(result) != entries:
             raise RuntimeError("Illustrated story metadata mismatch")
-        target.write_text(result, encoding="utf-8", newline="\n")
+        temporary = target.with_suffix(".tmp")
+        with temporary.open("x", encoding="utf-8", newline="\n") as output:
+            output.write(result)
+        temporary.replace(target)
+        print(f"Illustration {i} passed OCR ({len(image)} bytes)", flush=True)
     print(f"Ready with {len(seen)} illustrations for {len(entries)} stories", flush=True)
 
 
