@@ -1,24 +1,24 @@
 <section class="daily-brief" aria-labelledby="highlights">
-  <h2 id="highlights" class="eyebrow" data-en="Today's highlights">今日看点</h2>
-  <p data-en="{{ page.brief.en | escape }}">{{ page.brief.zh | escape }}</p>
+  <h2 id="highlights" class="eyebrow">{% if page.lang == 'en' %}Today's highlights{% else %}今日看点{% endif %}</h2>
+  <p>{% if page.lang == 'en' %}{{ report.brief.en | escape }}{% else %}{{ report.brief.zh | escape }}{% endif %}</p>
   <div class="brief-links">
-    {% for number in page.brief.sources %}
+    {% for number in report.brief.sources %}
       {% assign offset = number | minus: 1 %}
-      {% assign source = page.stories[offset] %}
+      {% assign source = report.stories[offset] %}
       <a href="#story-{{ number }}">0{{ number }} · {{ source.outlet | escape }}</a>
     {% endfor %}
   </div>
-  {% if page.brief.prior %}
-    {% assign prior = page.brief.prior %}
+  {% if report.brief.prior %}
+    {% assign prior = report.brief.prior %}
     {% assign earlier = site.daily | where: 'issue', prior.issue | first %}
     {% assign offset = prior.story | minus: 1 %}
     {% assign before = earlier.stories[offset] %}
     {% assign offset = prior.current | minus: 1 %}
-    {% assign after = page.stories[offset] %}
+    {% assign after = report.stories[offset] %}
     {% if before and after %}
-    <h3 class="eyebrow" data-en="What changed">事件进展</h3>
-    <a href="{{ earlier.url }}#story-{{ prior.story }}" data-site-link><time datetime="{{ earlier.issue }}">{{ earlier.issue | date: '%m.%d' }}</time> <span data-en="{{ before.en | escape }}">{{ before.zh | escape }}</span></a>
-    <a href="#story-{{ prior.current }}"><time datetime="{{ page.issue }}">{{ page.issue | date: '%m.%d' }}</time> <span data-en="{{ after.en | escape }}">{{ after.zh | escape }}</span></a>
+    <h3 class="eyebrow">{% if page.lang == 'en' %}What changed{% else %}事件进展{% endif %}</h3>
+    <a href="{{ page.prefix }}{{ earlier.url }}#story-{{ prior.story }}" data-site-link><time datetime="{{ earlier.issue }}">{{ earlier.issue | date: '%m.%d' }}</time> <span>{% if page.lang == 'en' %}{{ before.en | escape }}{% else %}{{ before.zh | escape }}{% endif %}</span></a>
+    <a href="#story-{{ prior.current }}"><time datetime="{{ page.issue }}">{{ page.issue | date: '%m.%d' }}</time> <span>{% if page.lang == 'en' %}{{ after.en | escape }}{% else %}{{ after.zh | escape }}{% endif %}</span></a>
     {% endif %}
   {% endif %}
 </section>

@@ -1,0 +1,10 @@
+---
+layout: index-shell
+section: articles
+title: Articles
+description: Articles and field notes from Galok.
+---
+<header class="page-heading">
+  <h1>{% if page.lang == 'en' %}Articles{% else %}文章{% endif %}</h1>
+</header>
+{% include article-list.html covers=true %}

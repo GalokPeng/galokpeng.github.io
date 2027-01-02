@@ -99,10 +99,17 @@ jobs:
             fi
           done
           [[ ${#files[@]} -eq $((images + 1)) ]]
+          english="en/ai-daily-report/$day/index.html"
+          [[ -s "$english" && ! -L "$english" ]]
+          files+=("$english")
           live() {
             local page
             page=$(curl -fsS --connect-timeout 5 --max-time 12 "$url") || return 1
             grep -Fq "rel=\"canonical\" href=\"$url\"" <<< "$page" &&
+              [[ $(grep -c '<section class="bulletin"' <<< "$page") -eq "$expected" ]] &&
+              [[ $(grep -c 'class="story-art"' <<< "$page") -eq "$images" ]] || return 1
+            page=$(curl -fsS --connect-timeout 5 --max-time 12 "https://galok.cn/en/ai-daily-report/$day/") || return 1
+            grep -Fq '<html lang="en">' <<< "$page" &&
               [[ $(grep -c '<section class="bulletin"' <<< "$page") -eq "$expected" ]] &&
               [[ $(grep -c 'class="story-art"' <<< "$page") -eq "$images" ]]
           }

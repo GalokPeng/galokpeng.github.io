@@ -46,7 +46,7 @@ function emblem(x){
 function medal(n){
  if(n>3)return '<span class="position">'+n+'</span>';
  let [b,c,t]=[['#ffcb5a','#da9613','#895100'],['#d4dfed','#97a9c3','#435978'],['#f5c4a0','#d69362','#874b25']][n-1];
- return '<svg viewBox="0 0 38 36" class="medal" role="img" aria-label="第 '+n+' 名"><path d="M10 19h18l3 14-12-5-12 5z" fill="'+c+'"/><circle cx="19" cy="15" r="13.5" fill="'+c+'"/><circle cx="19" cy="14.2" r="13" fill="'+b+'"/><circle cx="19" cy="14.2" r="10.2" stroke="white" stroke-opacity=".7" fill="none"/><text x="19" y="19.4" text-anchor="middle" font-size="15" font-weight="800" fill="'+t+'">'+n+'</text></svg>'
+ return '<svg viewBox="0 0 38 36" class="medal" role="img" aria-label="'+local('第 '+n+' 名','Rank '+n)+'"><path d="M10 19h18l3 14-12-5-12 5z" fill="'+c+'"/><circle cx="19" cy="15" r="13.5" fill="'+c+'"/><circle cx="19" cy="14.2" r="13" fill="'+b+'"/><circle cx="19" cy="14.2" r="10.2" stroke="white" stroke-opacity=".7" fill="none"/><text x="19" y="19.4" text-anchor="middle" font-size="15" font-weight="800" fill="'+t+'">'+n+'</text></svg>'
 }
 function spark(x){
  const a=x.wk, hi=Math.max(...a),lo=Math.min(...a),span=Math.max(hi-lo,hi*.18,1);
@@ -58,7 +58,7 @@ const badge=x=>'<span class="badge l'+x.level+'">'+local(zhStatuses[x.level],['P
 let tab=0,shown=[],prevTab=null;
 const q=$('#q'),type=$('#type'),repo=$('#repo'),audit=$('#audit'),filters=$('#filters'),filterBtn=$('#filterbtn');
 for(const [el,field,label] of [[type,'cat','全部分类'],[repo,'repo','全部仓库']]){
- el.add(new Option(label,''));[...new Set(data.map(x=>x[field]))].sort((a,b)=>a.localeCompare(b,'zh')).forEach(t=>el.add(new Option(t,t)))
+ el.add(new Option(label,''));[...new Set(data.map(x=>x[field]))].sort((a,b)=>a.localeCompare(b,local('zh','en'))).forEach(t=>el.add(new Option(t,t)))
 }
 const tabs = $('#tabs');
 
@@ -89,7 +89,7 @@ function render(){
  const matches = local('，匹配 '+shown.length+' 项，保留榜内名次。',' · '+shown.length+' matches, original ranks shown.');
  c.innerHTML = status ? '<span>'+esc(status)+matches+'</span><button class="reset clear">'+local('重置筛选','Reset filters')+'</button>' : icon('info')+'<span>'+notes[tab]+'</span>';
  $('.p-title').textContent = labels[tab]+' · '+metric+local('降序 · '+shown.length+' 项',' descending · '+shown.length+' skills');
- $('#tbody').innerHTML=shown.map(x=>'<tr data-id="'+x.id+'"><td>'+medal(x.rank)+'</td><td><div class="line">'+emblem(x)+'<div class="names"><button class="skill '+(x.name.length>=23?'long':'')+'" aria-label="'+local('查看 '+x.name+' 详情', 'View '+x.name+' details (Chinese)')+'">'+x.name+'</button><span class="repository">'+x.repo+'</span></div></div></td><td class="brief" lang="zh-CN">'+x.brief+'</td><td class="num"><span class="vol">'+fmt(x[field])+'</span><span class="gauge"><i style="width:'+(100*x[field]/items[0][field]).toFixed(2)+'%"></i></span></td><td class="trend">'+spark(x)+'</td><td class="safety">'+badge(x)+'</td><td>'+icon('chevron').replace('class="ic"','class="ic go"')+'</td></tr>').join('');
+ $('#tbody').innerHTML=shown.map(x=>'<tr data-id="'+x.id+'"><td>'+medal(x.rank)+'</td><td><div class="line">'+emblem(x)+'<div class="names"><button class="skill '+(x.name.length>=23?'long':'')+'" aria-label="'+local('查看 '+x.name+' 详情', 'View '+x.name+' details')+'">'+x.name+'</button><span class="repository">'+x.repo+'</span></div></div></td><td class="brief">'+x.brief+'</td><td class="num"><span class="vol">'+fmt(x[field])+'</span><span class="gauge"><i style="width:'+(100*x[field]/items[0][field]).toFixed(2)+'%"></i></span></td><td class="trend">'+spark(x)+'</td><td class="safety">'+badge(x)+'</td><td>'+icon('chevron').replace('class="ic"','class="ic go"')+'</td></tr>').join('');
  $('#count').textContent=local('显示 ','Showing ')+shown.length+' / '+items.length+local(' 项',' skills');$('#empty').hidden=!!shown.length;$('#export').disabled=!shown.length;
 }
 function resetFilters(){type.value=repo.value=audit.value=q.value='';prevTab=null}
@@ -106,18 +106,25 @@ q.addEventListener('input',()=>{
 });
 filterBtn.onclick=()=>{filters.hidden=!filters.hidden;filterBtn.setAttribute('aria-expanded',!filters.hidden)};
 [type,repo,audit].forEach(el=>el.onchange=render);
+const week = i => local('第 '+(i+1)+' 期','W'+(i+1));
 function comparison(){
  const y=n=>156-132*n/150000, xp=i=>47+i*60;
- let svg='<svg viewBox="0 0 493 188" role="img" aria-label="8 期中 agent-browser 在后 5 个数据点高于 find-skills">';
- [0,50000,100000,150000].forEach(n=>{let v=y(n);svg+='<path d="M47 '+v+'H467" stroke="#dfe6f1" stroke-dasharray="3 3"/><text x="35" y="'+(v+4)+'" text-anchor="end" font-size="12" fill="#647793">'+(n===0?'0':n/10000+'万')+'</text>'});
- for(let i=0;i<8;i++)svg+='<text x="'+xp(i)+'" y="177" text-anchor="middle" font-size="11" fill="#677890">第 '+(i+1)+' 期</text>';
+ let svg='<svg viewBox="0 0 493 188" role="img" aria-label="'+local('8 期中 agent-browser 在后 5 个数据点高于 find-skills','agent-browser led find-skills for the last five of eight weeks')+'">';
+ [0,50000,100000,150000].forEach(n=>{let v=y(n);svg+='<path d="M47 '+v+'H467" stroke="#dfe6f1" stroke-dasharray="3 3"/><text x="35" y="'+(v+4)+'" text-anchor="end" font-size="12" fill="#647793">'+(n===0?'0':local(n/10000+'万',n/1000+'k'))+'</text>'});
+ for(let i=0;i<8;i++)svg+='<text x="'+xp(i)+'" y="177" text-anchor="middle" font-size="11" fill="#677890">'+week(i)+'</text>';
  [1,2].forEach(id=>{
  let x=get(id),c=id===1?'#416bf1':'#039e87';svg+='<polyline points="'+x.wk.map((n,i)=>xp(i)+','+y(n)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.7" stroke-linejoin="round"/>';
- svg+=x.wk.map((n,i)=>'<circle cx="'+xp(i)+'" cy="'+y(n)+'" r="4" stroke="white" stroke-width="1.3" fill="'+c+'"><title>'+x.name+' · 第 '+(i+1)+' 期 '+fmt(n)+'</title></circle>').join('');
+ svg+=x.wk.map((n,i)=>'<circle cx="'+xp(i)+'" cy="'+y(n)+'" r="4" stroke="white" stroke-width="1.3" fill="'+c+'"><title>'+x.name+' · '+week(i)+' '+fmt(n)+'</title></circle>').join('');
  });$('#duel').innerHTML=svg+'</svg>';
 }
 const chip=id=>'<button class="chip" data-id="'+id+'">'+get(id).name+'</button>';
-const routes=[
+const routes=english() ? [
+ ['Find or create a skill',[1,145,62],'Search first. For recurring work, document the workflow and test both matching and unrelated requests.'],
+ ['Plan and deliver',[188,202,193],'Break requirements into testable steps. Implement in order and record evidence and any checks still outstanding.'],
+ ['Coordinate agents',[215,207,14],'Separate independent investigations. Review each deliverable and hand off decisions, evidence and what remains.'],
+ ['Process pages and reports',[2,222,232],'Capture sources and screenshots, check OCR against originals and reconcile formulas. Start with public samples.'],
+ ['Build agent services',[71,29,292,483],'Match the stack to your needs. Consider agents-cli for Google, Foundry for Azure, Cloudflare for state and AI SDK for TypeScript.']
+] : [
  ['找到或创建技能',[1,145,62],'先检索同类技能。需求反复出现且现成工具不合适时，再把流程写成技能，拿正反例检查是否在正确场景触发。'],
  ['规划并完成任务',[188,202,193],'把需求拆成可验收步骤，按顺序实现。交付前逐项补上新证据，明确哪些检查还没有做。'],
  ['协调多个 Agent',[215,207,14],'相互独立的调查可并行。需要逐项审查的实现工作可分派给子 Agent。换会话时交接决定、证据和剩余任务。'],
@@ -133,25 +140,25 @@ function openDetail(id,back=false){
  if(!detail.open){lastFocus=document.activeElement;historyIds=[]}
  else if(!back)historyIds.push(activeId);
  activeId=x.id;let au=x.au.map((st,j)=>link(x.link+'/security/'+providers[j],audits[j]+' · '+st,'auditrow l'+['Pass','Warn','Fail'].indexOf(st))).join('');
- const bars=x.wk.map((n,i)=>'<span><small>'+fmt(n)+'</small><i style="height:'+Math.max(1,n*54/Math.max(1,...x.wk))+'px"></i>第 '+(i+1)+' 期</span>').join('');
+ const bars=x.wk.map((n,i)=>'<span><small>'+fmt(n)+'</small><i style="height:'+Math.max(1,n*54/Math.max(1,...x.wk))+'px"></i>'+week(i)+'</span>').join('');
  const refs={1:[145],2:[382],3:[4,5],4:[3,7],5:[4],6:[11],8:[11,18],25:[4],26:[10,22],28:[30],29:[60],71:[68,72],145:[62],188:[202,193],193:[188],202:[207],207:[215],215:[207],222:[232],284:[483]};
  const related=refs[x.id]||[];
- db.innerHTML='<div class="dtop">'+(historyIds.length?'<button class="textlink" id="previous">返回上一项</button>':'<span>技能详情</span>')+'<button class="btn" id="dismiss" aria-label="关闭详情" autofocus>'+icon('close')+'</button></div><div class="inside">'+
+ db.innerHTML='<div class="dtop">'+(historyIds.length?'<button class="textlink" id="previous">'+local('返回上一项','Previous skill')+'</button>':'<span>'+local('技能详情','Skill details')+'</span>')+'<button class="btn" id="dismiss" aria-label="'+local('关闭详情','Close details')+'" autofocus>'+icon('close')+'</button></div><div class="inside">'+
  '<div class="detailname">'+emblem(x)+'<div><h2 id="detailTitle">'+x.name+'</h2>'+link('https://github.com/'+x.repo,x.repo,'')+'</div></div>'+
- '<div class="stats"><div><small>累计安装量</small><b>'+fmt(x.total)+'</b></div><div><small>8 期安装量合计</small><b>'+fmt(x.recent)+'</b></div></div>'+
- '<div class="week">'+bars+'</div><p class="muted">原站累计榜第 '+x.id+' 位。周数据沿用原站顺序，末期可能不完整。</p>'+
- '<div class="dsection"><h3>'+x.cat+' · 适用场景</h3><p>'+x.use+'</p>'+(x.manual?'<p class="muted">源文件标有 disable-model-invocation，支持该配置的客户端需由用户主动调用。</p>':'')+(related.length?'<div>'+related.map(chip).join(' ')+'</div>':'')+'</div>'+
- '<div class="dsection"><h3>使用前要确认的事 '+badge(x)+'</h3><p>'+x.limit+'</p><div class="au-set">'+au+'</div><p class="muted">点击查看原始扫描结果。自动审计可能误报或漏报，使用前应核对版本和权限。</p></div>'+
- '<div class="dsection example"><h3>试用提问<button id="copyPrompt">'+icon('copy')+'复制</button></h3><p id="prompttext">'+x.example+'</p></div>'+
- '<div class="dsection"><h3>来源与维护</h3><p>仓库最近推送于 '+x.push+'（UTC），该时间适用于整个仓库。</p><div class="sourceactions">'+link(x.link,'skills.sh 详情')+link(x.md,x.id===25?'查看合并记录':'查阅 SKILL.md')+link('https://api.github.com/repos/'+x.repo,'仓库元数据')+'</div></div></div>';
+ '<div class="stats"><div><small>'+local('累计安装量','Total installs')+'</small><b>'+fmt(x.total)+'</b></div><div><small>'+local('8 期安装量合计','Eight-week installs')+'</small><b>'+fmt(x.recent)+'</b></div></div>'+
+ '<div class="week">'+bars+'</div><p class="muted">'+local('原站累计榜第 ','Original position ')+''+x.id+''+local(' 位。周数据沿用原站顺序，末期可能不完整。','. Weeks follow the source order. The last week may be incomplete.')+'</p>'+
+ '<div class="dsection"><h3>'+x.cat+' · '+local('适用场景','Use cases')+'</h3><p>'+x.use+'</p>'+(x.manual?'<p class="muted">'+local('源文件标有 disable-model-invocation，支持该配置的客户端需由用户主动调用。','The source sets disable-model-invocation. Clients supporting it require a manual request.')+'</p>':'')+(related.length?'<div>'+related.map(chip).join(' ')+'</div>':'')+'</div>'+
+ '<div class="dsection"><h3>'+local('使用前要确认的事','Before you use it')+' '+badge(x)+'</h3><p>'+x.limit+'</p><div class="au-set">'+au+'</div><p class="muted">'+local('点击查看原始扫描结果。自动审计可能误报或漏报，使用前应核对版本和权限。','Open the original scans for details. Automated checks can miss issues or raise false alarms. Review versions and permissions.')+'</p></div>'+
+ '<div class="dsection example"><h3>'+local('试用提问','Example prompt')+'<button id="copyPrompt">'+icon('copy')+''+local('复制','Copy')+'</button></h3><p id="prompttext">'+x.example+'</p></div>'+
+ '<div class="dsection"><h3>'+local('来源与维护','Sources and maintenance')+'</h3><p>'+local('仓库最近推送于 ','Last repository push on ')+''+x.push+''+local('（UTC），该时间适用于整个仓库。',' UTC. This date applies to the whole repository.')+'</p><div class="sourceactions">'+link(x.link,local('skills.sh 详情','skills.sh details'))+link(x.md,x.id===25?local('查看合并记录','Merge history'):local('查阅 SKILL.md','Read SKILL.md'))+link('https://api.github.com/repos/'+x.repo,local('仓库元数据','Repository metadata'))+'</div></div></div>';
  detail.setAttribute('aria-labelledby','detailTitle');
  if(!detail.open)detail.showModal();detail.scrollTop=0;$('#dismiss').focus({preventScroll:true});
  $('#dismiss').onclick=()=>detail.close();
  if($('#previous'))$('#previous').onclick=()=>openDetail(historyIds.pop(),true);
  $('#copyPrompt').onclick=async e=>{
   let b=e.currentTarget;
-  try{await navigator.clipboard.writeText(x.example);b.textContent='已复制'}
-  catch{let r=document.createRange();r.selectNodeContents($('#prompttext'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?'已复制':'已选中，请手动复制'}
+  try{await navigator.clipboard.writeText(x.example);b.textContent=local('已复制','Copied')}
+  catch{let r=document.createRange();r.selectNodeContents($('#prompttext'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent=document.execCommand('copy')?local('已复制','Copied'):local('已选中，请手动复制','Selected. Copy manually.')}
  };
 }
 report.addEventListener('click',e=>{
@@ -170,10 +177,10 @@ window.addEventListener('scroll',setNav,{passive:true});
 $('#back').onclick=()=>$('#rank').scrollIntoView();
 let timer;
 $('#export').onclick=()=>{
- const cols=['快照日期','榜单','榜内排名','原站位置','技能','仓库','分类','核心用途','累计安装量','8期合计',...Array.from({length:8},(_,i)=>'周数据'+(i+1)),...audits,'审计汇总','适用场景','注意事项','仓库最近推送 UTC','skills.sh','源码或变更记录'];
- const rows=shown.map(x=>['2026-12-31',zhLabels[tab],x.rank,x.id,x.name,x.repo,x.cat,x.brief,x.total,x.recent,...x.wk,...x.au,zhStatuses[x.level],x.use,x.limit,x.push,x.link,x.md]);
+ const cols=english() ? ['Snapshot','List','Rank','Original position','Skill','Repository','Category','Purpose','Total installs','Eight-week installs',...Array.from({length:8},(_,i)=>week(i)),...audits,'Audit','Use cases','Before you use it','Last push UTC','skills.sh','Source or change history'] : ['快照日期','榜单','榜内排名','原站位置','技能','仓库','分类','核心用途','累计安装量','8期合计',...Array.from({length:8},(_,i)=>'周数据'+(i+1)),...audits,'审计汇总','适用场景','注意事项','仓库最近推送 UTC','skills.sh','源码或变更记录'];
+ const rows=shown.map(x=>['2026-12-31',local(zhLabels,enLabels)[tab],x.rank,x.id,x.name,x.repo,x.cat,x.brief,x.total,x.recent,...x.wk,...x.au,local(zhStatuses,['Passed','Warning','Failed'])[x.level],x.use,x.limit,x.push,x.link,x.md]);
  const csv=[cols,...rows].map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n');
- let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Agent-Skills-'+zhLabels[tab]+'-20261231.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Agent-Skills-'+local(zhLabels,enLabels)[tab]+'-20261231.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
  $('#toast').textContent=local('已生成 CSV，共 '+rows.length+' 项','Exported '+rows.length+' rows to CSV');$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,2000);
 };
 applyLanguage();comparison();setNav();

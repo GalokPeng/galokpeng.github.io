@@ -2,33 +2,22 @@
 layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   {% assign latest = site.daily | sort: 'issue' | last %}
-  <url>
-    <loc>https://galok.cn/</loc>
-    {% if latest %}<lastmod>{{ latest.updated | default: latest.issue }}</lastmod>{% endif %}
-  </url>
-  <url>
-    <loc>https://galok.cn/skills/</loc>
-  </url>
-  <url><loc>https://galok.cn/skills/ranking/</loc></url>
-  <url><loc>https://galok.cn/articles/</loc></url>
-  <url>
-    <loc>{{ '/ai-daily-report/' | absolute_url }}</loc>
-    {% if latest %}<lastmod>{{ latest.updated | default: latest.issue }}</lastmod>{% endif %}
-  </url>
-  {% for report in site.daily %}<url>
-    <loc>{{ report.url | absolute_url | xml_escape }}</loc>
-    <lastmod>{{ report.updated | default: report.issue }}</lastmod>
-  </url>{% endfor %}
-  <url><loc>https://galok.cn/open-source/</loc></url>
+  {% assign routes = '/,/skills/,/skills/referenced/,/skills/ranking/,/articles/,/ai-daily-report/,/open-source/' | split: ',' %}
+  {% for route in routes %}
+    {% assign modified = nil %}
+    {% if route == '/' or route == '/ai-daily-report/' %}{% assign modified = latest.updated | default: latest.issue %}{% endif %}
+    {% include sitemap-pair.xml path=route modified=modified %}
+  {% endfor %}
+  {% for report in site.daily %}
+    {% assign modified = report.updated | default: report.issue %}
+    {% include sitemap-pair.xml path=report.url modified=modified %}
+  {% endfor %}
   {% for post in site.posts %}<url>
     <loc>{{ post.url | absolute_url | xml_escape }}</loc>
     <lastmod>{{ post.date | date: '%Y-%m-%d' }}</lastmod>
   </url>{% endfor %}
-  <url>
-    <loc>https://galok.cn/skills/referenced/</loc>
-  </url>
   <url>
     <loc>https://galok.cn/world/</loc>
     <lastmod>2026-11-23</lastmod>

@@ -1,23 +1,24 @@
 ---
 layout: index-shell
 ---
+{% assign report = site.daily | where: 'issue', page.issue | first %}
 <div class="daily">
   <header class="page-heading daily-heading">
-    <a class="archive-link" href="/ai-daily-report/" data-site-link><span aria-hidden="true">←</span> <span data-en="All editions">全部日报</span></a>
-    <h1><span data-en="AI Daily Report">AI 日报</span> <time datetime="{{ page.issue }}">{{ page.issue | date: '%Y.%m.%d' }}</time></h1>
+    <a class="archive-link" href="{{ page.prefix }}/ai-daily-report/" data-site-link><span aria-hidden="true">←</span> <span>{% if page.lang == 'en' %}All editions{% else %}全部日报{% endif %}</span></a>
+    <h1><span>{% if page.lang == 'en' %}AI Daily Report{% else %}AI 日报{% endif %}</span> <time datetime="{{ page.issue }}">{{ page.issue | date: '%Y.%m.%d' }}</time></h1>
   </header>
-  <div class="daily-reading{% if page.stories.size == 1 %} single-story{% endif %}">
-    {% if page.stories.size > 1 %}
-    <nav class="issue-index" aria-label="本期目录" data-en-label="In this edition">
-      <h2 class="eyebrow" data-en="In this edition">本期目录</h2>
-      <ol>{% for story in page.stories %}
-        <li><a href="#story-{{ forloop.index }}" data-en="{{ story.en | escape }}">{{ story.zh | escape }}</a></li>
+  <div class="daily-reading{% if report.stories.size == 1 %} single-story{% endif %}">
+    {% if report.stories.size > 1 %}
+    <nav class="issue-index" aria-label="{% if page.lang == 'en' %}In this edition{% else %}本期目录{% endif %}">
+      <h2 class="eyebrow">{% if page.lang == 'en' %}In this edition{% else %}本期目录{% endif %}</h2>
+      <ol>{% for story in report.stories %}
+        <li><a href="#story-{{ forloop.index }}">{% if page.lang == 'en' %}{{ story.en | escape }}{% else %}{{ story.zh | escape }}{% endif %}</a></li>
       {% endfor %}</ol>
     </nav>
     {% endif %}
     <article class="dispatch">
-      {% if page.brief %}{% include daily-brief.html %}{% endif %}
-      {{ content }}
+      {% if report.brief %}{% include daily-brief.html %}{% endif %}
+      {% include daily-body.html %}
     </article>
   </div>
   {% assign issues = site.daily | sort: 'issue' %}
@@ -31,9 +32,9 @@ layout: index-shell
     {% endif %}
   {% endfor %}
   {% if older or newer %}
-  <nav class="edition-links" aria-label="相邻日报" data-en-label="Adjacent editions">
-    {% if older %}<a rel="prev" href="{{ older.url }}" data-site-link>← <span data-en="Previous">上一期</span> {{ older.issue }}</a>{% endif %}
-    {% if newer %}<a rel="next" href="{{ newer.url }}" data-site-link><span data-en="Next">下一期</span> {{ newer.issue }} →</a>{% endif %}
+  <nav class="edition-links" aria-label="{% if page.lang == 'en' %}Adjacent editions{% else %}相邻日报{% endif %}">
+    {% if older %}<a rel="prev" href="{{ page.prefix }}{{ older.url }}" data-site-link>← <span>{% if page.lang == 'en' %}Previous{% else %}上一期{% endif %}</span> {{ older.issue }}</a>{% endif %}
+    {% if newer %}<a rel="next" href="{{ page.prefix }}{{ newer.url }}" data-site-link><span>{% if page.lang == 'en' %}Next{% else %}下一期{% endif %}</span> {{ newer.issue }} →</a>{% endif %}
   </nav>
   {% endif %}
   {% include daily-method.html %}

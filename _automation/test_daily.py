@@ -47,22 +47,39 @@ def accept(batch, call=None, *, covered=()):
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_english_route_is_stable_without_another_copy_of_the_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            day = "2026-02-02"
+            daily.ensure_english_route(day, root)
+            path = root / "en" / "ai-daily-report" / day / "index.html"
+            self.assertEqual(path.read_text(encoding="utf-8"), f'---\nlayout: daily\nsection: daily\nissue: "{day}"\n---\n')
+            daily.ensure_english_route(day, root)
+            path.write_text("custom content", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                daily.ensure_english_route(day, root)
+            self.assertEqual(path.read_text(encoding="utf-8"), "custom content")
+
     def test_published_edition_must_reach_all_discovery_pages(self):
         day = "2026-02-02"
         site, archive = check_discovery.SITE, check_discovery.ARCHIVE
         path = archive + day + "/"
-        urls = [site + p for p in ("/", archive, path)]
-        url = urls[-1]
-        link = f'<a href="{path}">Latest</a>'
-        graph = [{"@type": "Article", "datePublished": day, "url": url},
-                 {"@type": "BreadcrumbList", "itemListElement": [{"item": v} for v in urls]}]
-        pages = {
-            "/": link, archive: link,
-            path: '<script type="application/ld+json">' + json.dumps({"@graph": graph}) + "</script>",
-            "/sitemap.xml": '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-                "".join(f"<url><loc>{v}</loc><lastmod>{day}</lastmod></url>" for v in urls) + "</urlset>",
-            archive + "feed.xml": f"<rss><channel><item><link>{url}</link><guid>{url}</guid></item></channel></rss>",
-        }
+        url = site + path
+        pages = {archive + "feed.xml": f"<rss><channel><item><link>{url}</link><guid>{url}</guid></item></channel></rss>"}
+        entries = []
+        for prefix, lang in (("", "zh-CN"), ("/en", "en")):
+            urls = [site + prefix + p for p in ("/", archive, path)]
+            graph = [{"@type": "Article", "datePublished": day, "url": urls[-1], "inLanguage": lang},
+                     {"@type": "BreadcrumbList", "itemListElement": [{"item": v} for v in urls]}]
+            for p in ("/", archive, path):
+                location = site + prefix + p
+                links = "".join(f'<link rel="alternate" hreflang="{code}" href="{site + folder + p}"/>'
+                                for code, folder in (("zh-CN", ""), ("en", "/en"), ("x-default", "")))
+                entries.append(f"<url><loc>{location}</loc><lastmod>{day}</lastmod>{links}</url>")
+                pages[prefix + p] = (f'<html lang="{lang}"><link rel="canonical" href="{location}">{links}'
+                                     f'<a href="{prefix + path}">Latest</a>')
+            pages[prefix + path] += '<script type="application/ld+json">' + json.dumps({"@graph": graph}) + "</script>"
+        pages["/sitemap.xml"] = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(entries) + "</urlset>"
         def read(route):
             return pages[route].encode()
         check_discovery.verify(day, read)

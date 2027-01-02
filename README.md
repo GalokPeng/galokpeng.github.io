@@ -31,6 +31,12 @@ Galok's Index 是 Galok 的个人主页。这里收录我做的网站、写下�
 
 首页、文章、Skills 和开源项目共用中英文导航与深浅主题，支持手机、平板和桌面阅读。文章正文保留原稿语言。
 
+## 中英文网址
+
+原有中文网址保持不变，英文页面在原路径前加 `/en`，例如 [English homepage](https://galok.cn/en/) 和 [AI Daily Report](https://galok.cn/en/ai-daily-report/)。语言切换保留章节锚点。旧的 `?lang=en` 和 `#skills` 书签仍然可用。两种语言共用模板，Jekyll 构建时分别生成各自的正文、标题、摘要和规范网址，并在页面和站点地图互相标注语言版本。仅有中文正文的文章和体验页保留单一网址。
+
+工作流根据同一份 `_daily/YYYY-MM-DD.md` 创建英文入口 `en/ai-daily-report/YYYY-MM-DD/index.html`。两版共用新闻来源、配图和编号。修订日报只需修改原稿。技能排行榜的基础数据在 `_data/ranking.json`，英文说明在 `_data/ranking_en.json`，网页版与离线版使用同一份数据。
+
 ## AI 日报
 
 GitHub Pages 构建时根据 `_daily` 生成首页最新一期、相邻日报链接、[双语 RSS](https://galok.cn/ai-daily-report/feed.xml)（最近 30 期）和[站点地图](https://galok.cn/sitemap.xml)。首页和日报目录的更新时间随最新一期变化。实质性修订旧稿时，在文件头填写 `updated: "YYYY-MM-DD"`，保留原来的 `issue`。发布后工作流会核对线上链接、站点地图、RSS 和结构化数据。Google 实际收录情况以 Search Console 网址检查为准。
@@ -94,7 +100,7 @@ GitHub Pages 构建时根据 `_daily` 生成首页最新一期、相邻日报链
 
 | 要做的事 | 调用示例 | 维护位置 |
 | --- | --- | --- |
-| 首页添加站点 | 「用 `$add-index-site` 把这个网址加到首页，并制作预览。」 | `index.html` 中的站点卡和 `home/previews/`。[站点上架流程](.agents/skills/add-index-site/SKILL.md) |
+| 首页添加站点 | 「用 `$add-index-site` 把这个网址加到首页，并制作预览。」 | `_includes/home.html` 中的站点卡和 `home/previews/`。[站点上架流程](.agents/skills/add-index-site/SKILL.md) |
 | 个人库添加或更新 Skill | 「用 `$add-personal-skill` 上架这个 ZIP，附中英文简介和使用说明。」 | `skills/catalog.json`、下载包、封面和 `skills/_sources/`。[个人 Skill 上架流程](.agents/skills/add-personal-skill/SKILL.md) |
 | 发布完整 HTML 文章 | 「用 `$import-html-article` 完整迁入这份报告，核对全文、图表和交互。」 | `_posts/` 和文章专属资源。[HTML 文章迁移流程](.agents/skills/import-html-article/SKILL.md) |
 | 维护引用 Skill | 「用 `$maintain-galok-content` 收录这个上游 Skill，并标注来源。」 | [站点维护说明](.agents/skills/maintain-galok-content/SKILL.md)与[下载清单字段](skills/README.md) |

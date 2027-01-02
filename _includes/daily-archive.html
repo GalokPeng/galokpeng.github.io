@@ -1,0 +1,45 @@
+{% assign issues = site.daily | sort: 'issue' | reverse %}
+{% assign latest = issues.first %}
+<div class="daily">
+  <header class="page-heading daily-head">
+    <h1>{% if page.lang == 'en' %}AI Daily Report{% else %}AI 日报{% endif %}</h1>
+    <p><span>{{ page.description | escape }}</span> <a class="feed-link" href="/ai-daily-report/feed.xml" type="application/rss+xml">RSS</a></p>
+  </header>
+  {% if latest %}
+  <section class="daily-latest">
+    <div class="edition">
+      <h2 class="eyebrow">{% if page.lang == 'en' %}Latest edition · {{ latest.stories.size }} {% if latest.stories.size == 1 %}story{% else %}stories{% endif %}{% else %}最新一期 · {{ latest.stories.size }} 条新闻{% endif %}</h2>
+      <time datetime="{{ latest.issue }}">{{ latest.issue | date: '%Y.%m.%d' }}</time>
+      <a class="read-issue" href="{{ page.prefix }}{{ latest.url }}" data-site-link><span>{% if page.lang == 'en' %}Read report{% else %}阅读本期{% endif %}</span> <span aria-hidden="true">→</span></a>
+    </div>
+    <ol class="daily-stories">
+      {% for story in latest.stories %}
+      <li><a data-site-link href="{{ page.prefix }}{{ latest.url }}#story-{{ forloop.index }}">
+        <span class="ordinal" aria-hidden="true">0{{ forloop.index }}</span>
+        <span><small>{{ story.outlet | escape }}</small><strong>{% if page.lang == 'en' %}{{ story.en | escape }}{% else %}{{ story.zh | escape }}{% endif %}</strong>
+          {% if latest.stories.size == 1 %}<span class="daily-excerpt">{% if page.lang == 'en' %}{{ latest.description_en | escape }}{% else %}{{ latest.description | escape }}{% endif %}</span>{% endif %}
+        </span>
+        <span class="story-arrow" aria-hidden="true">↗</span>
+      </a></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% if issues.size > 1 %}
+  <section class="past">
+    <h2 class="eyebrow">{% if page.lang == 'en' %}Past editions{% else %}往期回顾{% endif %}</h2>
+    <ul class="article-list">
+      {% for issue in issues offset:1 %}
+      <li><a href="{{ page.prefix }}{{ issue.url }}" data-site-link>
+        <time datetime="{{ issue.issue }}">{{ issue.issue | date: '%Y.%m.%d' }}</time>
+        <strong>{% if page.lang == 'en' %}{{ issue.stories.first.en | escape }}{% else %}{{ issue.stories.first.zh | escape }}{% endif %}</strong>
+        <span class="read-arrow" aria-hidden="true">↗</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% else %}
+  <p class="empty">{% if page.lang == 'en' %}The first report will appear here once the stories pass review.{% else %}报道通过核对后，首期日报将在这里发布。{% endif %}</p>
+  {% endif %}
+  {% include daily-method.html %}
+</div>

@@ -13,6 +13,11 @@ kramdown:
   input: GFM
 defaults:
   - scope:
+      path: "en"
+    values:
+      lang: en
+      prefix: /en
+  - scope:
       path: ""
       type: daily
     values:

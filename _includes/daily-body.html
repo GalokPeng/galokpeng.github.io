@@ -1,0 +1,21 @@
+{% comment %}
+  The Markdown generator gives each paired heading, summary and note its own line.
+  Both routes read the same rendered document, including captions, links and art.
+{% endcomment %}
+{% capture newline %}
+{% endcapture %}
+{% assign lines = report.content | split: newline %}
+{% for line in lines %}
+  {%- if page.lang == 'en' -%}
+    {%- if line contains 'class="zh" lang="zh"' -%}{% continue %}{%- endif -%}
+    {%- if line contains 'data-en="' -%}
+      {%- assign translation = line | split: 'data-en="' | last | split: '"' | first -%}
+      {%- assign original = line | split: 'data-en="' | last | split: '>' | slice: 1 | first | split: '<' | first -%}
+      {{ line | replace: original, translation }}
+      {% continue %}
+    {%- endif -%}
+  {%- elsif line contains 'class="en" lang="en"' -%}
+    {% continue %}
+  {%- endif -%}
+  {{ line }}
+{% endfor %}

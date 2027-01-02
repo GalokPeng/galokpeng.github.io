@@ -1,0 +1,8 @@
+---
+layout: null
+offline: true
+lang: en
+prefix: /en
+permalink: /en/skills/ranking/download.bin
+---
+{% include_relative _download.html %}

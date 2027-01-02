@@ -1,12 +1,17 @@
 {% assign canonical = page.url | absolute_url %}
-{% assign home = '/' | absolute_url %}
+{% assign home = '/' | prepend: page.prefix | absolute_url %}
 {% assign published = page.date | date: '%Y-%m-%d' %}
 {% assign section_path = '/articles/' %}
 {% assign section_name = '文章' %}
 {% if page.layout == 'daily' %}
   {% assign published = page.issue %}
   {% assign section_path = '/ai-daily-report/' %}
-  {% assign section_name = 'AI 日报' %}
+  {% if page.lang == 'en' %}
+    {% assign section_name = 'AI Daily Report' %}
+    {% assign section_path = '/en/ai-daily-report/' %}
+  {% else %}
+    {% assign section_name = 'AI 日报' %}
+  {% endif %}
 {% endif %}
 {% capture graph %}
 {
@@ -16,15 +21,15 @@
       "@type": "Article",
       "url": {{ canonical | jsonify }},
       "mainEntityOfPage": {{ canonical | jsonify }},
-      "headline": {{ page.title | jsonify }},
-      "description": {{ page.brief.zh | default: page.description | jsonify }},
+      "headline": {{ title | jsonify }},
+      "description": {{ description | jsonify }},
       "datePublished": {{ published | jsonify }},
-      "dateModified": {{ page.updated | default: published | jsonify }},
+      "dateModified": {{ report.updated | default: page.updated | default: published | jsonify }},
       "publisher": {"@type": "Person", "name": "Galok", "url": {{ home | jsonify }}},
       {% if page.layout == 'daily' %}
-      "inLanguage": ["zh-CN", "en"],
-      "citation": {{ page.stories | map: 'url' | jsonify }}{% if page.stories.first.image %},
-      "image": {{ page.stories.first.image | absolute_url | jsonify }}{% endif %}
+      "inLanguage": {{ page.lang | default: 'zh-CN' | jsonify }},
+      "citation": {{ report.stories | map: 'url' | jsonify }}{% if report.stories.first.image %},
+      "image": {{ report.stories.first.image | absolute_url | jsonify }}{% endif %}
       {% else %}
       "inLanguage": "zh-CN",
       "author": {"@type": "Person", "name": "Galok", "url": {{ home | jsonify }}}{% if page.cover %},
@@ -36,7 +41,7 @@
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Galok", "item": {{ home | jsonify }}},
         {"@type": "ListItem", "position": 2, "name": {{ section_name | jsonify }}, "item": {{ section_path | absolute_url | jsonify }}},
-        {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ canonical | jsonify }}}
+        {"@type": "ListItem", "position": 3, "name": {{ title | jsonify }}, "item": {{ canonical | jsonify }}}
       ]
     }
   ]

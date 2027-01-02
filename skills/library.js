@@ -1,4 +1,4 @@
-import {localized} from '/home/language.js';
+import {localized} from '/home/language.js?v=routes-1';
 
 const collection = document.body.dataset.collection;
 const list = document.querySelector('.catalog-grid');

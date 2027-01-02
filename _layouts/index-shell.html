@@ -1,16 +1,35 @@
+{% assign path = page.url | replace: 'index.html', '' %}
+{% assign zh_path = path %}
+{% assign title = page.title %}
+{% assign description = page.description | default: title %}
+{% if page.lang == 'en' %}{% assign zh_path = path | remove_first: '/en' %}{% endif %}
+{% assign en_path = zh_path | prepend: '/en' %}
+{% if page.layout == 'daily' %}
+  {% assign report = site.daily | where: 'issue', page.issue | first %}
+  {% if page.lang == 'en' %}
+    {% assign title = report.title_en %}
+    {% assign lead = report.stories.first.en %}
+    {% assign description = report.brief.en | default: report.description_en %}
+  {% else %}
+    {% assign title = report.title %}
+    {% assign lead = report.stories.first.zh %}
+    {% assign description = report.brief.zh | default: report.description %}
+  {% endif %}
+{% endif -%}
 <!doctype html>
-<html lang="zh-CN">
+<html lang="{{ page.lang | default: 'zh-CN' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f4">
-  <meta name="description" content="{{ page.brief.zh | default: page.description | default: page.title | escape }}" data-en="{{ page.brief.en | default: page.description_en | default: page.description | default: page.title | escape }}">
-  {% if page.layout == 'daily' %}
-  <title data-en="{{ page.stories.first.en | escape }} · {{ page.title_en | escape }} · Galok">{{ page.stories.first.zh | escape }} · {{ page.title | escape }} · Galok</title>
-  {% else %}
-  <title data-en="{{ page.title_en | default: page.title | escape }} · Galok">{{ page.title | escape }} · Galok</title>
-  {% endif %}
-  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta name="description" content="{{ description | escape }}"{% if page.layout == 'reading' %} data-en="{{ page.description_en | default: description | escape }}"{% endif %}>
+  <title{% if page.layout == 'reading' %} data-en="{{ page.title_en | default: title | escape }} · Galok"{% endif %}>{% if lead %}{{ lead | escape }} · {% endif %}{{ title | escape }} · Galok</title>
+  <link rel="canonical" href="{{ path | absolute_url }}">
+  {% unless page.layout == 'reading' %}
+  <link rel="alternate" hreflang="zh-CN" href="{{ zh_path | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en_path | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ zh_path | absolute_url }}">
+  {% endunless %}
   <link rel="alternate" type="application/rss+xml" title="Galok · AI Daily Report" href="{{ '/ai-daily-report/feed.xml' | absolute_url }}">
   {% if page.layout == 'daily' or page.layout == 'reading' %}{% include article-schema.html %}{% endif %}
   <link rel="icon" href="/favicon.ico">
@@ -23,9 +42,9 @@
   <script type="module" src="/home/grains.js?v=mark-1" fetchpriority="low"></script>
   {% if page.skill_collection %}
   <link rel="stylesheet" href="/skills/library.css?v=ranking-2">
-  <script type="module" src="/skills/library.js?v=guide-language"></script>
+  <script type="module" src="/skills/library.js?v=routes-1"></script>
   {% else %}
-  <script type="module" src="/home/language.js"></script>
+  <script type="module" src="/home/language.js{% unless page.layout == 'reading' %}?v=routes-1{% endunless %}"></script>
   {% endif %}
   {% if page.section == 'articles' %}<link rel="stylesheet" href="/articles/reading.css?v=reader-2">{% endif %}
   {% if page.section == 'daily' %}
@@ -36,25 +55,34 @@
   {% if page.lesson %}<link rel="stylesheet" href="/articles/lessons/player.css">{% endif %}
   {% if page.section == 'open-source' %}<link rel="stylesheet" href="/open-source/projects.css?v=mark-1">{% endif %}
   {% if page.article_css %}<link rel="stylesheet" href="{{ page.article_css | relative_url | escape }}">{% endif %}
-  {% if page.section == 'sites' %}
-  <meta name="google-site-verification" content="wwYQkhI3vHjQzLbLIv8aZAOjxPyctIldvmvCiEcLGao">
+  {% unless page.layout == 'reading' %}
   <script>
-    function openSkillsBookmark() {
-      if (location.hash === '#skills') location.replace('/skills/' + location.search);
+    // Only explicit legacy URLs change route. Language preferences never redirect a normal visit.
+    function resolveBookmark() {
+      const url = new URL(location.href);
+      const lang = url.searchParams.get('lang');
+      const skills = {{ zh_path | jsonify }} === '/' && url.hash === '#skills';
+      if (lang !== 'en' && lang !== 'zh' && !skills) return;
+      const english = lang === 'en' || (lang !== 'zh' && document.documentElement.lang === 'en');
+      url.pathname = (english ? '/en' : '') + (skills ? '/skills/' : {{ zh_path | jsonify }});
+      if (skills) url.hash = '';
+      url.searchParams.delete('lang');
+      location.replace(url.href);
     }
-    openSkillsBookmark();
-    addEventListener('hashchange', openSkillsBookmark);
+    resolveBookmark();
+    addEventListener('hashchange', resolveBookmark);
   </script>
-  {% endif %}
+  {% endunless %}
+  {% if page.section == 'sites' %}<meta name="google-site-verification" content="wwYQkhI3vHjQzLbLIv8aZAOjxPyctIldvmvCiEcLGao">{% endif %}
 </head>
 <body id="top"{% if page.skill_collection %} data-collection="{{ page.skill_collection }}"{% endif %}>
   <div class="grain-field{% if page.layout == 'reading' or page.layout == 'daily' %} grain-field--reading{% endif %}" aria-hidden="true">
     <canvas></canvas>
   </div>
-  <a class="skip" href="#main" data-en="Skip to content">跳到正文</a>
+  <a class="skip" href="#main"{% if page.layout == 'reading' %} data-en="Skip to content"{% endif %}>{% if page.lang == 'en' %}Skip to content{% else %}跳到正文{% endif %}</a>
   <header class="masthead">
     <div class="wrap headline">
-      <a class="wordmark" href="/" data-site-link aria-label="Galok 首页" data-en-label="Galok home"><img src="/home/brand/galok.svg" width="33" height="33" alt="">Galok<span>.</span></a>
+      <a class="wordmark" href="{{ page.prefix }}/" data-site-link aria-label="{% if page.lang == 'en' %}Galok home{% else %}Galok 首页{% endif %}"{% if page.layout == 'reading' %} data-en-label="Galok home"{% endif %}><img src="/home/brand/galok.svg" width="33" height="33" alt="">Galok<span>.</span></a>
 
       <div class="utilities">
         <a href="https://github.com/GalokPeng" lang="en">GitHub</a>
@@ -62,31 +90,35 @@
           <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M20.6 14.2A8.9 8.9 0 0 1 9.8 3.4 8.8 8.8 0 1 0 20.6 14.2Z"/></svg>
           <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         </button>
+        {% if page.layout == 'reading' %}
         <button id="language" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
+        {% else %}
+        <a id="language" href="{% if page.lang == 'en' %}{{ zh_path }}{% else %}{{ en_path }}{% endif %}" {% if page.lang == 'en' %}lang="zh-CN" aria-label="切换到中文">中文{% else %}lang="en" aria-label="Switch to English">EN{% endif %}</a>
+        {% endif %}
       </div>
-      <nav aria-label="主导航" data-en-label="Main navigation">
-        <a href="/" data-site-link {% if page.section == 'sites' %}aria-current="page"{% endif %} data-en="Home">首页</a>
-        <a href="/articles/" data-site-link {% if page.section == 'articles' %}aria-current="true"{% endif %} data-en="Articles">文章</a>
-        <a href="/ai-daily-report/" data-site-link {% if page.section == 'daily' %}aria-current="true"{% endif %} data-en="AI Daily Report">AI 日报</a>
-        <a href="/skills/" data-site-link {% if page.section == 'skills' %}aria-current="true"{% endif %}>Skills</a>
-        <a href="/open-source/" data-site-link {% if page.section == 'open-source' %}aria-current="page"{% endif %} data-en="Open source">开源</a>
+      <nav aria-label="{% if page.lang == 'en' %}Main navigation{% else %}主导航{% endif %}"{% if page.layout == 'reading' %} data-en-label="Main navigation"{% endif %}>
+        <a href="{{ page.prefix }}/" data-site-link {% if page.section == 'sites' %}aria-current="page"{% endif %}{% if page.layout == 'reading' %} data-en="Home"{% endif %}>{% if page.lang == 'en' %}Home{% else %}首页{% endif %}</a>
+        <a href="{{ page.prefix }}/articles/" data-site-link {% if page.section == 'articles' %}aria-current="true"{% endif %}{% if page.layout == 'reading' %} data-en="Articles"{% endif %}>{% if page.lang == 'en' %}Articles{% else %}文章{% endif %}</a>
+        <a href="{{ page.prefix }}/ai-daily-report/" data-site-link {% if page.section == 'daily' %}aria-current="true"{% endif %}{% if page.layout == 'reading' %} data-en="AI Daily Report"{% endif %}>{% if page.lang == 'en' %}AI Daily Report{% else %}AI 日报{% endif %}</a>
+        <a href="{{ page.prefix }}/skills/" data-site-link {% if page.section == 'skills' %}aria-current="true"{% endif %}>Skills</a>
+        <a href="{{ page.prefix }}/open-source/" data-site-link {% if page.section == 'open-source' %}aria-current="page"{% endif %}{% if page.layout == 'reading' %} data-en="Open source"{% endif %}>{% if page.lang == 'en' %}Open source{% else %}开源{% endif %}</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap" tabindex="-1">{{ content }}</main>
   <footer class="wrap footer">
-    <a href="/" data-site-link lang="en">Galok’s Index</a>
+    <a href="{{ page.prefix }}/" data-site-link lang="en">Galok’s Index</a>
     <div class="site-totals" hidden>
       <span class="stat">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span data-en="Views">总浏览量</span> <strong data-views></strong>
+        <span{% if page.layout == 'reading' %} data-en="Views"{% endif %}>{% if page.lang == 'en' %}Views{% else %}总浏览量{% endif %}</span> <strong data-views></strong>
       </span>
       <span class="stat">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.4 3.4 0 0 1 0 6.5M18 14a6.3 6.3 0 0 1 3.5 6"/></svg>
-        <span data-en="Visitors">访客数</span> <strong data-visitors></strong>
+        <span{% if page.layout == 'reading' %} data-en="Visitors"{% endif %}>{% if page.lang == 'en' %}Visitors{% else %}访客数{% endif %}</span> <strong data-visitors></strong>
       </span>
     </div>
-    <a href="#top" data-en="Back to top">回到顶部</a>
+    <a href="#top"{% if page.layout == 'reading' %} data-en="Back to top"{% endif %}>{% if page.lang == 'en' %}Back to top{% else %}回到顶部{% endif %}</a>
   </footer>
 </body>
 </html>

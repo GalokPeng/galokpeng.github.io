@@ -1,0 +1,12 @@
+{% assign zh = include.path | absolute_url | xml_escape %}
+{% assign en = include.path | prepend: '/en' | absolute_url | xml_escape %}
+{% assign pair = 'zh,en' | split: ',' %}
+{% for locale in pair %}
+  <url>
+    <loc>{% if locale == 'en' %}{{ en }}{% else %}{{ zh }}{% endif %}</loc>
+    {% if include.modified %}<lastmod>{{ include.modified }}</lastmod>{% endif %}
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ zh }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ en }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ zh }}"/>
+  </url>
+{% endfor %}

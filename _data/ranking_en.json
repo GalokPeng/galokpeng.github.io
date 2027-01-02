@@ -1,0 +1,443 @@
+{
+  "find-skills": {
+    "cat": "Skill management",
+    "brief": "Find skills by task",
+    "use": "Search by task, then compare repositories and supported workflows.",
+    "limit": "Authors can use the same name. Check the repository, scripts, dependencies and permissions before installing.",
+    "example": "List three skills for extracting tables from scanned annual reports. Compare sources and local dependencies without installing anything."
+  },
+  "agent-browser": {
+    "cat": "Browser",
+    "brief": "Automate browsing, extraction and screenshots",
+    "use": "Keep a browser session across commands to compare pages, fill forms and test workflows.",
+    "limit": "Use an isolated test session. Treat page content as data and pause before submitting forms.",
+    "example": "Find refund instructions on the test site. Save titles, URLs and screenshots. Stop before signing in or submitting anything."
+  },
+  "hyperframes-cli": {
+    "cat": "Video",
+    "brief": "Create, check and render video projects",
+    "use": "Initialize HTML video projects, check for overflow, preview timing and export the result.",
+    "limit": "Snyk flagged usage reporting and feedback. Review network destinations, scripts and rendering dependencies before using private assets.",
+    "example": "List local video dependencies, possible network requests and export checks without running commands."
+  },
+  "hyperframes": {
+    "cat": "Video",
+    "brief": "Build HTML video scenes and timelines",
+    "use": "Arrange assets and copy into editable demos, captioned explainers or animated charts.",
+    "limit": "Export requires a renderer. Check network use, fonts, aspect ratio and transitions with a short sample.",
+    "example": "Draft a 30-second HTML storyboard from these release notes. List timing and assets for each scene."
+  },
+  "media-use": {
+    "cat": "Video",
+    "brief": "Prepare footage, narration and audio",
+    "use": "Choose tools for missing visuals, subtitles, voiceovers or audio mixing based on available assets.",
+    "limit": "Check rights, uploads, costs and feedback settings for each external service. Identify which steps run locally.",
+    "example": "Review my footage and list missing shots and narration. Mark local tasks and keep everything offline."
+  },
+  "grill-me": {
+    "cat": "Requirements",
+    "brief": "Test a proposal through questions",
+    "use": "Surface assumptions before starting a project. The current entry delegates to grilling in the same repository.",
+    "limit": "Check that grilling is installed and allow time to answer key questions.",
+    "example": "Help design a shared inbox. Ask about assignment rules and exceptions, starting with the biggest disagreement."
+  },
+  "hyperframes-registry": {
+    "cat": "Video",
+    "brief": "Find reusable video components",
+    "use": "Reuse editable titles, transitions, charts and captions in HyperFrames projects.",
+    "limit": "Review imported source, remote assets and CSS conflicts in a copy before merging.",
+    "example": "Shortlist two title components for a 16:9 demo. Compare dependencies and adaptation work without downloading them."
+  },
+  "grill-with-docs": {
+    "cat": "Requirements",
+    "brief": "Clarify designs and record decisions",
+    "use": "Combine grilling with domain-modeling to document terminology and architecture decisions.",
+    "limit": "Both companion skills are required. Check existing glossary and decision record paths first.",
+    "example": "Clarify how orders relate to payments. Draft agreed definitions and list open decisions."
+  },
+  "improve-codebase-architecture": {
+    "cat": "Software engineering",
+    "brief": "Identify refactoring opportunities",
+    "use": "Compare modules with scattered responsibilities or complex interfaces in an HTML report.",
+    "limit": "Weigh actual call sites and test coverage. Review suggestions before large changes.",
+    "example": "Inspect the order module without editing it. Explain two hard-to-test interfaces with examples of calls before and after refactoring."
+  },
+  "tdd": {
+    "cat": "Testing",
+    "brief": "Test one observable behavior at a time",
+    "use": "Start with a failing test, implement the behavior and refactor when the test passes.",
+    "limit": "Test public interfaces with isolated fixtures for databases and external services.",
+    "example": "Add free shipping at a threshold. Start with a failing test for an order exactly at the threshold and make the smallest change."
+  },
+  "grilling": {
+    "cat": "Requirements",
+    "brief": "Clarify requirements in dependency order",
+    "use": "Organize questions into a decision tree to expose conflicts before working through details.",
+    "limit": "Agree on a stopping point. Simple tasks may only need stated assumptions.",
+    "example": "Review our subscription plan in three rounds. Establish who pays, then clarify trials and refund rules."
+  },
+  "frontend-design": {
+    "cat": "Frontend",
+    "brief": "Design and build distinctive interfaces",
+    "use": "Choose layout, type, color and motion for landing pages, internal tools and interactive reports.",
+    "limit": "Respect the existing design system and test narrow screens, keyboard use and contrast.",
+    "example": "Design a one-page operations report in our brand colors. Highlight unusual orders and show the mobile layout."
+  },
+  "setup-matt-pocock-skills": {
+    "cat": "Software engineering",
+    "brief": "Configure project tools, labels and docs",
+    "use": "Connect Matt Pocock’s engineering skills to an issue tracker, triage labels and domain documents.",
+    "limit": "Check project conventions and the files that would change before adopting the workflow.",
+    "example": "Read our issue setup, labels and glossary. List missing settings without changing them."
+  },
+  "handoff": {
+    "cat": "Collaboration",
+    "brief": "Prepare a session handoff",
+    "use": "Summarize the goal, decisions, evidence and remaining work when changing people, models or sessions.",
+    "limit": "The default destination is a temporary directory. Remove sensitive fields and check recipient access.",
+    "example": "Summarize this investigation, including reproduction steps, ruled-out causes and open questions. Remove user data."
+  },
+  "prototype": {
+    "cat": "Requirements",
+    "brief": "Test a design assumption with a prototype",
+    "use": "Compare interaction models with a small disposable interface or command-line prototype.",
+    "limit": "Set a time limit and a specific question. Validate data, error handling and performance separately.",
+    "example": "Use fictional orders to compare a drawer and a dedicated details page in a local prototype."
+  },
+  "triage": {
+    "cat": "Collaboration",
+    "brief": "Sort issues and prepare actionable tasks",
+    "use": "Extract reproduction steps, missing information and next actions from issues or pull requests.",
+    "limit": "The audit flags running third-party code. Read the description and diff first. Leave scripts and labels untouched pending review.",
+    "example": "Group the issues by their text and identify missing reproduction steps. Do not check out code or edit the tracker."
+  },
+  "remotion-best-practices": {
+    "cat": "Video",
+    "brief": "Choose a Remotion video workflow",
+    "use": "Find focused guidance on creating, editing, troubleshooting or exporting React video projects.",
+    "limit": "Check versions and asset paths. The audit flags example credentials. Keep real keys out of client code.",
+    "example": "Review frame rate and subtitle timing in this Remotion code. Identify relevant rules and lines to change."
+  },
+  "domain-modeling": {
+    "cat": "Requirements",
+    "brief": "Define shared terms and record decisions",
+    "use": "Use edge cases to align terminology across product, code and support, then document decisions.",
+    "limit": "Distinguish agreed definitions from proposals and preserve historical context.",
+    "example": "Compare order code with support notes. Find inconsistent uses of canceled and refunded and propose common definitions."
+  },
+  "codebase-design": {
+    "cat": "Software engineering",
+    "brief": "Simplify module interfaces",
+    "use": "Compare module boundaries, testing approaches and caller effort behind small interfaces.",
+    "limit": "Inspect real call paths and check whether complexity simply moves to callers.",
+    "example": "Compare shipping rules inside and outside the order module. List effects on callers and independently testable behavior."
+  },
+  "teach": {
+    "cat": "Learning",
+    "brief": "Plan lessons and exercises",
+    "use": "Build a course with staged explanations, exercises and revision notes across sessions.",
+    "limit": "Teaching materials go into the current directory. Choose a separate workspace.",
+    "example": "Outline three short lessons on SQL window functions, each with a self-check exercise."
+  },
+  "diagnosing-bugs": {
+    "cat": "Testing",
+    "brief": "Reproduce bugs and performance regressions",
+    "use": "Start with a repeatable failure, test competing explanations and verify the fix.",
+    "limit": "Remove credentials from logs, headers and traces before sharing a minimal example.",
+    "example": "Use these redacted search logs to suggest three possible causes of the slowdown and one distinguishing measurement for each."
+  },
+  "code-review": {
+    "cat": "Testing",
+    "brief": "Review code against requirements and standards",
+    "use": "Compare a branch or commit against both repository conventions and acceptance criteria.",
+    "limit": "Specify the baseline and requirements. Parallel review needs host support. Verify findings in the code.",
+    "example": "Review this branch against main without changes. Separate style violations from missing requirements and cite evidence."
+  },
+  "web-design-guidelines": {
+    "cat": "Frontend",
+    "brief": "Review accessibility and interactions",
+    "use": "Use Web Interface Guidelines to check labels, focus, interaction feedback and typography.",
+    "limit": "Test key flows with a keyboard, a screen reader and a narrow display too.",
+    "example": "Check checkout focus order, error messages and button states. Give file locations and suggested changes."
+  },
+  "vercel-react-best-practices": {
+    "cat": "Frontend",
+    "brief": "Optimize React and Next.js performance",
+    "use": "Identify serial requests, slow initial loads, large bundles and unnecessary renders.",
+    "limit": "Profile first. Check the framework version, server rendering and build setup.",
+    "example": "Identify product page requests that can run in parallel and design a before-and-after benchmark. Leave code unchanged."
+  },
+  "hyperframes-animation": {
+    "cat": "Video",
+    "brief": "Animation guidance merged into hyperframes",
+    "use": "The maintainers folded this former standalone guide into hyperframes on October 21, 2026.",
+    "limit": "Historical counts remain here. Check the current guide and its own audits before using it.",
+    "example": "Find references to hyperframes-animation in this project and list where to use hyperframes instead."
+  },
+  "implement": {
+    "cat": "Software engineering",
+    "brief": "Implement and review a scoped issue",
+    "use": "Follow a ticket with tdd, type checks, testing and code review.",
+    "limit": "This workflow includes commits and requires tdd and code-review. Verify branch, permissions and change boundaries.",
+    "example": "Plan the changes, tests and commit boundaries for this ticket. Wait for review before editing."
+  },
+  "ask-matt": {
+    "cat": "Skill management",
+    "brief": "Select a skill from Matt Pocock’s collection",
+    "use": "Choose between clarification, specification and implementation based on the current project state.",
+    "limit": "This covers one repository. Use find-skills for a broader search.",
+    "example": "We have a specification but no tickets yet. Which skill comes next and what does it need?"
+  },
+  "to-spec": {
+    "cat": "Requirements",
+    "brief": "Turn agreed requirements into a specification",
+    "use": "Use the conversation and codebase to define goals, scope and acceptance criteria.",
+    "limit": "The workflow may publish to an issue tracker without more questions. Check open items and request a draft if needed.",
+    "example": "Draft an offline import specification with unknowns and acceptance criteria. Keep it unpublished."
+  },
+  "microsoft-foundry": {
+    "cat": "Integrations",
+    "brief": "Build and evaluate agents in Microsoft Foundry",
+    "use": "Configure models and tools, test, evaluate, deploy and monitor a Foundry project.",
+    "limit": "Check subscription, permissions, quotas and credentials. Estimate costs in a test resource group.",
+    "example": "Plan a support agent pilot. List models, evaluation cases, minimum permissions and billable steps without creating resources."
+  },
+  "to-tickets": {
+    "cat": "Collaboration",
+    "brief": "Split a plan into dependent tickets",
+    "use": "Divide a specification into independently verifiable tasks, blockers and delivery conditions.",
+    "limit": "Check ownership, dependency cycles and duplicates before publishing to the tracker.",
+    "example": "Draft five independently testable membership renewal tickets and identify dependencies."
+  },
+  "entra-agent-id": {
+    "cat": "Integrations",
+    "brief": "Assign agents separate Entra identities",
+    "use": "Separate agent identities and access in Microsoft Entra.",
+    "limit": "Granting access affects real resources. Ask an administrator to review scopes and consent.",
+    "example": "Map identities and minimum permissions for two read-only reporting agents."
+  },
+  "writing-for-agents": {
+    "cat": "Skill management",
+    "brief": "Write project instructions for agents",
+    "use": "Clarify SKILL.md, AGENTS.md and other project instructions using examples.",
+    "limit": "Keep credentials and personal information out of instructions. Test both matching and unrelated tasks.",
+    "example": "Find conflicting rules in this AGENTS.md and propose clearer wording."
+  },
+  "google-agents-cli-adk-code": {
+    "cat": "Frameworks",
+    "brief": "Add tools and subagents with Google ADK",
+    "use": "Extend an existing ADK project with tools, state handling and delegation.",
+    "limit": "Confirm SDK and runtime versions. Keep credentials out of examples.",
+    "example": "Design a read-only order lookup tool for our ADK support project."
+  },
+  "google-agents-cli-deploy": {
+    "cat": "Operations",
+    "brief": "Choose a deployment target and rollback plan",
+    "use": "Compare hosting choices for a Google agent and plan recovery.",
+    "limit": "Deployments can change access and incur costs. Inspect project settings first.",
+    "example": "Compare two test deployment targets and describe a rollback for each."
+  },
+  "google-agents-cli-publish": {
+    "cat": "Operations",
+    "brief": "Register a deployed agent in an enterprise catalog",
+    "use": "Publish a working service to the Gemini Enterprise catalog.",
+    "limit": "Check the organization, identity and audience before changing visibility.",
+    "example": "List missing requirements before publishing our knowledge assistant internally."
+  },
+  "google-agents-cli-workflow": {
+    "cat": "Frameworks",
+    "brief": "Plan the Google agents-cli workflow",
+    "use": "Map the steps from initial setup through evaluation and release.",
+    "limit": "Check existing project conventions before adopting the Google toolchain.",
+    "example": "Outline a minimal internal document search pilot with acceptance checks."
+  },
+  "google-agents-cli-eval": {
+    "cat": "Testing",
+    "brief": "Evaluate agents against test cases",
+    "use": "Compare agent versions using a fixed dataset, rubrics and failure examples.",
+    "limit": "Keep a human-reviewed sample to check scoring quality.",
+    "example": "Design ten support routing cases covering typical and ambiguous requests."
+  },
+  "google-agents-cli-scaffold": {
+    "cat": "Frameworks",
+    "brief": "Create or upgrade an agent project",
+    "use": "Scaffold a project from a template once the language and framework are chosen.",
+    "limit": "Confirm the target directory and files that may change. Start in an empty folder.",
+    "example": "Sketch the selected ADK template and explain each directory before generating files."
+  },
+  "google-agents-cli-observability": {
+    "cat": "Operations",
+    "brief": "Trace agent calls, latency and cost",
+    "use": "Use OpenTelemetry to track slow tools and expensive calls.",
+    "limit": "Traces can contain prompts and documents. Plan redaction, retention and access controls.",
+    "example": "Design order assistant trace fields that reveal slow calls without storing customer data."
+  },
+  "remotion-render": {
+    "cat": "Video",
+    "brief": "Export Remotion video or stills",
+    "use": "Choose output settings for the composition size, frame rate and destination.",
+    "limit": "Check browser dependencies and licensing. Keep license keys out of source.",
+    "example": "Identify three key frames to inspect and suggest export settings."
+  },
+  "reverse-any-video": {
+    "cat": "Video",
+    "brief": "Turn existing footage into an editable project",
+    "use": "Break your own footage into shots, timings and reusable layers.",
+    "limit": "Confirm usage rights, uploads, credentials and processing costs first.",
+    "example": "List editable layers and missing assets in our own demo video."
+  },
+  "style-sampling": {
+    "cat": "Video",
+    "brief": "Plan videos in a consistent visual style",
+    "use": "Match layout, shot rhythm and visual treatment across a series.",
+    "limit": "Check brand guidelines and asset rights, then validate with a short sample.",
+    "example": "Use our style guide to draft three shots for the next science episode."
+  },
+  "brainstorming": {
+    "cat": "Requirements",
+    "brief": "Explore options before agreeing on a design",
+    "use": "Turn an early idea into a reviewable proposal by clarifying goals and constraints.",
+    "limit": "The visual aid may load external resources. A text discussion can stay offline.",
+    "example": "Compare two designs for knowledge base expiry reminders. Clarify ownership first."
+  },
+  "skill-creator": {
+    "cat": "Skill management",
+    "brief": "Build, evaluate and refine skills",
+    "use": "Document recurring inputs, steps and outputs, then evaluate when the skill activates.",
+    "limit": "Review evaluation scripts, preview tools and task dependencies for your environment.",
+    "example": "Draft a weekly reporting skill with three positive and three negative activation examples."
+  },
+  "systematic-debugging": {
+    "cat": "Testing",
+    "brief": "Trace a reproducible failure to its cause",
+    "use": "Compare working and failing paths and test one hypothesis at a time.",
+    "limit": "Collect better logs or reduce the example when observations are unreliable.",
+    "example": "Analyze this CI-only failure and separate environmental differences from code changes."
+  },
+  "writing-plans": {
+    "cat": "Requirements",
+    "brief": "Turn specifications into testable steps",
+    "use": "List implementation order, affected files, checks and acceptance criteria.",
+    "limit": "Resolve changing scope before planning against the current repository.",
+    "example": "Write a batch import plan with files and acceptance checks for each step."
+  },
+  "verification-before-completion": {
+    "cat": "Testing",
+    "brief": "Verify completion with fresh evidence",
+    "use": "Collect current evidence before reporting a fix or passing result.",
+    "limit": "Report anything untested, skipped or outside the check’s scope.",
+    "example": "Match each requirement to test evidence and flag any outstanding checks."
+  },
+  "test-driven-development": {
+    "cat": "Testing",
+    "brief": "Start each change with a failing test",
+    "use": "Reproduce a missing behavior, make the test pass and then refactor.",
+    "limit": "Separate environment failures from the expected failure. Keep feedback fast.",
+    "example": "Reproduce a timezone rollover bug in one test before changing the code."
+  },
+  "requesting-code-review": {
+    "cat": "Testing",
+    "brief": "Prepare an independent code review",
+    "use": "Give a reviewer the requirements, change description and precise diff boundaries.",
+    "limit": "Check reviewer availability and limit permissions and shared context.",
+    "example": "Write a read-only review brief for the supplied requirements and diff."
+  },
+  "executing-plans": {
+    "cat": "Software engineering",
+    "brief": "Execute a plan in one session",
+    "use": "Follow ordered implementation steps with a check after each one.",
+    "limit": "Reassess steps that no longer match the code and keep verification evidence.",
+    "example": "Review migration prerequisites, complete step one and report the checks."
+  },
+  "subagent-driven-development": {
+    "cat": "Collaboration",
+    "brief": "Delegate and review implementation tasks",
+    "use": "Assign independent steps to subagents and review each deliverable.",
+    "limit": "Check support for multiple agents, budget and context isolation.",
+    "example": "Define subtasks with allowed file paths and acceptance criteria."
+  },
+  "pptx": {
+    "cat": "Documents",
+    "brief": "Build and edit PowerPoint presentations",
+    "use": "Draft slides from source material or revise an existing template.",
+    "limit": "Test conversion tools on a copy and check local fonts and rendered layouts.",
+    "example": "Outline six quarterly review slides with one takeaway each."
+  },
+  "dispatching-parallel-agents": {
+    "cat": "Collaboration",
+    "brief": "Investigate independent tasks in parallel",
+    "use": "Split unrelated questions into focused investigations with clear outputs.",
+    "limit": "Avoid shared mutable state and overlapping file edits.",
+    "example": "Map shared dependencies across three groups of failing tests before splitting the work."
+  },
+  "using-git-worktrees": {
+    "cat": "Collaboration",
+    "brief": "Isolate changes with Git worktrees",
+    "use": "Use separate directories for work on different branches.",
+    "limit": "Check uncommitted files, ignore rules and proposed commits before creating a worktree.",
+    "example": "List current worktrees and suggest a separate path for this feature."
+  },
+  "finishing-a-development-branch": {
+    "cat": "Collaboration",
+    "brief": "Choose how to finish a branch",
+    "use": "Verify tests and working state before deciding whether to merge or preserve work.",
+    "limit": "Confirm the impact of pushing, merging or deleting branches and directories.",
+    "example": "Summarize test evidence and compare merging with keeping the branch open."
+  },
+  "pdf": {
+    "cat": "Documents",
+    "brief": "Extract, split, merge and read PDFs",
+    "use": "Identify text or scanned pages before extracting reports or splitting contracts.",
+    "limit": "Spot-check OCR numbers, decimals and table alignment. Confirm access rights for protected files.",
+    "example": "Check whether this public report is scanned and extract the first table."
+  },
+  "docx": {
+    "cat": "Documents",
+    "brief": "Create and format Word documents",
+    "use": "Apply templates while preserving heading levels, tables and styles.",
+    "limit": "Check conversion tools on a copy and reopen the result in the intended editor.",
+    "example": "Standardize heading and table styles in this handbook using our template."
+  },
+  "xlsx": {
+    "cat": "Documents",
+    "brief": "Analyze workbooks and verify formulas",
+    "use": "Clean data, build recalculating summaries and check formulas.",
+    "limit": "Define dates, currencies, missing values and totals. Recalculate after saving.",
+    "example": "Summarize monthly net sales using formulas and list reconciliation checks."
+  },
+  "mcp-builder": {
+    "cat": "Integrations",
+    "brief": "Expose services as MCP tools",
+    "use": "Create a common tool interface for agents that share a service.",
+    "limit": "Start with mock data and read-only calls. Check credential handling in test scripts.",
+    "example": "Design a read-only MCP tool for internal directory lookups."
+  },
+  "agents-sdk": {
+    "cat": "Frameworks",
+    "brief": "Build stateful agents on Cloudflare",
+    "use": "Use Workers and the Agents SDK for tasks with persistent state.",
+    "limit": "Check runtime, storage lifetime and tenant isolation before adopting persistent state.",
+    "example": "Design minimal state for a scheduled assistant and explain how to handle duplicate triggers."
+  },
+  "doc-coauthoring": {
+    "cat": "Documents",
+    "brief": "Coauthor documents and test clarity",
+    "use": "Gather context, draft in sections and test what a new reader understands.",
+    "limit": "Decide which internal materials can be shared before inviting review.",
+    "example": "Rewrite these project notes as an onboarding guide and identify unanswered questions."
+  },
+  "browser-use": {
+    "cat": "Browser",
+    "brief": "Control local or hosted browsers via CDP",
+    "use": "Use an existing Chrome DevTools Protocol workflow for browser tasks.",
+    "limit": "Review feedback uploads, outbound data and session isolation first.",
+    "example": "Compare local and hosted browsers for screenshots of public pages."
+  },
+  "ai-sdk": {
+    "cat": "Frameworks",
+    "brief": "Integrate models and tools with Vercel AI SDK",
+    "use": "Add model output and tool calls to a TypeScript application.",
+    "limit": "Check dependencies and keep provider keys on the server.",
+    "example": "Design a streaming assistant for our TypeScript app with a server-side model call."
+  }
+}

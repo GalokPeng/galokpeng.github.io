@@ -500,8 +500,23 @@ def generate(now, directory=REPORTS, *, write_brief=highlights):
     print(f"Prepared {day} with {len(existing) + len(stories)} items", flush=True)
 
 
+def ensure_english_route(day, root=ROOT):
+    """Give Pages a second URL. The shared template reads the original Markdown and images."""
+    path = root / "en" / "ai-daily-report" / day / "index.html"
+    route = f'---\nlayout: daily\nsection: daily\nissue: "{day}"\n---\n'
+    if path.exists():
+        if path.read_text(encoding="utf-8") != route:
+            raise RuntimeError("Unexpected English report route. Leaving it unchanged.")
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8", newline="\n") as output:
+        output.write(route)
+
+
 if __name__ == "__main__":
     try:
-        generate(datetime.now(SHANGHAI))
+        now = datetime.now(SHANGHAI)
+        generate(now)
+        ensure_english_route(now.date().isoformat())
     except RuntimeError as error:
         sys.exit(str(error))

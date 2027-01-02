@@ -2,27 +2,27 @@
 layout: index-shell
 ---
 <header class="page-heading">
-  <h1 data-en="Skill library">技能库</h1>
+  <h1>{% if page.lang == 'en' %}Skill library{% else %}技能库{% endif %}</h1>
 </header>
 <article class="skill-card ranking">
   <div class="card-body">
-    <time datetime="2026-12-31" data-en="Dec 31, 2026">2026 年 12 月 31 日</time>
-    <h2 data-en="Agent Skills Rankings">Agent Skills 排行榜</h2>
-    <p class="summary" data-en="Compare total and recent installs for 63 skills, review audits and browse the source code.">按累计和近 8 期安装量比较 63 项技能，查看审计结果和源码。</p>
+    <time datetime="2026-12-31">{% if page.lang == 'en' %}Dec 31, 2026{% else %}2026 年 12 月 31 日{% endif %}</time>
+    <h2>{% if page.lang == 'en' %}Agent Skills Rankings{% else %}Agent Skills 排行榜{% endif %}</h2>
+    <p class="summary">{% if page.lang == 'en' %}Compare total and recent installs for 63 skills, review audits and browse the source code.{% else %}按累计和近 8 期安装量比较 63 项技能，查看审计结果和源码。{% endif %}</p>
     <div class="card-actions">
-      <a class="primary-action" href="/skills/ranking/" data-site-link data-en="View rankings (中文)">查看榜单</a>
-      <a href="/skills/ranking/download.bin" download="Agent-Skills-Ranking.html" data-en="Save HTML">下载 HTML</a>
+      <a class="primary-action" href="{{ page.prefix }}/skills/ranking/" data-site-link>{% if page.lang == 'en' %}View rankings{% else %}查看榜单{% endif %}</a>
+      <a href="{{ page.prefix }}/skills/ranking/download.bin" download="Agent-Skills-Ranking.html">{% if page.lang == 'en' %}Save HTML{% else %}下载 HTML{% endif %}</a>
     </div>
   </div>
   <img src="/skills/covers/agent-skills-ranking.svg" width="560" height="240" alt="">
 </article>
-<nav class="collection-tabs" aria-label="Skill 分类" data-en-label="Skill collections">
-  <a href="/skills/" data-site-link {% if page.skill_collection == 'personal' %}aria-current="page"{% endif %} data-en="Personal skills">个人 Skill</a>
-  <a href="/skills/referenced/" data-site-link {% if page.skill_collection == 'referenced' %}aria-current="page"{% endif %} data-en="Referenced skills">引用 Skill</a>
+<nav class="collection-tabs" aria-label="{% if page.lang == 'en' %}Skill collections{% else %}Skill 分类{% endif %}">
+  <a href="{{ page.prefix }}/skills/" data-site-link {% if page.skill_collection == 'personal' %}aria-current="page"{% endif %}>{% if page.lang == 'en' %}Personal skills{% else %}个人 Skill{% endif %}</a>
+  <a href="{{ page.prefix }}/skills/referenced/" data-site-link {% if page.skill_collection == 'referenced' %}aria-current="page"{% endif %}>{% if page.lang == 'en' %}Referenced skills{% else %}引用 Skill{% endif %}</a>
 </nav>
 {{ content }}
-<section id="catalog" aria-label="{{ page.title | escape }}" data-en-label="{{ page.title_en | escape }}">
-  <p id="skill-status" role="status">正在读取技能目录…</p>
+<section id="catalog" aria-label="{{ page.title | escape }}">
+  <p id="skill-status" role="status">{% if page.lang == 'en' %}Loading skills…{% else %}正在读取技能目录…{% endif %}</p>
   <ul class="catalog-grid" hidden></ul>
-  <noscript><p>请到 <a href="https://github.com/GalokPeng/galokpeng.github.io/tree/main/skills">GitHub</a> 查看和下载文件。 <span lang="en">Browse the repository for downloads.</span></p></noscript>
+  <noscript><p><a href="https://github.com/GalokPeng/galokpeng.github.io/tree/main/skills">{% if page.lang == 'en' %}Browse downloads on GitHub{% else %}到 GitHub 查看和下载文件{% endif %}</a></p></noscript>
 </section>
