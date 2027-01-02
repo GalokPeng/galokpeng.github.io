@@ -1,0 +1,23 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Galok · AI 日报 / AI Daily Report</title>
+    <link>{{ '/ai-daily-report/' | absolute_url | xml_escape }}</link>
+    <atom:link href="{{ '/ai-daily-report/feed.xml' | absolute_url | xml_escape }}" rel="self" type="application/rss+xml"/>
+    <description>每日 AI 新闻精选，附原文和背景。Daily AI coverage with sources and context.</description>
+    {% assign issues = site.daily | sort: 'issue' | reverse %}
+    {% for report in issues limit:30 %}
+    {% assign url = report.url | absolute_url | xml_escape %}
+    <item>
+      <title>{{ report.issue }} · {{ report.stories.first.zh | xml_escape }} / {{ report.stories.first.en | xml_escape }}</title>
+      <link>{{ url }}</link>
+      <guid isPermaLink="true">{{ url }}</guid>
+      <pubDate>{{ report.issue | append: ' 00:00:00 +0800' | date_to_rfc822 }}</pubDate>
+      <description>{{ report.brief.zh | default: report.description | xml_escape }}&#10;&#10;{{ report.brief.en | default: report.description_en | xml_escape }}</description>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

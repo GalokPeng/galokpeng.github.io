@@ -33,6 +33,10 @@ Galok's Index 是 Galok 的个人主页。这里收录我做的网站、写下�
 
 ## AI 日报
 
+GitHub Pages 构建时根据 `_daily` 生成首页最新一期、相邻日报链接、[双语 RSS](https://galok.cn/ai-daily-report/feed.xml)（最近 30 期）和[站点地图](https://galok.cn/sitemap.xml)。首页和日报目录的更新时间随最新一期变化。实质性修订旧稿时，在文件头填写 `updated: "YYYY-MM-DD"`，保留原来的 `issue`。发布后工作流会核对线上链接、站点地图、RSS 和结构化数据。Google 实际收录情况以 Search Console 网址检查为准。
+
+初次发布时若有至少两条已核实的报道，Agnes AI 会尝试为「今日看点」比较两到三条新闻。每篇都需匹配原文片段并通过双语复核。只有明确属于同一事件的新进展才链接最近两期中的相关报道。缺少证据或接口超时时，保留已核实的报道，略过看点。补稿保留已发布的看点与编号。
+
 [AI Daily Report](.github/workflows/ai-daily-report.yml) 使用北京时间（Asia/Shanghai）。每天计划在 08:17 首次运行，至 10:47 每半小时检查一次，之后从 11:17 至 22:17 每小时检查一次。GitHub 可能延迟或跳过定时任务。每次检查读取 `main` 的最新内容，当天稿件和配图已齐全时不会再次调用 AI。也可以在 GitHub Actions 手动运行。仓库的 Actions Secrets 使用 `FREEAI_API_KEY` 和 `AGNES_API_KEY`。更新密钥时只需修改对应的 Secret。
 
 - 每期目标为 5 条不同的 AI 新闻，每家媒体最多 1 条。[选稿脚本](_automation/sources.py) 从 38 家媒体和高校新闻机构的官方订阅源筛选近 48 小时的报道，排除最近七期已收录的链接。订阅摘要过短时，从同一机构的原文页面提取公开段落。优先检查不同来源，每批最多核对 4 篇，并对照最近两期的标题排查重复事件。

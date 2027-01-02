@@ -9,6 +9,17 @@
 }
 .daily h1 { font-size: clamp(2.35rem, 5.1vw, 4.5rem); line-height: 1.08; letter-spacing: -.055em; }
 .daily-head p { color: var(--muted); max-width: 54ch; margin-top: 1rem; font-size: 1.05rem; }
+.feed-link { color: var(--accent); font-size: .85rem; font-weight: 700; margin-inline-start: .35rem; }
+.daily-brief { padding-block: clamp(1.6rem, 3vw, 2.5rem) 1.5rem; border-bottom: var(--line); }
+.daily-brief p { margin-top: .5rem; line-height: 1.75; font-size: 1.08rem; }
+.daily-brief h3 { margin: 1.25rem 0 .35rem; }
+.daily-brief > a { display: flex; gap: .8rem; padding-block: .2rem; }
+.daily-brief time { flex-shrink: 0; }
+.brief-links, .edition-links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; color: var(--accent); font-weight: 600; }
+.brief-links { margin-top: .6rem; font-size: .88rem; }
+.edition-links { padding-block: 1rem; border-top: var(--line); font-size: .94rem; }
+.edition-links [rel="next"] { margin-inline-start: auto; }
+.daily-brief a:hover, .feed-link:hover, .edition-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .daily-latest, .daily-reading {
   display: grid;
   grid-template-columns: minmax(14rem, 27%) minmax(0, 1fr);

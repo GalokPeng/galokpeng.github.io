@@ -52,6 +52,25 @@ description_en: Explore Galok's island worlds, writing and skill library.
         </a>
       </div>
 </section>
+{% assign latest = site.daily | sort: 'issue' | last %}
+{% if latest %}
+<section class="home-section" aria-labelledby="report-title">
+  <div class="section-head">
+    <h2 id="report-title" data-en="AI Daily Report">AI 日报</h2>
+    <a class="more-link" href="/ai-daily-report/" data-site-link data-en="All editions">全部日报</a>
+  </div>
+  <ul class="article-list">
+    <li><a href="{{ latest.url | relative_url }}" data-site-link>
+      <time datetime="{{ latest.issue }}">{{ latest.issue | date: '%Y.%m.%d' }}</time>
+      <div class="article-caption">
+        <h3 class="record-title" data-en="{{ latest.stories.first.en | escape }}">{{ latest.stories.first.zh | escape }}</h3>
+        <p data-en="{{ latest.brief.en | default: latest.description_en | escape }}">{{ latest.brief.zh | default: latest.description | escape }}</p>
+      </div>
+      <span class="read-arrow" aria-hidden="true">↗</span>
+    </a></li>
+  </ul>
+</section>
+{% endif %}
 <section class="home-section" aria-labelledby="recent-title">
   <div class="section-head">
     <h2 id="recent-title" data-en="Latest articles">最新文章</h2>

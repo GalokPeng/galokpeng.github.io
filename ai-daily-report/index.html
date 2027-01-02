@@ -11,7 +11,7 @@ description_en: A daily selection of AI reporting, with context and a link to ea
 <div class="daily">
   <header class="page-heading daily-head">
     <h1 data-en="AI Daily Report">AI 日报</h1>
-    <p data-en="{{ page.description_en }}">{{ page.description }}</p>
+    <p><span data-en="{{ page.description_en }}">{{ page.description }}</span> <a class="feed-link" href="/ai-daily-report/feed.xml" type="application/rss+xml">RSS</a></p>
   </header>
   {% if latest %}
   <section class="daily-latest">

@@ -15,7 +15,26 @@ layout: index-shell
       {% endfor %}</ol>
     </nav>
     {% endif %}
-    <article class="dispatch">{{ content }}</article>
+    <article class="dispatch">
+      {% if page.brief %}{% include daily-brief.html %}{% endif %}
+      {{ content }}
+    </article>
   </div>
+  {% assign issues = site.daily | sort: 'issue' %}
+  {% for edition in issues %}
+    {% if edition.issue == page.issue %}
+      {% assign older_index = forloop.index0 | minus: 1 %}
+      {% assign newer_index = forloop.index %}
+      {% if older_index >= 0 %}{% assign older = issues[older_index] %}{% endif %}
+      {% assign newer = issues[newer_index] %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  {% if older or newer %}
+  <nav class="edition-links" aria-label="相邻日报" data-en-label="Adjacent editions">
+    {% if older %}<a rel="prev" href="{{ older.url }}" data-site-link>← <span data-en="Previous">上一期</span> {{ older.issue }}</a>{% endif %}
+    {% if newer %}<a rel="next" href="{{ newer.url }}" data-site-link><span data-en="Next">下一期</span> {{ newer.issue }} →</a>{% endif %}
+  </nav>
+  {% endif %}
   {% include daily-method.html %}
 </div>

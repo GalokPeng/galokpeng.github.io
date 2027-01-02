@@ -126,3 +126,7 @@ jobs:
           done
           echo "::error::Report committed, but the live page could not be verified. Rerun to retry deployment."
           exit 1
+      - name: Verify live homepage links, sitemap, RSS and structured data
+        if: steps.window.outputs.open == 'true'
+        timeout-minutes: 4
+        run: python3 -u _automation/check_discovery.py

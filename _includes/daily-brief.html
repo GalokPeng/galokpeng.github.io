@@ -1,0 +1,24 @@
+<section class="daily-brief" aria-labelledby="highlights">
+  <h2 id="highlights" class="eyebrow" data-en="Today's highlights">今日看点</h2>
+  <p data-en="{{ page.brief.en | escape }}">{{ page.brief.zh | escape }}</p>
+  <div class="brief-links">
+    {% for number in page.brief.sources %}
+      {% assign offset = number | minus: 1 %}
+      {% assign source = page.stories[offset] %}
+      <a href="#story-{{ number }}">0{{ number }} · {{ source.outlet | escape }}</a>
+    {% endfor %}
+  </div>
+  {% if page.brief.prior %}
+    {% assign prior = page.brief.prior %}
+    {% assign earlier = site.daily | where: 'issue', prior.issue | first %}
+    {% assign offset = prior.story | minus: 1 %}
+    {% assign before = earlier.stories[offset] %}
+    {% assign offset = prior.current | minus: 1 %}
+    {% assign after = page.stories[offset] %}
+    {% if before and after %}
+    <h3 class="eyebrow" data-en="What changed">事件进展</h3>
+    <a href="{{ earlier.url }}#story-{{ prior.story }}" data-site-link><time datetime="{{ earlier.issue }}">{{ earlier.issue | date: '%m.%d' }}</time> <span data-en="{{ before.en | escape }}">{{ before.zh | escape }}</span></a>
+    <a href="#story-{{ prior.current }}"><time datetime="{{ page.issue }}">{{ page.issue | date: '%m.%d' }}</time> <span data-en="{{ after.en | escape }}">{{ after.zh | escape }}</span></a>
+    {% endif %}
+  {% endif %}
+</section>

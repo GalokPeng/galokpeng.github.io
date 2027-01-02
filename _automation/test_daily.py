@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import check_discovery
 import daily
 import illustrate
 import sources
@@ -43,6 +44,32 @@ def sample_pool():
 
 def accept(batch, call=None, *, covered=()):
     return [(s, dict(DRAFT, en=s.title, zh="项目 " + s.title), NOTE) for s in batch]
+
+
+class DiscoveryTests(unittest.TestCase):
+    def test_published_edition_must_reach_all_discovery_pages(self):
+        day = "2026-02-02"
+        site, archive = check_discovery.SITE, check_discovery.ARCHIVE
+        path = archive + day + "/"
+        urls = [site + p for p in ("/", archive, path)]
+        url = urls[-1]
+        link = f'<a href="{path}">Latest</a>'
+        graph = [{"@type": "Article", "datePublished": day, "url": url},
+                 {"@type": "BreadcrumbList", "itemListElement": [{"item": v} for v in urls]}]
+        pages = {
+            "/": link, archive: link,
+            path: '<script type="application/ld+json">' + json.dumps({"@graph": graph}) + "</script>",
+            "/sitemap.xml": '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+                "".join(f"<url><loc>{v}</loc><lastmod>{day}</lastmod></url>" for v in urls) + "</urlset>",
+            archive + "feed.xml": f"<rss><channel><item><link>{url}</link><guid>{url}</guid></item></channel></rss>",
+        }
+        def read(route):
+            return pages[route].encode()
+        check_discovery.verify(day, read)
+        for route, doc in pages.copy().items():
+            with self.subTest(route=route), patch.dict(pages, {route: doc.replace(day, "2026-02-01")}):
+                with self.assertRaises(ValueError):
+                    check_discovery.verify(day, read)
 
 
 class IllustrationTests(unittest.TestCase):
@@ -375,6 +402,38 @@ class ReportTests(unittest.TestCase):
             self.assertFalse(compose(draft={**DRAFT, "en": text})[0])
         self.assertNotIn("[go]", daily.literal("[go](javascript:alert(1))"))
 
+    def test_reviewed_highlights_use_only_known_story_links(self):
+        rows = accept(sample_pool()[:2])
+        past = [{"issue": "2026-02-01", "story": 3, "title": "Lab announces plans"}]
+        refs = [{"id": i, "evidence": DRAFT["evidence"]} for i in [1, 2]]
+        proposal = {"zh": DRAFT["summary_zh"], "en": DRAFT["summary_en"], "sources": refs,
+                    "prior": 1, "current": 2, "url": "https://untrusted.test"}
+        def run(row, supported=True, follow=True):
+            def call(provider, task, data, *, deadline):
+                self.assertEqual(provider, "AGNES")
+                if task == daily.BRIEF:
+                    return {1: row}
+                self.assertEqual(task, daily.CHECK_BRIEF)
+                return {1: {"supported": supported, "follow_up": follow}}
+            return daily.highlights(rows, past, call=call)
+        approved = run(proposal)
+        self.assertEqual(approved["sources"], [1, 2])
+        self.assertEqual(approved["prior"], {"issue": "2026-02-01", "story": 3, "current": 2})
+        self.assertNotIn("prior", run(proposal, follow=False))
+        self.assertNotIn("prior", run(dict(proposal, prior=5)))
+        self.assertIsNone(run(proposal, supported=False))
+        for invalid in [dict(zh="测试数据 {{site}}"), dict(en="See https://other.test"),
+                        dict(sources=[refs[0], refs[0]]), dict(sources=[refs[0], {"id": 9}]),
+                        dict(sources=[refs[0], {"id": 2, "evidence": "not in the article body"}])]:
+            self.assertIsNone(run(dict(proposal, **invalid)))
+        text = daily.markdown("2026-02-02", rows, brief=approved)
+        self.assertNotIn("untrusted.test", text)
+        self.assertNotIn(DRAFT["evidence"], text)
+        self.assertEqual(len(daily.read_index(text)), 2)
+        filled = daily.markdown("2026-02-02", accept(sample_pool()[2:4]), text)
+        self.assertIn("brief: " + json.dumps(approved, ensure_ascii=False), filled)
+        self.assertEqual(len(daily.read_index(filled)), 4)
+
     @patch.dict(os.environ, {"AGNES_API_KEY": "dummy-agnes"})
     @patch("daily.verify_article", side_effect=lambda s: s)
     @patch("daily.compose", side_effect=accept)
@@ -382,9 +441,12 @@ class ReportTests(unittest.TestCase):
     def test_new_complete_edition(self, feeds, compose_mock, verify):
         with tempfile.TemporaryDirectory() as path:
             folder = Path(path)
-            daily.generate(NOW, folder)
+            def unavailable(*args):
+                raise RuntimeError("offline")
+            daily.generate(NOW, folder, write_brief=unavailable)
             text = (folder / "2026-02-02.md").read_text(encoding="utf-8")
             stories = daily.read_index(text)
+            self.assertNotIn("brief: ", text)
             self.assertEqual([len(c.args[0]) for c in compose_mock.call_args_list], [4, 4])
             self.assertEqual(len(stories), 8)
             self.assertEqual(len({s["outlet"] for s in stories}), 8)
