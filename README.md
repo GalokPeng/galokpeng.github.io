@@ -33,7 +33,7 @@ Galok's Index 是 Galok 的个人主页。这里收录我做的网站、写下�
 
 ## AI 日报
 
-[AI Daily Report](.github/workflows/ai-daily-report.yml) 每天北京时间 08:17 计划执行，12:17 和 18:17 检查当天是否需要重试，也可以在 GitHub Actions 手动运行。仓库的 Actions Secrets 使用 `FREEAI_API_KEY` 和 `AGNES_API_KEY`。更新密钥时只需修改对应的 Secret。
+[AI Daily Report](.github/workflows/ai-daily-report.yml) 使用北京时间（Asia/Shanghai）。每天计划在 08:17 首次运行，至 10:47 每半小时检查一次，之后从 11:17 至 22:17 每小时检查一次。GitHub 可能延迟或跳过定时任务。每次检查读取 `main` 的最新内容，当天稿件和配图已齐全时不会再次调用 AI。也可以在 GitHub Actions 手动运行。仓库的 Actions Secrets 使用 `FREEAI_API_KEY` 和 `AGNES_API_KEY`。更新密钥时只需修改对应的 Secret。
 
 - 每期至少 5 条不同的 AI 新闻，每家媒体最多 1 条。[选稿脚本](_automation/sources.py) 从指定媒体的订阅源筛选近 48 小时的报道，排除最近七期已收录的链接。订阅摘要过短时，从同一媒体的原文页面提取公开段落。
 - [生成脚本](_automation/daily.py) 优先调用 Agnes AI 撰写中英文摘要、补充背景并复核两种语言的内容。程序核对原文片段，并检查每条报道的原文链接。自动核对可能遗漏错误，读者可从媒体链接查看原文。

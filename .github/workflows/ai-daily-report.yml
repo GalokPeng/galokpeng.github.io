@@ -1,7 +1,11 @@
 name: AI Daily Report
 on:
   schedule:
-    - cron: '17 0,4,10 * * *' # 08:17 Shanghai, retry at 12:17 and 18:17 if incomplete
+    # Allow a missed or delayed trigger to recover without waiting until midday.
+    - cron: '17,47 8-10 * * *'
+      timezone: 'Asia/Shanghai'
+    - cron: '17 11-22 * * *'
+      timezone: 'Asia/Shanghai'
   workflow_dispatch:
 
 concurrency:
@@ -20,17 +24,34 @@ jobs:
     env:
       TZ: Asia/Shanghai
     steps:
+      - name: Check the publication window
+        id: window
+        run: |
+          now=$(date +%H:%M)
+          echo "Trigger $GITHUB_EVENT_NAME at $(date -Is)" >> "$GITHUB_STEP_SUMMARY"
+          # A delayed run must not publish tomorrow's edition just after midnight.
+          if [[ "$GITHUB_EVENT_NAME" == schedule && ( "$now" < 08:17 || "$now" > 23:09 ) ]]; then
+            echo "Outside the publication window. Waiting for the next check." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "open=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        if: steps.window.outputs.open == 'true'
         with:
+          # A queued trigger can predate a successful earlier run. Always read its latest report.
+          ref: main
           persist-credentials: false
       - name: Test source and publication rules
+        if: steps.window.outputs.open == 'true'
         run: python3 -m unittest discover -s _automation
       - name: Write and verify the edition
+        if: steps.window.outputs.open == 'true'
         env:
           FREEAI_API_KEY: ${{ secrets.FREEAI_API_KEY }}
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
         run: python3 -u _automation/daily.py
       - name: Prepare image processing and text detection
+        if: steps.window.outputs.open == 'true'
         id: artwork
         shell: bash
         run: |
@@ -48,6 +69,7 @@ jobs:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
         run: python3 -u _automation/illustrate.py
       - name: Publish today's report and images together and check Pages
+        if: steps.window.outputs.open == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
